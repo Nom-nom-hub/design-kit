@@ -21,7 +21,7 @@ Generic answers that would fail: "clean", "warm", "modern", "editorial", "nice c
 1. Hero, `figure#try` (controls `#fix-chip`, `#typed-card`, `#fix-status`, `#typed-amount`): the scanned card "Grandma Rose · Card 014" sits beside the typed copy; clicking the chip changes `#typed-amount` from "1 tbs" to "1 tbsp", `#fix-status` to "Fixed", `aria-pressed=true`. The scan card is unchanged. Verified in Chromium: fix=yes.
 2. Cook band, `section#cook` (controls `.phone`, `.cook-step` ×4, `#cook-progress`, `#cook-bar`): the phone mock runs cook mode; tapping two steps gives "2 of 4 steps done" and bar width 50%. Verified in Chromium: cook=yes.
 3. Box band, `section#box` (controls `#recipe-form`, `#recipe-link`, `#recipe-submit`, `#box-empty`, `#box-list`, `#recipe-success`, `#recipe-error`): submitting a link or dish name adds an index card, empty and short entries show errors, the third card disables the button. Verified in Chromium: states yes.
-4. Box band, `figure.illustration` (seller `svg[role="img"]`, title "An open recipe box packed with index cards and a wooden spoon", 336×224 at 1440): self-made drawing of the box that holds the cards, credited in the figcaption and footer.
+4. Box band, `figure.illustration` (seller → selector: `svg[role="img"]`, title "An open recipe box packed with index cards and a wooden spoon", 336×224 at 1440): self-made drawing of the box that holds the cards, credited in the figcaption and footer.
 
 Not generic: the product UI appears in the first viewport and again in two further sections with working controls.
 
