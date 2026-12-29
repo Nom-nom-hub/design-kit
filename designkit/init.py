@@ -25,7 +25,7 @@ COMMANDS = (
 
 # One-line descriptions. Used for the Codex skill frontmatter and Claude command frontmatter.
 COMMAND_DESCRIPTIONS: Dict[str, str] = {
-    "constitution": "Create or amend the project design constitution: core principles, look defaults, accessibility floors and the slop list.",
+    "constitution": "Create or amend the project design constitution: core principles, look defaults, the bar to clear, accessibility floors and the slop list.",
     "design": "Write design.md for one page or screen before any pixels: audience, feeling, real references, content, sections, states and measurable checks.",
     "clarify": "Ask up to five sharp taste or scope questions about design.md, one at a time, and record the answers back into it.",
     "direction": "Turn design.md into direction.md and tokens.css with exact values, component states and a constitution check gate.",
@@ -33,7 +33,7 @@ COMMAND_DESCRIPTIONS: Dict[str, str] = {
     "analyze": "Read-only cross-check of design.md, direction.md, tokens.css and tasks.md against each other and the constitution.",
     "checklist": "Write a plain-English yes/no design review checklist for the owner, traced to requirement and rule IDs.",
     "implement": "Build from tasks.md using tokens.css only, ticking tasks phase by phase.",
-    "review": "Open the running page, screenshot at 360 and 1440, grade against the slop list and measurable checks, save review.md, and fix until PASS.",
+    "review": "Open the running page, screenshot at 360 and 1440, answer the bar-to-clear questions, grade against the slop list and measurable checks, save review.md, and fix until PASS.",
 }
 
 TEMPLATE_FILES = (

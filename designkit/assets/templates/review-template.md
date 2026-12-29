@@ -8,7 +8,23 @@
 
 **PASS** or **FAIL**: one line with the counts (N critical, N high, N medium, N low).
 
-## 2. Measured checks
+## 2. The bar to clear (constitution section 5)
+
+<!-- Quote the named idea from direction.md. Answer BOTH questions in plain sentences a stranger can check.
+     Name the element, state or selector on the running page. The second answer must point at a rendered UI,
+     demo or product output doing the product's main job.
+     Empty, vague, a restatement of the brief, or a mood word alone ("clean", "warm", "modern", "editorial",
+     "minimal", "bold", "beautiful", "sleek", "polished", "elegant", "tasteful", "premium", "cozy", "refined",
+     "calm") = CRITICAL FAIL (B-003). Missing named idea = CRITICAL FAIL (B-001). No product doing its job = B-002, S-15. -->
+
+Named idea from `direction.md` (B-001):
+
+| Question | Answer (specific, with selector or measured evidence) | Result |
+|----------|------------------------------------------------------|--------|
+| What is the one thing you remember? |  | Pass / FAIL |
+| Where does the page show the product doing its job? |  | Pass / FAIL |
+
+## 3. Measured checks
 
 <!-- Real values from the running page in a real browser. No estimates. -->
 
@@ -21,10 +37,12 @@
 | Console errors | 0 |  |  |  |
 | Empty state shown | yes |  |  |  |
 | Error state shown | yes |  |  |  |
+| Images / drawn illustrations / product UI on screen | product visible |  |  |  |
+| Motion and reduced motion | on, off under reduce |  |  |  |
 
-## 3. Slop list (constitution section 4)
+## 4. Slop list (constitution section 4)
 
-<!-- Cite every rule number S-01 to S-12. PASS or FAIL plus evidence from the running page. -->
+<!-- Cite every rule S-01 to S-18 (plus any extra S-19+) from the constitution. PASS or FAIL plus evidence from the running page. -->
 
 | Rule | What it catches | Result | Evidence |
 |------|-----------------|--------|----------|
@@ -40,16 +58,22 @@
 | S-10 | Generic stock hero art |  |  |
 | S-11 | Default Tailwind indigo/slate palette |  |  |
 | S-12 | Pill badge eyebrow above the title |  |  |
+| S-13 | Cream + terracotta "warm" default palette |  |  |
+| S-14 | Oversized editorial serif hero with no visual anchor |  |  |
+| S-15 | Product landing page that never shows the product working |  |  |
+| S-16 | Entire look made of words and rules |  |  |
+| S-17 | Numbered 1-2-3 "how it works" list as the main proof |  |  |
+| S-18 | Two pricing cards side by side as the pricing section |  |  |
 
-## 4. Constitution check
+## 5. Constitution check
 
-<!-- Every rule ID in the constitution, Pass or Fail, with evidence. -->
+<!-- Every rule ID in the constitution (C-, B-, A-, S-), Pass or Fail, with evidence. -->
 
 | Rule | Result | Evidence |
 |------|--------|----------|
 |  |  |  |
 
-## 5. Findings
+## 6. Findings
 
 <!-- Severity: CRITICAL, HIGH, MEDIUM, LOW. CRITICAL or HIGH means the verdict is FAIL. -->
 
@@ -57,10 +81,10 @@
 |----|----------|--------------------|---------|--------------------------|-----|
 |  |  |  |  |  |  |
 
-## 6. What works (keep)
+## 7. What works (keep)
 
 -
 
-## 7. Next action
+## 8. Next action
 
 -
