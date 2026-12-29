@@ -1,7 +1,7 @@
 {
   "label": "after",
   "page": "after/index.html",
-  "measuredAt": "2026-12-29T21:14:41.403Z",
+  "measuredAt": "2026-12-29T22:59:45.537Z",
   "chromium": "161.0.8219.4",
   "url": "file:///home/runner/work/design-kit/design-kit/examples/potluck/after/index.html",
   "viewports": {
@@ -24,7 +24,7 @@
         "failureCount": 0,
         "failures": [],
         "min": {
-          "width": 74,
+          "width": 74.9,
           "height": 44,
           "selector": "a"
         }
@@ -60,7 +60,32 @@
         }
       },
       "zoom200": null,
-      "consoleErrors": [],
+      "consoleErrors": [
+        {
+          "type": "requestfailed",
+          "text": "file:///home/runner/work/design-kit/design-kit/examples/potluck/after/fonts/fraunces-700.woff2 net::ERR_FILE_NOT_FOUND"
+        },
+        {
+          "type": "console",
+          "text": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+        },
+        {
+          "type": "requestfailed",
+          "text": "file:///home/runner/work/design-kit/design-kit/examples/potluck/after/fonts/public-sans-600.woff2 net::ERR_FILE_NOT_FOUND"
+        },
+        {
+          "type": "console",
+          "text": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+        },
+        {
+          "type": "requestfailed",
+          "text": "file:///home/runner/work/design-kit/design-kit/examples/potluck/after/fonts/public-sans-400.woff2 net::ERR_FILE_NOT_FOUND"
+        },
+        {
+          "type": "console",
+          "text": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+        }
+      ],
       "fonts": {
         "bodyFamily": "Public Sans",
         "headingFamilies": [
@@ -70,11 +95,7 @@
           "Fraunces": 24,
           "Public Sans": 52
         },
-        "loadedFaces": [
-          "Fraunces 700",
-          "Public Sans 400",
-          "Public Sans 600"
-        ]
+        "loadedFaces": []
       },
       "slopSignals": {
         "gradients": [],
@@ -216,7 +237,7 @@
         "failureCount": 0,
         "failures": [],
         "min": {
-          "width": 74,
+          "width": 74.9,
           "height": 44,
           "selector": "a"
         }
@@ -263,7 +284,32 @@
         "offscreenText": [],
         "pass": true
       },
-      "consoleErrors": [],
+      "consoleErrors": [
+        {
+          "type": "requestfailed",
+          "text": "file:///home/runner/work/design-kit/design-kit/examples/potluck/after/fonts/fraunces-700.woff2 net::ERR_FILE_NOT_FOUND"
+        },
+        {
+          "type": "console",
+          "text": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+        },
+        {
+          "type": "requestfailed",
+          "text": "file:///home/runner/work/design-kit/design-kit/examples/potluck/after/fonts/public-sans-600.woff2 net::ERR_FILE_NOT_FOUND"
+        },
+        {
+          "type": "console",
+          "text": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+        },
+        {
+          "type": "requestfailed",
+          "text": "file:///home/runner/work/design-kit/design-kit/examples/potluck/after/fonts/public-sans-400.woff2 net::ERR_FILE_NOT_FOUND"
+        },
+        {
+          "type": "console",
+          "text": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+        }
+      ],
       "fonts": {
         "bodyFamily": "Public Sans",
         "headingFamilies": [
@@ -273,11 +319,7 @@
           "Fraunces": 24,
           "Public Sans": 52
         },
-        "loadedFaces": [
-          "Fraunces 700",
-          "Public Sans 400",
-          "Public Sans 600"
-        ]
+        "loadedFaces": []
       },
       "slopSignals": {
         "gradients": [],
