@@ -9,44 +9,53 @@
 
 :root {
   /* Color. Measured WCAG 2.1 ratios are listed in direction.md section 2. */
-  --color-bg: #F6F0E2;
-  --color-surface: #FFFCF4;
-  --color-surface-2: #EBE0C8;
-  --color-text: #221C16;
-  --color-text-muted: #5B5145;
-  --color-border: #CDBE9F;
-  --color-border-strong: #221C16;
-  --color-accent: #B0331A;
-  --color-accent-hover: #8A2512;
-  --color-accent-active: #6E1C0C;
-  --color-accent-ink: #FFF9EE;
-  --color-focus: #1D4F78;
-  --color-success: #275B36;
-  --color-danger: #9A2317;
+  --color-bg: #F2F5FC;
+  --color-surface: #FCFDFF;
+  --color-cobalt: #1B3FA0;
+  --color-cobalt-deep: #10265F;
+  --color-ink: #101A33;
+  --color-ink-soft: #1F2A57;
+  --color-ink-muted: #4B5675;
+  --color-on-cobalt: #FFFFFF;
+  --color-on-cobalt-soft: #DCE5FF;
+  --color-rule: #B9C7EE;
+  --color-line: #A9B8E0;
+  --color-yellow: #FFD23F;
+  --color-yellow-hover: #F4C01F;
+  --color-yellow-active: #D9A70F;
+  --color-red: #C42135;
+  --color-success: #1B6B45;
+  --color-disabled: #DDE2EF;
+  --color-focus: #1B3FA0;
+  --color-focus-inverse: #FFD23F;
+  --color-tape: #FFE9A8;
+  --color-stain: rgba(27, 63, 160, 0.16);
 
   /* Type */
-  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-body: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Anton", Impact, "Arial Narrow Bold", sans-serif;
+  --font-body: "Space Grotesk", "Trebuchet MS", Arial, sans-serif;
+  --font-scan: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --font-label: "IBM Plex Mono", "Courier New", monospace;
 
-  --text-xs: 0.8125rem;   /* 13px */
-  --text-sm: 0.9375rem;   /* 15px */
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
   --text-base: 1.0625rem; /* 17px */
-  --text-lg: 1.25rem;     /* 20px */
-  --text-xl: 1.5rem;      /* 24px */
-  --text-2xl: 2rem;       /* 32px */
-  --text-3xl: 2.75rem;    /* 44px */
-  --text-4xl: 3.5rem;     /* 56px */
-  --text-5xl: 4.75rem;    /* 76px */
+  --text-md: 1.125rem;   /* 18px */
+  --text-lg: 1.5rem;     /* 24px */
+  --text-xl: 1.875rem;   /* 30px */
+  --text-2xl: 2.5rem;    /* 40px */
+  --text-3xl: 3rem;      /* 48px */
+  --text-4xl: 4.25rem;   /* 68px */
 
-  --leading-tight: 1.02;
-  --leading-snug: 1.15;
+  --leading-tight: 1.0;
+  --leading-snug: 1.2;
   --leading-normal: 1.5;
-  --leading-relaxed: 1.62;
+  --leading-relaxed: 1.6;
 
-  --tracking-tight: -0.025em;
-  --tracking-wide: 0.09em;
+  --tracking-wide: 0.08em;
 
   --weight-regular: 400;
+  --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 700;
 
@@ -62,27 +71,35 @@
   --space-9: 5.5rem;
 
   /* Radii */
-  --radius-sm: 3px;
-  --radius-md: 6px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-phone: 34px;
 
   /* Borders */
   --border-hair: 1px;
   --border-strong: 2px;
   --border-rule: 3px;
 
-  /* Shadows: hard offset, print-like */
-  --shadow-card: 6px 6px 0 rgba(34, 28, 22, 0.14);
-  --shadow-lift: 2px 2px 0 var(--color-border-strong);
+  /* Shadows: hard offset, index-card ink */
+  --shadow-card: 8px 8px 0 var(--color-cobalt-deep);
+  --shadow-pop: 6px 6px 0 var(--color-yellow);
+  --shadow-panel: 8px 8px 0 var(--color-cobalt);
+  --shadow-btn: 3px 3px 0 var(--color-ink);
+  --shadow-chip: 4px 4px 0 var(--color-ink);
+  --shadow-phone: 10px 10px 0 var(--color-cobalt);
 
   /* Motion */
-  --duration-fast: 120ms;
-  --duration-base: 220ms;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 140ms;
+  --duration-base: 240ms;
+  --duration-enter: 420ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-stamp: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* Layout */
-  --container-max: 74rem;
+  --container-max: 72rem;
   --gutter: clamp(1.25rem, 4vw, 3rem);
-  --measure: 36rem;
+  --measure: 34rem;
   --tap-min: 2.75rem;
   --focus-offset: 3px;
 }
