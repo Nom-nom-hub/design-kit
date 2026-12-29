@@ -1,7 +1,7 @@
 {
   "label": "after",
   "page": "after/index.html",
-  "measuredAt": "2026-12-29T22:59:45.537Z",
+  "measuredAt": "2026-12-29T23:02:47.551Z",
   "chromium": "161.0.8219.4",
   "url": "file:///home/runner/work/design-kit/design-kit/examples/potluck/after/index.html",
   "viewports": {
@@ -141,6 +141,78 @@
         },
         "fillerHits": [],
         "defaultPaletteHits": []
+      },
+      "productSignals": {
+        "warmDefault": {
+          "creamSurfaces": [
+            {
+              "hex": "#F6F0E2",
+              "where": "header.site-header"
+            },
+            {
+              "hex": "#FFFCF4",
+              "where": "article.plan"
+            },
+            {
+              "hex": "#EBE0C8",
+              "where": "footer.site-footer"
+            }
+          ],
+          "rustAccents": [
+            {
+              "hex": "#B0331A",
+              "where": "p.section-num text"
+            }
+          ],
+          "hit": true
+        },
+        "editorialHero": {
+          "h1FontSize": 44,
+          "h1Family": "Fraunces, \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif",
+          "h1Serif": true,
+          "firstViewport": {
+            "images": 0,
+            "illustrations": 0,
+            "uiControls": 0
+          },
+          "hit": false
+        },
+        "productUi": {
+          "controlsInMain": 2,
+          "firstViewportControls": 0,
+          "labels": [
+            "input#recipe-link.recipe-form__input",
+            "button#recipe-submit.button"
+          ]
+        },
+        "visualMix": {
+          "images": 0,
+          "imagesFirstViewport": 0,
+          "illustrations": 0,
+          "illustrationsFirstViewport": 0,
+          "textures": 0,
+          "keyframes": 0,
+          "animatedElements": 0
+        },
+        "images": [],
+        "illustrations": [],
+        "numberedProof": [
+          {
+            "selector": "section#how.how",
+            "heading": "Three steps, no recipe-box guilt.",
+            "items": [
+              "1 Point your phone at the card. One photo of",
+              "2 Fix what the scan got wrong. “1 tbs” becom",
+              "3 Cook from it with wet hands. Cook mode set"
+            ]
+          }
+        ],
+        "twoPriceCards": [],
+        "motion": {
+          "keyframes": [],
+          "animatedElements": [],
+          "textureElements": []
+        }
       },
       "structure": {
         "headings": [
@@ -366,6 +438,86 @@
         "fillerHits": [],
         "defaultPaletteHits": []
       },
+      "productSignals": {
+        "warmDefault": {
+          "creamSurfaces": [
+            {
+              "hex": "#F6F0E2",
+              "where": "body"
+            },
+            {
+              "hex": "#FFFCF4",
+              "where": "article.plan"
+            },
+            {
+              "hex": "#EBE0C8",
+              "where": "footer.site-footer"
+            }
+          ],
+          "rustAccents": [
+            {
+              "hex": "#B0331A",
+              "where": "p.section-num text"
+            }
+          ],
+          "hit": true
+        },
+        "editorialHero": {
+          "h1FontSize": 76,
+          "h1Family": "Fraunces, \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif",
+          "h1Serif": true,
+          "firstViewport": {
+            "images": 0,
+            "illustrations": 0,
+            "uiControls": 0
+          },
+          "hit": true
+        },
+        "productUi": {
+          "controlsInMain": 2,
+          "firstViewportControls": 0,
+          "labels": [
+            "input#recipe-link.recipe-form__input",
+            "button#recipe-submit.button"
+          ]
+        },
+        "visualMix": {
+          "images": 0,
+          "imagesFirstViewport": 0,
+          "illustrations": 0,
+          "illustrationsFirstViewport": 0,
+          "textures": 0,
+          "keyframes": 0,
+          "animatedElements": 0
+        },
+        "images": [],
+        "illustrations": [],
+        "numberedProof": [
+          {
+            "selector": "section#how.how",
+            "heading": "Three steps, no recipe-box guilt.",
+            "items": [
+              "1 Point your phone at the card. One photo of",
+              "2 Fix what the scan got wrong. “1 tbs” becom",
+              "3 Cook from it with wet hands. Cook mode set"
+            ]
+          }
+        ],
+        "twoPriceCards": [
+          {
+            "selector": "div.plans",
+            "cards": [
+              "The Box $0 Free, forever. Up to 25 recipes. Scan",
+              "FOR THE WHOLE FAMILY Family Table $4/month One b"
+            ]
+          }
+        ],
+        "motion": {
+          "keyframes": [],
+          "animatedElements": [],
+          "textureElements": []
+        }
+      },
       "structure": {
         "headings": [
           {
@@ -517,5 +669,11 @@
     "disabledReached": true,
     "successReached": true,
     "errorReached": true
+  },
+  "productDemo": {},
+  "reducedMotion": {
+    "elementsWithMotion": 0,
+    "examples": [],
+    "pass": true
   }
 }
