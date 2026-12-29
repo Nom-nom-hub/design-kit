@@ -1,105 +1,68 @@
 # Review: Potluck landing page
 
-> Design folder: designs/001-potluck-landing | Verdict: PASS | Date: 2026-12-29
-> Constitution: v1.0.0 | Viewports: 360px, 1440px | Screenshots: review-360.png, review-1440.png
-> Rule: FAIL if any CRITICAL or HIGH finding exists. Fix, then re-review until PASS.
-> Graded from the running page `after/index.html` in headless Chromium 161.0.8219.4 (Playwright 1.66.1) by `verify.mjs`. Raw numbers: `after/measurements.json`. Nothing here is estimated.
+> Design folder: designs/001-potluck-landing | Date: 2026-12-29 | Round 2 | Constitution v2.0.0
+> Reviewed against: S-01 to S-18, B-001 to B-003, A-001 to A-007, C-001 to C-003, directions in `direction.md`.
+> Verdict: **PASS** | Slop findings: **0** | Bar: **PASS**
 
-## 1. Verdict
+## The bar to clear (B-001 to B-003)
 
-**PASS** — 0 critical, 0 high, 0 medium, 0 low.
+**B-001: the one named idea, as written in `direction.md` section 1:**
 
-- Screenshots: `review-360.png` (360×5672) and `review-1440.png` (1440×3709), full page at device pixel ratio 1.
-- Token audit: 58 tokens defined in `tokens.css`, 58 used, 0 raw hex/rgb/hsl values and 0 raw font-size or spacing values in `after/styles.css` and `after/index.html`. The only raw px values are the documented breakpoints (640, 900, 899) and the weight descriptors inside `@font-face`.
+> The page that puts the stained handwritten card next to the typewritten recipe and lets you tap the word the scan got wrong before you start cooking.
 
-## 2. Measured checks
+**B-002: What is the one thing you remember?**
 
-| Check | Target | 360px | 1440px | Result |
-|-------|--------|-------|--------|--------|
-| Horizontal overflow (scrollWidth vs viewport) | none | 360 vs 360 | 1440 vs 1440 | Pass |
-| Text contrast (lowest ratio) | >= 4.5:1 | 4.81:1 (0 failures of 76 text nodes; 1 placeholder at 7.56:1) | 4.81:1 (0 failures of 76 text nodes; 1 placeholder) | Pass |
-| Tap targets under 44x44px | 0 | 0 of 19; smallest 74×44 | 0 of 19; smallest 74×44 | Pass |
-| 200% zoom at 1440: sideways scroll / clipped / off-screen text | none | n/a (phone width not in the zoom check) | layout 720; scrollWidth 1440; 0 clipped; 0 off-screen | Pass |
-| Console errors, page errors, failed requests | 0 | 0 | 0 | Pass |
-| Empty state shown | yes | yes on load: "No cards yet." | yes | Pass |
-| Error state shown | yes | yes: empty submit "Nothing to add yet. Paste a recipe link or type a dish name."; short input "That is too short to be a link or a dish name. Check it and try again." | — | Pass |
-| Success state shown | yes | yes: card row + "Saved to your box: Sunday sauce, low and slow." (button still active, fill rgb(138, 37, 18) under the pointer) | — | Pass |
-| Disabled state shown | yes | yes after 3 cards: submit `disabled`; computed fill rgb(235, 224, 200) = `--color-surface-2`, text rgb(91, 81, 69) = `--color-text-muted`, cursor `not-allowed`; success line adds the 3-card limit | — | Pass |
-| Fonts in use | two families | body Public Sans, headings Fraunces; loaded faces Fraunces 700, Public Sans 400, Public Sans 600 | same | Pass |
-| Keyboard focus outline (first 4 tab stops) | >= 2px, >= 3:1 | solid 3px rgb(29, 79, 120), offset 3px (7.57:1 on page) | same | Pass |
-| Landmarks / unnamed controls | header, main, footer; 0 unnamed | header 1, nav 2, main 1, footer 1; 0 unnamed controls; 0 `img`, 0 `svg` | same | Pass |
+The yellow fix chip sitting on the typed white card, overlapping the stained handwritten scan, reading "Tap to fix “1 tbs” → “1 tbsp”". You remember the moment the typed word flips to "1 tbsp" and the status turns from "1 word to check" to "Fixed", while the scan keeps the handwriting as it was written. It is specific to this product and cannot be said of a generic landing page.
 
-State check at 360px (`#recipe-form`):
+Generic answers that would fail: "clean", "warm", "modern", "editorial", "nice colors". None is used.
 
-- Empty on load: `#box-empty` visible ("No cards yet."), list hidden.
-- Empty submit: error visible, `aria-invalid="true"`, success hidden, focus back in `#recipe-link`.
-- Short input "hi": error visible with the ST-003 copy, `aria-invalid="true"`.
-- Add 1 "Sunday sauce, low and slow": 1 row, success visible, error hidden, empty hidden, button active (rgb(138, 37, 18) = `--color-accent-hover` from pointer hover), focus in field.
-- Add 2 "https://example.com/pie": 2 rows, title "Link from example.com".
-- Add 3 "Grandma's pancakes": 3 rows, submit `disabled`, success line adds "The demo box holds 3 cards, so adding is off until you reload."
+**B-003: Where does the page show the product doing its job?**
 
-## 3. Slop list (constitution section 4)
+1. Hero, `figure#try` (controls `#fix-chip`, `#typed-card`, `#fix-status`, `#typed-amount`): the scanned card "Grandma Rose · Card 014" sits beside the typed copy; clicking the chip changes `#typed-amount` from "1 tbs" to "1 tbsp", `#fix-status` to "Fixed", `aria-pressed=true`. The scan card is unchanged. Verified in Chromium: fix=yes.
+2. Cook band, `section#cook` (controls `.phone`, `.cook-step` ×4, `#cook-progress`, `#cook-bar`): the phone mock runs cook mode; tapping two steps gives "2 of 4 steps done" and bar width 50%. Verified in Chromium: cook=yes.
+3. Box band, `section#box` (controls `#recipe-form`, `#recipe-link`, `#recipe-submit`, `#box-empty`, `#box-list`, `#recipe-success`, `#recipe-error`): submitting a link or dish name adds an index card, empty and short entries show errors, the third card disables the button. Verified in Chromium: states yes.
+4. Box band, `figure.illustration` (seller `svg[role="img"]`, title "An open recipe box packed with index cards and a wooden spoon", 336×224 at 1440): self-made drawing of the box that holds the cards, credited in the figcaption and footer.
 
-| Rule | What it catches | Result | Evidence |
-|------|-----------------|--------|----------|
-| S-01 | Purple or blue gradient hero | Pass | 0 elements with a gradient background at either width. Hero sits on solid rgb(246, 240, 226) = `--color-bg` #F6F0E2. |
-| S-02 | Three icon cards in a row | Pass | 0 three-item equal rows at either width. How it works is a ruled `<ol>` list; Pricing has 2 plan cards. |
-| S-03 | Fake stat cards | Pass | No stat cards. The only large numbers found are step ordinals "1", "2", "3" at 56px and plan prices "$0", "$4" at 44px, the latter marked as sample content. |
-| S-04 | Emoji in headings, buttons or titles | Pass | 0 emoji in any text leaf (© in the footer is a legal sign, not emoji). Markers are text "+", "−" and "—". |
-| S-05 | Everything centered | Pass | Text alignment: 50 of 50 leaf text blocks left-aligned, 0 centered at both widths. |
-| S-06 | Glass blur panels | Pass | 0 elements with `backdrop-filter`. Cards are opaque `--color-surface` #FFFCF4. |
-| S-07 | Inter as the only font | Pass | Headings resolve to Fraunces, body to Public Sans; loaded faces Fraunces 700, Public Sans 400, Public Sans 600. Inter is not loaded. |
-| S-08 | Gradient logo wordmark | Pass | 0 gradient-clipped text elements. Wordmark is plain text in `--color-text`. |
-| S-09 | Filler copy | Pass | 0 hits for the 12 tracked filler terms ("unlock the power", "next level", "revolutionize", "seamlessly", "elevate", "AI-powered", ...). |
-| S-10 | Generic stock hero art | Pass | 0 `img`, 0 `svg`. The hero shows a real HTML recipe card with the CP-005 text. |
-| S-11 | Default Tailwind indigo/slate palette | Pass | 0 hits for the tracked default hex values (#6366f1, #8b5cf6, #4f46e5, #0f172a, #64748b, #e2e8f0, #94a3b8, #f8fafc, #667eea, #764ba2, #2563eb). |
-| S-12 | Pill badge eyebrow above the title | Pass | 0 capsule elements. The kicker is uppercase text with a 3px top rule, no fill and no badge shape. |
+Not generic: the product UI appears in the first viewport and again in two further sections with working controls.
 
-## 4. Constitution check
+## Slop findings
 
-| Rule | Result | Evidence |
-|------|--------|----------|
-| C-001 | Pass | Hero shows the sample recipe card (`.recipe-card`, `figure` + `article` + `figcaption`); 0 images, 0 svg. |
-| C-002 | Pass | Palette tokens only: bg #F6F0E2, surface #FFFCF4, surface-2 #EBE0C8, text #221C16, accent #B0331A; 0 gradients, 0 backdrop blur, 0 default-palette hits. |
-| C-003 | Pass | 50/50 text blocks left-aligned; paragraphs capped at `--measure` 36rem. |
-| C-004 | Pass | Heading family Fraunces; body family Public Sans; both loaded from `after/fonts/`. |
-| A-001 | Pass | Lowest ratio 4.81:1 (accent on surface-2); 0 failures of 76 text nodes + 1 placeholder (7.56:1) at both widths. |
-| A-002 | Pass | scrollWidth 360 vs 360 at 360px; 1440 vs 1440 at 1440px. |
-| A-003 | Pass | 19 controls, 0 under 44×44 at 360px and 1440px; smallest 74×44. |
-| A-004 | Pass | 200% zoom at 1440: layout 720, scrollWidth 1440, 0 clipped, 0 off-screen text. |
-| A-005 | Pass | First 4 tab stops: outline solid 3px rgb(29, 79, 120) = `--color-focus`, offset 3px; 7.57:1 on bg, 8.39:1 on surface, 6.56:1 on surface-2. |
-| A-006 | Pass | One h1 ("The recipes that raised you, kept in one safe place."), h2 per section, h3 for steps and plans; landmarks header 1, nav 2, main 1, footer 1; 0 unnamed controls. |
-| A-007 | Pass | `prefers-reduced-motion: reduce` sets transitions and animations to none and scroll-behavior to auto in `after/styles.css`; no keyframes exist. |
-| A-008 | Pass | Empty, two error messages, success, disabled and field states reached in Chromium (section 2); loading n/a: local add, no network. |
-| S-01 | Pass | See section 3. |
-| S-02 | Pass | See section 3. |
-| S-03 | Pass | See section 3. |
-| S-04 | Pass | See section 3. |
-| S-05 | Pass | See section 3. |
-| S-06 | Pass | See section 3. |
-| S-07 | Pass | See section 3. |
-| S-08 | Pass | See section 3. |
-| S-09 | Pass | See section 3. |
-| S-10 | Pass | See section 3. |
-| S-11 | Pass | See section 3. |
-| S-12 | Pass | See section 3. |
+| Rule | Finding | Severity |
+|------|---------|----------|
+| S-01 to S-12 | None. Family 1 counters all 0 in `after/measurements.json`. | — |
+| S-13 Cream beige page with rust/terracotta accent | None. Page `#F2F5FC` is hue 222°, 63% saturation, 97% lightness; no cream/beige surface; red `#C42135` is hue 353° (crimson mark), not rust. `creamRustPair` false. | — |
+| S-14 Oversized editorial serif hero with no visual anchor | None. H1 and H2s use Anton (display sans); no serif family loaded or measured; hero first viewport holds the card pair and the fix chip. `serifHero` false. | — |
+| S-15 Product landing page that never shows the product working | None. Working UI in hero, cook and box bands; product demo checks fix=yes, cook=yes. `productNeverShown` false. | — |
+| S-16 Page whose whole look is words and rules | None. 1 self-made SVG illustration, 3 keyframes, 3 animated elements, 2 hard-shadow cards and a phone mock. `wordsOnly` false. | — |
+| S-17 Numbered 1-2-3 "how it works" as the main proof | None. `numberedProof` 0; no step section in the main flow. | — |
+| S-18 Two pricing cards side by side | None. `twoPriceCards` 0; one ink price band with one sentence and one button. | — |
+| B-001 to B-003 | None. Answered above with evidence. | — |
 
-## 5. Findings
+## Measurable checks
 
-| ID | Severity | Rule / Requirement | Finding | Where | Fix |
-|----|----------|--------------------|---------|-------|-----|
-| — | — | — | No findings. | — | — |
+| ID | Check | Result | Evidence |
+|----|-------|--------|----------|
+| A-001 | Contrast ≥ 4.5:1 | Pass | min 5.71:1, 0 failures of 73 (+1 placeholder) |
+| A-002 | No sideways scroll at 360 and 1440 | Pass | scrollWidth 360/1440 equals viewport |
+| A-003 | Tap targets ≥ 44×44 at 360 | Pass | 0 of 19 fail, smallest 57×44 |
+| A-004 | 200% zoom | Pass | layout 720, scrollWidth 1440, clipped 0, off-screen 0 |
+| A-005 | Keyboard and visible focus | Pass | native links, buttons, input; 3px focus ring, 3px offset, inverse on dark bands; 7 controls in main |
+| A-006 | Console errors / failed requests | Pass | 0 / 0 |
+| A-007 | Motion respects reduced motion | Pass | 3 animated elements and 3 keyframes at 1440 normally; 0 with motion under reduce |
+| C-001 | One named idea (B-001) | Pass | named idea sentence repeated in hero and section subheads |
+| C-002 | Idea not from a template | Pass | index-card workbench, hard offset shadows, rotated cards, fixed-price ink band |
+| C-003 | Copy specific to Paper Spoon | Pass | scan card, typed copy, fix chip, cook steps, recipe box |
 
-Counts: CRITICAL 0 | HIGH 0 | MEDIUM 0 | LOW 0.
+## States
 
-## 6. What works (keep)
+Empty, error (empty and short), success (1 to 3 cards), disabled (3 cards), fix chip unfixed/fixed, cook steps unchecked/checked: all present and checked in Chromium (`designs/001-potluck-landing/analyze-report.md`). Loading: n/a, no network requests.
 
-- The hero shows the product: a real recipe card with ruled ingredient lines, an offset hard shadow and a red rule beside the note.
-- The box demo reaches every state in the browser: empty, two errors, success, 3-card disabled; the collapsed sequence is in section 2.
-- Palette and typography hold up at both widths: card text, muted text, placeholders, error and success lines all pass 4.5:1; lowest pair is 4.81:1.
-- Phone layout at 360px is fluid: no sideways scroll, 44px tap targets, headings and card wrap cleanly.
+## Honest notes
 
-## 7. Next action
+- Price is sample content, marked in the copy; there is one price statement, not a plan table.
+- The demo box list, cook progress and fixed word live in memory and reset on reload.
+- The v0.1 after page (cream `#F6F0E2` / rust `#B0331A`, Fraunces hero, all text) now fails the expanded gate: its findings are kept in `CHANGELOG.md` under "v0.1 output, now fails under the expanded slop list".
 
-- Ship. No fixes needed.
-- After any code change, re-run `npm run verify:after` (or let `.github/workflows/demo-verify.yml` run it) and re-review; never keep a stale PASS.
+## Verdict
+
+PASS with 0 slop findings. Cleared by review.
