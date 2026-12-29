@@ -6,6 +6,12 @@
 
 ## 1. Direction summary
 
+**Named idea (B-001):** The page that ...
+
+<!-- One sentence a stranger could repeat. It names ONE thing a person can see on the screen (a visual, a working
+     control, a layout), never a feeling. "Clean", "warm", "modern" or "editorial" is not an idea.
+     `review` quotes this sentence and fails if the page is not built around it. -->
+
 <!-- 2 to 3 sentences. Every claim points at a token or a measured value below. -->
 
 ## 2. Color
@@ -104,15 +110,20 @@
 
 ## 11. Constitution check gate
 
-<!-- List EVERY rule ID from the constitution (C-, A-, S-). Pass or Fail with evidence.
+<!-- List EVERY rule ID from the constitution (C-, B-, A-, S-01 to S-18 and any S-19+). Pass or Fail with evidence.
      Any Fail MUST appear in the Violations table with a justification and a fix.
      Do not move on with an unexplained Fail. -->
 
 | Rule | Requirement (short) | Result | Evidence |
 |------|---------------------|--------|----------|
 | C-001 |  | Pass |  |
+| B-001 | Named idea sentence | Pass |  |
+| B-002 | Product does its job on screen | Pass |  |
+| B-003 | Review can answer both bar questions with evidence | Pass |  |
 | A-001 |  | Pass |  |
 | S-01 |  | Pass |  |
+| S-13 |  | Pass |  |
+| S-18 |  | Pass |  |
 
 ### Violations
 
