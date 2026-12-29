@@ -124,7 +124,7 @@ The slop rules live in the constitution template as `S-01` to `S-18`: concrete M
 | `S-11` | The default Tailwind indigo/violet + slate palette, unchanged |
 | `S-12` | A pill badge eyebrow above the title |
 
-**Family 2, the "tasteful" defaults (`S-13` to `S-18`):** what a page lands on when it dodges family 1 and has no idea of its own.
+**Family 2, the "tasteful" defaults (`S-13` to `S-18`):** what a page lands on when it dodges family 1 and has no idea of its own. This is the family that the v0.1 Paper Spoon after page tripped: it passed `S-01` to `S-12` with 0 findings and still failed every rule below (see the [changelog](CHANGELOG.md)).
 
 | Rule | Must not ship | What it looks like |
 | --- | --- | --- |
@@ -149,18 +149,40 @@ The constitution also sets accessibility floors (`A-001` to `A-008`): 4.5:1 body
 
 ## Demo: Paper Spoon, before and after
 
-[`examples/potluck`](examples/potluck/README.md) is one small static landing page (no build step) for **Paper Spoon**, a fictional family recipe box. The "before" page is a deliberately sloppy AI-style landing page. The "after" page is the same product built through the whole flow.
+[`examples/potluck`](examples/potluck/README.md) is one small static landing page (no build step) for **Paper Spoon**, a fictional family recipe box. The "before" page is a deliberately sloppy AI-style landing page. The "after" page is the same product built through the whole flow, now in its round 2 form: the **index-card workbench**.
 
-| Before (sloppy) | After (Design Kit flow) |
+| Before (sloppy) | After (Design Kit flow, round 2) |
 | --- | --- |
 | ![Paper Spoon before page at 1440px](examples/potluck/before/screenshots/before-1440.png) | ![Paper Spoon after page at 1440px](examples/potluck/designs/001-potluck-landing/review-1440.png) |
 
 360px screenshots: [before](examples/potluck/before/screenshots/before-360.png), [after](examples/potluck/designs/001-potluck-landing/review-360.png).
 
-The after build is a full run of the flow: [design.md](examples/potluck/designs/001-potluck-landing/design.md) -> [direction.md](examples/potluck/designs/001-potluck-landing/direction.md) + [tokens.css](examples/potluck/designs/001-potluck-landing/tokens.css) -> [tasks.md](examples/potluck/designs/001-potluck-landing/tasks.md) -> [checklist.md](examples/potluck/designs/001-potluck-landing/checklist.md) -> implement -> [review.md](examples/potluck/designs/001-potluck-landing/review.md), plus the [analyze report](examples/potluck/designs/001-potluck-landing/analyze-report.md) and the demo [constitution](examples/potluck/.designkit/memory/constitution.md).
+The after build is a full run of the flow: [design.md](examples/potluck/designs/001-potluck-landing/design.md) -> [direction.md](examples/potluck/designs/001-potluck-landing/direction.md) + [tokens.css](examples/potluck/designs/001-potluck-landing/tokens.css) -> [tasks.md](examples/potluck/designs/001-potluck-landing/tasks.md) -> [checklist.md](examples/potluck/designs/001-potluck-landing/checklist.md) -> implement -> [review.md](examples/potluck/designs/001-potluck-landing/review.md), plus the [analyze report](examples/potluck/designs/001-potluck-landing/analyze-report.md) and the demo [constitution](examples/potluck/.designkit/memory/constitution.md) (v2.0.0).
+
+**The one named idea (`B-001`):** *the page that puts the stained handwritten card next to the typewritten recipe and lets you tap the word the scan got wrong before you start cooking.*
+
+- Hero (cobalt band): the scanned "Sunday Sauce" card from Grandma Rose sits beside the typed copy; the yellow fix chip reads "Tap to fix “1 tbs” → “1 tbsp”" and tapping it changes the typed word, the status and the chip while the scan stays as written.
+- Cook mode (butter yellow band): a phone mock with four tappable steps, live progress text and a progress bar.
+- The box (paper band): a self-made recipe-box SVG illustration with credit, and a working form with empty, error, success and disabled states.
+- Price (ink band): one price sentence and one button. No plan cards, no 1-2-3 list.
+
+Measured in real Chromium 161.0.8219.4 (`examples/potluck/after/measurements.json`):
+
+| Check | Before | After (round 2) |
+| --- | --- | --- |
+| Horizontal overflow at 360px | 904px vs 360 (fail) | none (360 vs 360) |
+| Text contrast, lowest | 1:1, 27 of 63 fail | 5.71:1, 0 of 73 fail (+1 placeholder) |
+| Tap targets under 44x44 at 360px | 14 of 15 fail | 0 of 19 fail, smallest 57x44 |
+| 200% zoom at 1440px | 7 text elements off-screen (fail) | pass, 0 clipped, 0 off-screen |
+| Console errors | 2 | 0 |
+| Fonts | Inter only | Anton, Space Grotesk, Caveat, IBM Plex Mono |
+| Slop rules | S-01 to S-12: 12 of 12 fail | S-01 to S-18: 0 findings |
+| Bar `B-001` to `B-003` | no named idea, no product shown (fail) | answered with selectors and measured states (pass) |
+| Working product UI | none | fix chip (`1 tbs` to `1 tbsp`), 4 cook steps (2 taps to 50%), box form |
 
 - Before review: **FAIL** (19 critical, 3 high), every finding citing a rule in [before/review.md](examples/potluck/before/review.md).
-- After review: **PASS** (0 critical, 0 high, 0 medium, 0 low) in [review.md](examples/potluck/designs/001-potluck-landing/review.md) — v0.1 output. Under the expanded v0.2 slop list this page now fails S-13 to S-18; see the changelog.
+- After review: **PASS** (0 critical, 0 high, 0 medium, 0 low, 0 slop findings under `S-01` to `S-18`, both bar questions answered) in [review.md](examples/potluck/designs/001-potluck-landing/review.md).
+- Honesty: the v0.1 after page (cream `#F6F0E2` + rust `#B0331A`, Fraunces hero, all text, 1-2-3 steps, two price cards) passed the old gate and now fails `S-13` to `S-18` and `B-001` to `B-003`. Its regrade table is in the [changelog](CHANGELOG.md#v01-output-now-fails-under-the-expanded-slop-list), and the page itself stays in git history at `131c2e7`.
 
 ## Status
 
