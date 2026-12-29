@@ -2,7 +2,7 @@
 
 **A Spec Kit-style toolkit for frontend design that beats AI slop.** Write the design spec before the code, lock it into tokens, then build and grade the page against real browser measurements.
 
-Design Kit copies the machine of [GitHub Spec Kit](https://github.com/github/spec-kit) and swaps the software spec for a design spec. One small CLI drops templates, a folder helper and nine agent commands into your repo. The commands walk one page at a time from a written brief to exact tokens to code, and end with a review that fails on a short list of concrete slop rules.
+Design Kit copies the machine of [GitHub Spec Kit](https://github.com/github/spec-kit) and swaps the software spec for a design spec. One small CLI drops templates, a folder helper and nine agent commands into your repo. The commands walk one page at a time from a written brief to exact tokens to code, and end with a review that fails on two families of concrete slop rules and a positive bar to clear: one named idea, and the product shown doing its job.
 
 Python standard library only. No runtime dependencies. MIT license. Works with Claude Code, Cursor and Codex.
 
@@ -16,7 +16,7 @@ Implementation never starts without `direction.md` and `tokens.css`. If the revi
 
 ## Install
 
-v0.1 is not on PyPI yet. Install from the repo:
+v0.2 is not on PyPI yet. Install from the repo:
 
 ```sh
 git clone https://github.com/Nom-nom-hub/design-kit.git
@@ -66,12 +66,12 @@ Every command file states what it reads, what it writes, hard rules and "Done Wh
 | `constitution` | `.designkit/memory/constitution.md`, the constitution template, real project facts, owner answers | `.designkit/memory/constitution.md` (versioned: semantic version, ratified date, last amended date) |
 | `design` | ratified constitution, design template, owner brief, 2-3 real reference sites | `designs/NNN-slug/design.md` (IDs `VR-###`, `CP-###`, `IX-###`, `ST-###`, priorities P1-P3, measurable checks) |
 | `clarify` | `design.md`, constitution, earlier answers | `design.md` only: answers in place plus a Clarifications log (up to 5 questions, one at a time) |
-| `direction` | ratified constitution, clarified `design.md`, direction template and token starter | `designs/NNN-slug/direction.md` and `designs/NNN-slug/tokens.css` (exact values, all component states, constitution check gate) |
+| `direction` | ratified constitution, clarified `design.md`, direction template and token starter | `designs/NNN-slug/direction.md` and `designs/NNN-slug/tokens.css` (named idea sentence, exact values, all component states, constitution check gate) |
 | `tasks` | `design.md`, `direction.md`, `tokens.css`, constitution, tasks template | `designs/NNN-slug/tasks.md` (priority order, `[P]` markers, requirement IDs, coverage table) |
 | `analyze` | constitution, `design.md`, `direction.md`, `tokens.css`, `tasks.md`, optional `checklist.md` | Nothing. Strictly read-only: prints a CRITICAL / HIGH / MEDIUM / LOW report |
 | `checklist` | `design.md`, `direction.md`, `tokens.css`, `tasks.md`, constitution, checklist template | `designs/NNN-slug/checklist.md` (yes/no owner questions, each traced to an ID) |
 | `implement` | constitution, `design.md`, `direction.md`, `tokens.css`, `tasks.md`, `checklist.md` | App files, built from `tokens.css` only; ticks `tasks.md` phase by phase |
-| `review` | constitution, the design folder files, review template, the running page | `review.md` and `review-360.png` + `review-1440.png`; on FAIL, fixes and a full re-review |
+| `review` | constitution, the design folder files, review template, the running page | `review.md` (bar-to-clear answers, measured checks, slop table, findings) and `review-360.png` + `review-1440.png`; on FAIL, fixes and a full re-review |
 
 ## What `init` puts in your repo
 
@@ -105,7 +105,9 @@ my-app/
 
 ## The slop list
 
-The slop rules live in the constitution template as `S-01` to `S-12`: concrete MUST NOT rules, each with a short "What it looks like" line so an agent can spot it. The `review` command cites the rule numbers, and any hit is CRITICAL.
+The slop rules live in the constitution template as `S-01` to `S-18`: concrete MUST NOT rules in two families, each with a short "What it looks like" line so an agent can spot it. The `review` command cites the rule numbers, and any hit is CRITICAL.
+
+**Family 1, the loud AI defaults (`S-01` to `S-12`):**
 
 | Rule | Must not ship |
 | --- | --- |
@@ -122,6 +124,27 @@ The slop rules live in the constitution template as `S-01` to `S-12`: concrete M
 | `S-11` | The default Tailwind indigo/violet + slate palette, unchanged |
 | `S-12` | A pill badge eyebrow above the title |
 
+**Family 2, the "tasteful" defaults (`S-13` to `S-18`):** what a page lands on when it dodges family 1 and has no idea of its own.
+
+| Rule | Must not ship | What it looks like |
+| --- | --- | --- |
+| `S-13` | The cream + terracotta "warm" default palette | Cream/off-white/beige background plus rust/terracotta/burnt-orange accent, both as computed HSL ranges |
+| `S-14` | An oversized editorial serif hero with no visual anchor | h1 at 56px+ in a serif family on a flat background, first 800px has no image, illustration or product UI control |
+| `S-15` | A product landing page that never shows the product working | Only copy; no rendered product screen, UI mock or live demo doing the product's main job in the first two viewports |
+| `S-16` | An entire look made of words and rules | 0 images, 0 drawn illustrations, 0 rendered product UI, 0 texture layers, 0 keyframe animations |
+| `S-17` | A numbered 1-2-3 "how it works" list as the main proof | "How it works" / "Three steps" section with exactly 3 numbered plain items and no product UI inside |
+| `S-18` | Two pricing cards side by side as the pricing section | Exactly 2 plan cards in one row, each with a price, a short list and its own button |
+
+## The bar to clear
+
+The slop list says what a page must not look like. The constitution also carries a positive gate, `B-001` to `B-003`:
+
+- `B-001`: every screen has ONE named idea, written in `direction.md` section 1 as one sentence a stranger could repeat: "The page that ...".
+- `B-002`: the screen shows the product doing its job, with a rendered UI, product output or live demo in the first viewport (or right after the copy on phone).
+- `B-003`: `review.md` answers two questions with visible evidence: "What is the one thing you remember?" and "Where does the page show the product doing its job?". An empty answer, a restatement of the brief, or a mood word alone ("clean", "warm", "modern", "editorial", ...) is a CRITICAL fail.
+
+A page that is only safe, warm and well-spaced fails this gate even when it passes every slop rule.
+
 The constitution also sets accessibility floors (`A-001` to `A-008`): 4.5:1 body contrast, 3:1 large text, 44x44px tap targets, no sideways scroll at 360px, readable at 200% zoom, visible focus, no meaning by color alone.
 
 ## Demo: Paper Spoon, before and after
@@ -134,43 +157,18 @@ The constitution also sets accessibility floors (`A-001` to `A-008`): 4.5:1 body
 
 360px screenshots: [before](examples/potluck/before/screenshots/before-360.png), [after](examples/potluck/designs/001-potluck-landing/review-360.png).
 
-The after build is a full run of the flow: [design.md](examples/potluck/designs/001-potluck-landing/design.md) -> [direction.md](examples/potluck/designs/001-potluck-landing/direction.md) + [tokens.css](examples/potluck/designs/001-potluck-landing/tokens.css) -> [tasks.md](examples/potluck/designs/001-potluck-landing/tasks.md) -> [checklist.md](examples/potluck/designs/001-potluck-landing/checklist.md) -> implement -> [review.md](examples/potluck/designs/001-potluck-landing/review.md), plus the [analyze report](examples/potluck/designs/001-potluck-landing/analyze-report.md) and the demo [constitution](examples/potluck/.designkit/memory/constitution.md). 39 requirement IDs, 58 tokens (all used), 17 tasks, 21 checklist items.
+The after build is a full run of the flow: [design.md](examples/potluck/designs/001-potluck-landing/design.md) -> [direction.md](examples/potluck/designs/001-potluck-landing/direction.md) + [tokens.css](examples/potluck/designs/001-potluck-landing/tokens.css) -> [tasks.md](examples/potluck/designs/001-potluck-landing/tasks.md) -> [checklist.md](examples/potluck/designs/001-potluck-landing/checklist.md) -> implement -> [review.md](examples/potluck/designs/001-potluck-landing/review.md), plus the [analyze report](examples/potluck/designs/001-potluck-landing/analyze-report.md) and the demo [constitution](examples/potluck/.designkit/memory/constitution.md).
 
 - Before review: **FAIL** (19 critical, 3 high), every finding citing a rule in [before/review.md](examples/potluck/before/review.md).
-- After review: **PASS** (0 critical, 0 high, 0 medium, 0 low) in [review.md](examples/potluck/designs/001-potluck-landing/review.md).
-
-Measured in real Chromium (Playwright 1.66.1, Chromium 161.0.8219.4, DPR 1, 360x800 and 1440x800):
-
-| Check | Before | After |
-| --- | --- | --- |
-| Sideways scroll at 360px | `scrollWidth` 904 vs 360 | 360 vs 360, none |
-| Contrast, lowest ratio | 1:1; 27 of 63 text nodes fail | 4.81:1; 0 of 76 fail (placeholder passes at 7.56:1) |
-| Tap targets under 44x44 | 14 of 15 fail at 360 (smallest 58x27.5); 15 of 15 at 1440 | 0 of 19; smallest 74x44 |
-| 200% zoom at 1440px | `scrollWidth` 1808, 7 text nodes off-screen | layout 720, `scrollWidth` 1440, 0 clipped, 0 off-screen |
-| Console and request errors | 2 (missing `js/app.js`) | 0 |
-| Fonts in use | Inter only | Fraunces + Public Sans |
-| Slop signals (`S-01` to `S-12`) | 12 of 12 rules hit: 6 gradients, 3 three-item rows, 3 fake stat cards, 10 emoji, 35/35 centered blocks, 2 backdrop blurs, 1 gradient wordmark, 9 filler hits, 10 default palette hits, 10 pills | 0: the 5 large numbers are step ordinals and plan prices; 50/50 text blocks left-aligned |
-| Empty / error / success / disabled states | none exist | all four reached (`#recipe-form`) |
-
-Raw numbers: [`before/measurements.json`](examples/potluck/before/measurements.json) and [`after/measurements.json`](examples/potluck/after/measurements.json). To re-run:
-
-```sh
-cd examples/potluck
-npm install
-npx playwright install chromium
-npm run verify:before
-npm run verify:after
-```
-
-[`.github/workflows/demo-verify.yml`](.github/workflows/demo-verify.yml) runs the same two commands on demo changes outside `main` and on manual dispatch, then commits refreshed screenshots, `measurements.json` and self-hosted fonts (from pinned Fontsource npm packages) as Teck. That workflow produced the screenshots and numbers in the repo.
+- After review: **PASS** (0 critical, 0 high, 0 medium, 0 low) in [review.md](examples/potluck/designs/001-potluck-landing/review.md) — v0.1 output. Under the expanded v0.2 slop list this page now fails S-13 to S-18; see the changelog.
 
 ## Status
 
-v0.1. Honest notes:
+v0.2.0. Honest notes:
 
-- What is tested: the CLI and installed files (24 unit tests, `python3 -m unittest discover -s tests` from a clone: clean-folder init, every `--agent` value, `--all`, overwrite refusal, helper numbering), and the demo (measured in real Chromium by `verify.mjs`, both locally and in GitHub Actions).
+- What is tested: the CLI and installed files (27 unit tests, `python3 -m unittest discover -s tests` from a clone: clean-folder init, every `--agent` value, `--all`, overwrite refusal, helper numbering, both slop families and the bar-to-clear rules in the templates and commands), and the demo (measured in real Chromium by `verify.mjs`, both locally and in GitHub Actions).
 - What is not tested: the nine commands have been run on the Paper Spoon demo only. They are untested in real third-party projects, and the demo's flow files and reviews were written in a walkthrough by the owner, not by an independent user.
-- Not in v0.1: a Design Kit website, editor extensions, a hook system, a web UI, and a PyPI release.
+- Not in v0.2: a Design Kit website, editor extensions, a hook system, a web UI, and a PyPI release.
 
 ## License
 
