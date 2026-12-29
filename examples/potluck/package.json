@@ -10,10 +10,8 @@
   "devDependencies": {
     "@fontsource/anton": "6.0.1",
     "@fontsource/caveat": "6.0.1",
-    "@fontsource/fraunces": "6.0.2",
     "@fontsource/ibm-plex-mono": "6.0.1",
     "@fontsource/inter": "6.0.1",
-    "@fontsource/public-sans": "6.0.1",
     "@fontsource/space-grotesk": "6.0.1",
     "playwright": "1.66.1"
   }
