@@ -1,7 +1,7 @@
 {
   "label": "before",
   "page": "before/index.html",
-  "measuredAt": "2026-12-29T22:59:42.578Z",
+  "measuredAt": "2026-12-29T23:02:44.475Z",
   "chromium": "161.0.8219.4",
   "url": "file:///home/runner/work/design-kit/design-kit/examples/potluck/before/index.html",
   "viewports": {
@@ -554,38 +554,10 @@
             "radius": "999px"
           },
           {
-            "selector": "span.card-icon",
-            "text": "📸",
-            "width": 56,
-            "height": 56,
-            "radius": "999px"
-          },
-          {
-            "selector": "span.card-icon",
-            "text": "🔗",
-            "width": 56,
-            "height": 56,
-            "radius": "999px"
-          },
-          {
-            "selector": "span.card-icon",
-            "text": "🍳",
-            "width": 56,
-            "height": 56,
-            "radius": "999px"
-          },
-          {
             "selector": "a.btn",
             "text": "Start Your Free Trial",
             "width": 170,
             "height": 41,
-            "radius": "999px"
-          },
-          {
-            "selector": "a.btn.btn-primary",
-            "text": "Get Started",
-            "width": 86,
-            "height": 62,
             "radius": "999px"
           },
           {
@@ -596,7 +568,7 @@
             "radius": "999px"
           }
         ],
-        "pillCount": 10,
+        "pillCount": 6,
         "emojiLeaves": [
           {
             "selector": "span.badge",
@@ -774,6 +746,78 @@
           "#e2e8f0",
           "#f8fafc"
         ]
+      },
+      "productSignals": {
+        "warmDefault": {
+          "creamSurfaces": [],
+          "rustAccents": [],
+          "hit": false
+        },
+        "editorialHero": {
+          "h1FontSize": 56,
+          "h1Family": "Inter, sans-serif",
+          "h1Serif": false,
+          "firstViewport": {
+            "images": 0,
+            "illustrations": 1,
+            "uiControls": 0
+          },
+          "hit": false
+        },
+        "productUi": {
+          "controlsInMain": 0,
+          "firstViewportControls": 0,
+          "labels": []
+        },
+        "visualMix": {
+          "images": 0,
+          "imagesFirstViewport": 0,
+          "illustrations": 1,
+          "illustrationsFirstViewport": 1,
+          "textures": 6,
+          "keyframes": 0,
+          "animatedElements": 0
+        },
+        "images": [],
+        "illustrations": [
+          {
+            "label": "Abstract gradient rocket illustration",
+            "width": 880,
+            "height": 300
+          }
+        ],
+        "numberedProof": [],
+        "twoPriceCards": [],
+        "motion": {
+          "keyframes": [],
+          "animatedElements": [],
+          "textureElements": [
+            {
+              "selector": "a.logo",
+              "image": "linear-gradient(90deg, rgb(99, 102, 241), rgb(168, 85, 247))"
+            },
+            {
+              "selector": "section.hero",
+              "image": "linear-gradient(135deg, rgb(102, 126, 234) 0%, rgb(118, 75, 162) 52%, rgb(37, 99, 235) 100"
+            },
+            {
+              "selector": "span.card-icon",
+              "image": "linear-gradient(135deg, rgb(99, 102, 241), rgb(168, 85, 247))"
+            },
+            {
+              "selector": "span.card-icon",
+              "image": "linear-gradient(135deg, rgb(99, 102, 241), rgb(168, 85, 247))"
+            },
+            {
+              "selector": "span.card-icon",
+              "image": "linear-gradient(135deg, rgb(99, 102, 241), rgb(168, 85, 247))"
+            },
+            {
+              "selector": "section.cta-band",
+              "image": "linear-gradient(135deg, rgb(99, 102, 241) 0%, rgb(139, 92, 246) 50%, rgb(37, 99, 235) 100%"
+            }
+          ]
+        }
       },
       "structure": {
         "headings": [
@@ -1483,27 +1527,6 @@
             "radius": "999px"
           },
           {
-            "selector": "span.card-icon",
-            "text": "📸",
-            "width": 56,
-            "height": 56,
-            "radius": "999px"
-          },
-          {
-            "selector": "span.card-icon",
-            "text": "🔗",
-            "width": 56,
-            "height": 56,
-            "radius": "999px"
-          },
-          {
-            "selector": "span.card-icon",
-            "text": "🍳",
-            "width": 56,
-            "height": 56,
-            "radius": "999px"
-          },
-          {
             "selector": "a.btn",
             "text": "Start Your Free Trial",
             "width": 170,
@@ -1525,7 +1548,7 @@
             "radius": "999px"
           }
         ],
-        "pillCount": 10,
+        "pillCount": 7,
         "emojiLeaves": [
           {
             "selector": "span.badge",
@@ -1704,6 +1727,86 @@
           "#f8fafc"
         ]
       },
+      "productSignals": {
+        "warmDefault": {
+          "creamSurfaces": [],
+          "rustAccents": [],
+          "hit": false
+        },
+        "editorialHero": {
+          "h1FontSize": 56,
+          "h1Family": "Inter, sans-serif",
+          "h1Serif": false,
+          "firstViewport": {
+            "images": 0,
+            "illustrations": 1,
+            "uiControls": 0
+          },
+          "hit": false
+        },
+        "productUi": {
+          "controlsInMain": 0,
+          "firstViewportControls": 0,
+          "labels": []
+        },
+        "visualMix": {
+          "images": 0,
+          "imagesFirstViewport": 0,
+          "illustrations": 1,
+          "illustrationsFirstViewport": 1,
+          "textures": 6,
+          "keyframes": 0,
+          "animatedElements": 0
+        },
+        "images": [],
+        "illustrations": [
+          {
+            "label": "Abstract gradient rocket illustration",
+            "width": 880,
+            "height": 300
+          }
+        ],
+        "numberedProof": [],
+        "twoPriceCards": [
+          {
+            "selector": "div.plans",
+            "cards": [
+              "Starter $0 Free forever Up to 25 recipes Basic s",
+              "Pro $9/mo For serious home cooks Unlimited recip"
+            ]
+          }
+        ],
+        "motion": {
+          "keyframes": [],
+          "animatedElements": [],
+          "textureElements": [
+            {
+              "selector": "a.logo",
+              "image": "linear-gradient(90deg, rgb(99, 102, 241), rgb(168, 85, 247))"
+            },
+            {
+              "selector": "section.hero",
+              "image": "linear-gradient(135deg, rgb(102, 126, 234) 0%, rgb(118, 75, 162) 52%, rgb(37, 99, 235) 100"
+            },
+            {
+              "selector": "span.card-icon",
+              "image": "linear-gradient(135deg, rgb(99, 102, 241), rgb(168, 85, 247))"
+            },
+            {
+              "selector": "span.card-icon",
+              "image": "linear-gradient(135deg, rgb(99, 102, 241), rgb(168, 85, 247))"
+            },
+            {
+              "selector": "span.card-icon",
+              "image": "linear-gradient(135deg, rgb(99, 102, 241), rgb(168, 85, 247))"
+            },
+            {
+              "selector": "section.cta-band",
+              "image": "linear-gradient(135deg, rgb(99, 102, 241) 0%, rgb(139, 92, 246) 50%, rgb(37, 99, 235) 100%"
+            }
+          ]
+        }
+      },
       "structure": {
         "headings": [
           {
@@ -1804,5 +1907,11 @@
       }
     }
   },
-  "states": null
+  "states": null,
+  "productDemo": {},
+  "reducedMotion": {
+    "elementsWithMotion": 0,
+    "examples": [],
+    "pass": true
+  }
 }
