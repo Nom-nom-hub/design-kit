@@ -1,7 +1,7 @@
 {
   "label": "after",
   "page": "after/index.html",
-  "measuredAt": "2026-12-29T23:03:45.741Z",
+  "measuredAt": "2026-12-29T23:05:12.644Z",
   "chromium": "161.0.8219.4",
   "url": "file:///home/runner/work/design-kit/design-kit/examples/potluck/after/index.html",
   "viewports": {
@@ -21,73 +21,42 @@
       },
       "tapTargets": {
         "total": 19,
-        "failureCount": 5,
-        "failures": [
-          {
-            "selector": "button#fix-chip.fix-chip",
-            "text": "Scan read Tap to fix “1 tbs” → “1 tbsp”",
-            "width": 241,
-            "height": 21
-          },
-          {
-            "selector": "button.cook-step",
-            "text": "1 Warm the olive oil in a heavy pot. Done",
-            "width": 258.5,
-            "height": 21
-          },
-          {
-            "selector": "button.cook-step",
-            "text": "2 Add onion and garlic. Cook until soft. Don",
-            "width": 279.1,
-            "height": 21
-          },
-          {
-            "selector": "button.cook-step",
-            "text": "3 Add tomatoes and a pinch of sugar. Simmer ",
-            "width": 320,
-            "height": 36
-          },
-          {
-            "selector": "button.cook-step",
-            "text": "4 Taste, add salt, and stir in the basil. Do",
-            "width": 270.7,
-            "height": 21
-          }
-        ],
+        "failureCount": 0,
+        "failures": [],
         "min": {
-          "width": 241,
-          "height": 21,
-          "selector": "button#fix-chip.fix-chip"
+          "width": 57,
+          "height": 44,
+          "selector": "a"
         }
       },
       "contrast": {
-        "textNodesChecked": 77,
+        "textNodesChecked": 73,
         "placeholdersChecked": 1,
         "failureCount": 0,
         "failures": [],
-        "minRatio": 18.26,
+        "minRatio": 5.71,
         "minRatioInfo": {
           "source": "text",
-          "text": "Scan read",
-          "selector": "span.fix-chip__tag",
-          "ratio": 18.26,
+          "text": "1 word to check",
+          "selector": "span#fix-status.typed-card__status",
+          "ratio": 5.71,
           "required": 4.5,
-          "fontSize": 13.33,
-          "fontWeight": 400,
-          "fg": "#000000",
-          "bg": "#EFEFEF"
+          "fontSize": 12,
+          "fontWeight": 500,
+          "fg": "#C42135",
+          "bg": "#FCFDFF"
         },
-        "minBodyRatio": 18.26,
+        "minBodyRatio": 5.71,
         "minBodyInfo": {
           "source": "text",
-          "text": "Scan read",
-          "selector": "span.fix-chip__tag",
-          "ratio": 18.26,
+          "text": "1 word to check",
+          "selector": "span#fix-status.typed-card__status",
+          "ratio": 5.71,
           "required": 4.5,
-          "fontSize": 13.33,
-          "fontWeight": 400,
-          "fg": "#000000",
-          "bg": "#EFEFEF"
+          "fontSize": 12,
+          "fontWeight": 500,
+          "fg": "#C42135",
+          "bg": "#FCFDFF"
         }
       },
       "zoom200": null,
@@ -95,15 +64,21 @@
       "fonts": {
         "bodyFamily": "Space Grotesk",
         "headingFamilies": [
-          "Anton",
-          "Space Grotesk"
+          "Anton"
         ],
         "countsByPrimaryFamily": {
-          "Anton": 4,
-          "Space Grotesk": 59,
-          "Arial": 14
+          "Anton": 9,
+          "Space Grotesk": 38,
+          "IBM Plex Mono": 17,
+          "Caveat": 9
         },
-        "loadedFaces": []
+        "loadedFaces": [
+          "Anton 400",
+          "Space Grotesk 400",
+          "Space Grotesk 600",
+          "Caveat 700",
+          "IBM Plex Mono 500"
+        ]
       },
       "slopSignals": {
         "gradients": [],
@@ -131,7 +106,7 @@
           "hit": false
         },
         "editorialHero": {
-          "h1FontSize": 48,
+          "h1FontSize": 40,
           "h1Family": "Anton, Impact, \"Arial Narrow Bold\", sans-serif",
           "h1Serif": false,
           "firstViewport": {
@@ -160,8 +135,8 @@
           "illustrations": 1,
           "illustrationsFirstViewport": 0,
           "textures": 0,
-          "keyframes": 0,
-          "animatedElements": 0
+          "keyframes": 2,
+          "animatedElements": 3
         },
         "images": [],
         "illustrations": [
@@ -174,8 +149,27 @@
         "numberedProof": [],
         "twoPriceCards": [],
         "motion": {
-          "keyframes": [],
-          "animatedElements": [],
+          "keyframes": [
+            "card-up",
+            "phone-up"
+          ],
+          "animatedElements": [
+            {
+              "selector": "article.scan-card",
+              "name": "card-up",
+              "duration": "0.42s"
+            },
+            {
+              "selector": "article#typed-card.typed-card",
+              "name": "card-up",
+              "duration": "0.42s"
+            },
+            {
+              "selector": "div.phone",
+              "name": "phone-up",
+              "duration": "0.42s"
+            }
+          ],
           "textureElements": []
         }
       },
@@ -207,8 +201,8 @@
         "images": [],
         "svgs": [
           {
-            "width": 92,
-            "height": 92,
+            "width": 32,
+            "height": 32,
             "label": "",
             "gradients": 0
           },
@@ -256,73 +250,42 @@
       },
       "tapTargets": {
         "total": 19,
-        "failureCount": 5,
-        "failures": [
-          {
-            "selector": "button#fix-chip.fix-chip",
-            "text": "Scan read Tap to fix “1 tbs” → “1 tbsp”",
-            "width": 241,
-            "height": 21
-          },
-          {
-            "selector": "button.cook-step",
-            "text": "1 Warm the olive oil in a heavy pot. Done",
-            "width": 258.5,
-            "height": 21
-          },
-          {
-            "selector": "button.cook-step",
-            "text": "2 Add onion and garlic. Cook until soft. Don",
-            "width": 279.1,
-            "height": 21
-          },
-          {
-            "selector": "button.cook-step",
-            "text": "3 Add tomatoes and a pinch of sugar. Simmer ",
-            "width": 416.1,
-            "height": 21
-          },
-          {
-            "selector": "button.cook-step",
-            "text": "4 Taste, add salt, and stir in the basil. Do",
-            "width": 270.7,
-            "height": 21
-          }
-        ],
+        "failureCount": 0,
+        "failures": [],
         "min": {
-          "width": 241,
-          "height": 21,
-          "selector": "button#fix-chip.fix-chip"
+          "width": 57,
+          "height": 44,
+          "selector": "a"
         }
       },
       "contrast": {
-        "textNodesChecked": 77,
+        "textNodesChecked": 73,
         "placeholdersChecked": 1,
         "failureCount": 0,
         "failures": [],
-        "minRatio": 18.26,
+        "minRatio": 5.71,
         "minRatioInfo": {
           "source": "text",
-          "text": "Scan read",
-          "selector": "span.fix-chip__tag",
-          "ratio": 18.26,
+          "text": "1 word to check",
+          "selector": "span#fix-status.typed-card__status",
+          "ratio": 5.71,
           "required": 4.5,
-          "fontSize": 13.33,
-          "fontWeight": 400,
-          "fg": "#000000",
-          "bg": "#EFEFEF"
+          "fontSize": 12,
+          "fontWeight": 500,
+          "fg": "#C42135",
+          "bg": "#FCFDFF"
         },
-        "minBodyRatio": 18.26,
+        "minBodyRatio": 5.71,
         "minBodyInfo": {
           "source": "text",
-          "text": "Scan read",
-          "selector": "span.fix-chip__tag",
-          "ratio": 18.26,
+          "text": "1 word to check",
+          "selector": "span#fix-status.typed-card__status",
+          "ratio": 5.71,
           "required": 4.5,
-          "fontSize": 13.33,
-          "fontWeight": 400,
-          "fg": "#000000",
-          "bg": "#EFEFEF"
+          "fontSize": 12,
+          "fontWeight": 500,
+          "fg": "#C42135",
+          "bg": "#FCFDFF"
         }
       },
       "zoom200": {
@@ -341,15 +304,21 @@
       "fonts": {
         "bodyFamily": "Space Grotesk",
         "headingFamilies": [
-          "Anton",
-          "Space Grotesk"
+          "Anton"
         ],
         "countsByPrimaryFamily": {
-          "Anton": 4,
-          "Space Grotesk": 59,
-          "Arial": 14
+          "Anton": 9,
+          "Space Grotesk": 38,
+          "IBM Plex Mono": 17,
+          "Caveat": 9
         },
-        "loadedFaces": []
+        "loadedFaces": [
+          "Anton 400",
+          "Space Grotesk 400",
+          "Space Grotesk 600",
+          "Caveat 700",
+          "IBM Plex Mono 500"
+        ]
       },
       "slopSignals": {
         "gradients": [],
@@ -377,7 +346,7 @@
           "hit": false
         },
         "editorialHero": {
-          "h1FontSize": 17,
+          "h1FontSize": 68,
           "h1Family": "Anton, Impact, \"Arial Narrow Bold\", sans-serif",
           "h1Serif": false,
           "firstViewport": {
@@ -406,22 +375,42 @@
           "illustrations": 1,
           "illustrationsFirstViewport": 0,
           "textures": 0,
-          "keyframes": 0,
-          "animatedElements": 0
+          "keyframes": 3,
+          "animatedElements": 3
         },
         "images": [],
         "illustrations": [
           {
             "label": "An open recipe box packed with index cards and a wooden spoon",
-            "width": 1056,
-            "height": 704
+            "width": 336,
+            "height": 224
           }
         ],
         "numberedProof": [],
         "twoPriceCards": [],
         "motion": {
-          "keyframes": [],
-          "animatedElements": [],
+          "keyframes": [
+            "card-in-left",
+            "card-in-right",
+            "phone-up"
+          ],
+          "animatedElements": [
+            {
+              "selector": "article.scan-card",
+              "name": "card-in-left",
+              "duration": "0.42s"
+            },
+            {
+              "selector": "article#typed-card.typed-card",
+              "name": "card-in-right",
+              "duration": "0.42s"
+            },
+            {
+              "selector": "div.phone",
+              "name": "phone-up",
+              "duration": "0.42s"
+            }
+          ],
           "textureElements": []
         }
       },
@@ -453,14 +442,14 @@
         "images": [],
         "svgs": [
           {
-            "width": 92,
-            "height": 92,
+            "width": 32,
+            "height": 32,
             "label": "",
             "gradients": 0
           },
           {
-            "width": 1056,
-            "height": 704,
+            "width": 336,
+            "height": 224,
             "label": "",
             "gradients": 0
           }
@@ -514,8 +503,8 @@
         "emptyHidden": true,
         "submitDisabled": false,
         "submitStyle": {
-          "background": "rgba(0, 0, 0, 0)",
-          "color": "rgb(0, 0, 0)",
+          "background": "rgb(255, 210, 63)",
+          "color": "rgb(16, 26, 51)",
           "cursor": "pointer"
         },
         "focusAfterSubmit": "recipe-link"
@@ -532,8 +521,8 @@
         "emptyHidden": true,
         "submitDisabled": false,
         "submitStyle": {
-          "background": "rgba(0, 0, 0, 0)",
-          "color": "rgb(0, 0, 0)",
+          "background": "rgb(244, 192, 31)",
+          "color": "rgb(16, 26, 51)",
           "cursor": "pointer"
         },
         "focusAfterSubmit": "recipe-link"
@@ -551,8 +540,8 @@
         "emptyHidden": true,
         "submitDisabled": true,
         "submitStyle": {
-          "background": "rgba(0, 0, 0, 0)",
-          "color": "rgb(0, 0, 0)",
+          "background": "rgb(221, 226, 239)",
+          "color": "rgb(75, 86, 117)",
           "cursor": "not-allowed"
         },
         "focusAfterSubmit": "recipe-link"
