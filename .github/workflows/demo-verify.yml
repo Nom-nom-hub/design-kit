@@ -1,0 +1,70 @@
+name: Demo verification
+
+# Re-measures the Paper Spoon demo in real Chromium and commits the fresh
+# screenshots, measurements.json and self-hosted font files. Runs on demo
+# changes outside main and on manual dispatch. Commits as Teck, the owner.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore:
+      - main
+    paths:
+      - "examples/potluck/before/**"
+      - "examples/potluck/after/**"
+      - "examples/potluck/designs/**"
+      - "examples/potluck/verify.mjs"
+      - "examples/potluck/package.json"
+      - ".github/workflows/demo-verify.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Playwright Chromium and Fontsource packages
+        working-directory: examples/potluck
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Copy self-hosted fonts from the Fontsource packages
+        working-directory: examples/potluck
+        run: |
+          mkdir -p before/fonts after/fonts
+          cp node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2 before/fonts/inter-400.woff2
+          cp node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2 before/fonts/inter-700.woff2
+          cp node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2 before/fonts/inter-800.woff2
+          cp node_modules/@fontsource/fraunces/files/fraunces-latin-700-normal.woff2 after/fonts/fraunces-700.woff2
+          cp node_modules/@fontsource/public-sans/files/public-sans-latin-400-normal.woff2 after/fonts/public-sans-400.woff2
+          cp node_modules/@fontsource/public-sans/files/public-sans-latin-600-normal.woff2 after/fonts/public-sans-600.woff2
+
+      - name: Measure before and after
+        working-directory: examples/potluck
+        run: |
+          npm run verify:before
+          npm run verify:after
+
+      - name: Commit fonts, screenshots and measurements
+        run: |
+          git config user.name "Teck"
+          git config user.email "ftwenty903@gmail.com"
+          git add examples/potluck/before/fonts examples/potluck/after/fonts \
+                  examples/potluck/before/measurements.json \
+                  examples/potluck/before/screenshots \
+                  examples/potluck/after/measurements.json \
+                  examples/potluck/designs/001-potluck-landing/review-360.png \
+                  examples/potluck/designs/001-potluck-landing/review-1440.png
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "test(demo): measure Paper Spoon in Chromium, save screenshots and self-hosted fonts"
+            git push
+          fi
