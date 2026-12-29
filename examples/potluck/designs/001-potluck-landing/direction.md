@@ -23,7 +23,7 @@ Every screen repeats it: the hero is the card pair, the cook band turns the type
 | Muted ink | `--color-ink-muted` | `#4B5675` | Meta, hints, placeholder. |
 | On cobalt | `--color-on-cobalt` | `#FFFFFF` | Text on dark bands. |
 | Soft on cobalt | `--color-on-cobalt-soft` | `#DCE5FF` | Lede, captions, notes on dark bands. |
-| Rule | `--color-rule` | `#BCE0EE` → `#B9C7EE` | List rules, tracks, disabled borders. |
+| Rule / line | `--color-rule` / `--color-line` | `#B9C7EE` / `#A9B8E0` | List rules, tracks; disabled borders and input hover lines. |
 | Action | `--color-yellow` | `#FFD23F` | Butter yellow: buttons, fix chip, cook band, spoon. |
 | Action hover / active | `--color-yellow-hover` / `--color-yellow-active` | `#F4C01F` / `#D9A70F` | Hover and pressed yellow. |
 | Mark | `--color-red` | `#C42135` | Crimson index-card rule, top rules, error text. Not a warm rust accent. |
@@ -32,7 +32,7 @@ Every screen repeats it: the hero is the card pair, the cook band turns the type
 | Tape / stain | `--color-tape` / `--color-stain` | `#FFE9A8` / `rgba(27, 63, 160, 0.16)` | Tape strip and the round blue stain on the scan card. |
 | Focus / inverse focus | `--color-focus` / `--color-focus-inverse` | `#1B3FA0` / `#FFD23F` | 3px outline on light / dark bands. |
 
-Measured WCAG 2.1 ratios in the built page (Chromium, 1440px): lowest text pair is `#C42135` on `#FCFDFF` at **5.71:1** (`#fix-status`, 12px 500). 73 text nodes checked, 0 failures, plus 1 placeholder at 7.15:1. Other pairs: ink/surface 16.95, white/cobalt 9.27, yellow/cobalt 6.42, yellow/ink 11.94, cobalt/bg 8.49, muted/bg 6.66, muted/surface 7.15, red/bg 5.32, success/surface 6.38, white/success 6.49, yellow-hover/ink 10.19, yellow-active/ink 7.79, yellow-active/cobalt-deep 6.48, on-cobalt-soft/cobalt 7.37, on-cobalt-soft/ink 13.71, on-cobalt-soft/cobalt-deep 11.40, ink-soft/surface 13.51, cobalt/surface 9.11, white/ink 17.25, white/cobalt-deep 14.34, ink/yellow 11.94, yellow/cobalt-deep 9.93, cobalt/yellow 6.42, disabled border line `#A9B8E0` on surface 2.04 (non-text border), cobalt/rule 5.50 (non-text).
+Measured WCAG 2.1 ratios in the built page (Chromium, 1440px): lowest text pair is `#C42135` on `#FCFDFF` at **5.71:1** (`#fix-status`, 12px 500). 73 text nodes checked, 0 failures, plus 1 placeholder at 7.15:1. Other pairs: ink/surface 16.95, white/cobalt 9.27, yellow/cobalt 6.42, yellow/ink 11.94, cobalt/bg 8.49, muted/bg 6.66, muted/surface 7.15, red/bg 5.32, success/surface 6.38, white/success 6.49, yellow-hover/ink 10.19, yellow-active/ink 7.79, yellow-active/cobalt-deep 6.48, on-cobalt-soft/cobalt 7.37, on-cobalt-soft/ink 13.71, on-cobalt-soft/cobalt-deep 11.40, ink-soft/surface 13.51, cobalt/surface 9.11, white/ink 17.25, white/cobalt-deep 14.34, ink/yellow 11.94, yellow/cobalt-deep 9.93, cobalt/yellow 6.42, disabled border `#A9B8E0` on surface 2.04 (non-text border), cobalt/rule 5.50 (non-text).
 
 HSL checks used by `verify.mjs`: page `#F2F5FC` is hue 222°, 63% saturation, 97% lightness (not cream: cream fails when hue 20–60 and saturation 20–75%); cobalt `#1B3FA0` is hue 224°; yellow `#FFD23F` is hue 46°; red `#C42135` is hue 353°, 71% saturation, 45% lightness (not rust/terracotta: hue 10–35).
 
