@@ -9,30 +9,39 @@ A real before/after run of Design Kit on one small static landing page, with no 
 | Path | What it is |
 |------|------------|
 | `before/` | The sloppy "before" page: generic AI landing page (gradient hero, icon cards, fake stats, emoji headings, Inter only, glass badge, stock rocket art). |
-| `after/` | The "after" page, built through the Design Kit flow from the tokens. |
-| `.designkit/memory/constitution.md` | The ratified Paper Spoon constitution (v1.0.0) with the slop list `S-01` to `S-12`. |
+| `after/` | The "after" page, built through the Design Kit flow from the tokens: the index-card workbench. |
+| `.designkit/memory/constitution.md` | The ratified Paper Spoon constitution (v2.0.0) with slop families `S-01` to `S-18`, the bar `B-001` to `B-003` and the accessibility floors. |
 | `designs/001-potluck-landing/` | The flow files and screenshots for the after build. |
 | `verify.mjs` | Headless Chromium measurement script (Playwright 1.66.1). |
 | `before/measurements.json`, `after/measurements.json` | Raw measurements written by `verify.mjs`. |
 | `FONTS.md` | Font sources and license. |
 
-### Flow files (after build)
+### Flow files (after build, round 2)
 
-1. `designs/001-potluck-landing/design.md` — brief, references, copy, sections P1 to P3, states, requirements, measurable checks, clarifications log.
-2. `designs/001-potluck-landing/direction.md` — exact color, type, spacing, motion, layout, components and states, phone behavior, constitution gate, token map.
-3. `designs/001-potluck-landing/tokens.css` — the 58 tokens the after page imports.
-4. `designs/001-potluck-landing/tasks.md` — 17 tasks in three phases, all ticked, with a coverage table for all 39 requirement IDs.
-5. `designs/001-potluck-landing/checklist.md` — 21 owner questions, answered by the owner, cleared for implementation.
-6. `designs/001-potluck-landing/analyze-report.md` — read-only cross-check report saved by the owner (0 findings before implement).
-7. `designs/001-potluck-landing/review.md` — final review: **PASS**, 0 critical, 0 high, 0 medium, 0 low, with measured values.
+1. `designs/001-potluck-landing/design.md` — brief, named idea (`B-001`), references, copy, sections, 9 states, 11 interactions, 40 requirements, measurable checks, clarifications log.
+2. `designs/001-potluck-landing/direction.md` — the named idea sentence, palette with measured ratios, four type roles, layout and motion, token map and the 33-rule gate table (`S-01` to `S-18`, `B-001` to `B-003`).
+3. `designs/001-potluck-landing/tokens.css` — the 75 tokens the after page imports (all used, 0 raw hex or px font sizes in `after/styles.css`).
+4. `designs/001-potluck-landing/tasks.md` — 18 tasks in three phases, all ticked, with a coverage table for all 40 requirement IDs.
+5. `designs/001-potluck-landing/checklist.md` — 24 owner questions, answered by the owner, cleared for implementation.
+6. `designs/001-potluck-landing/analyze-report.md` — read-only cross-check report saved by the owner, with the measured numbers and 0 slop findings.
+7. `designs/001-potluck-landing/review.md` — final review: **PASS**, 0 critical, 0 high, 0 medium, 0 low, 0 slop findings, both bar questions answered with selectors and measured values.
 8. `before/review.md` — review of the before page against the same constitution: **FAIL**, 19 critical, 3 high.
+
+### The after page
+
+**One named idea:** the page that puts the stained handwritten card next to the typewritten recipe and lets you tap the word the scan got wrong before you start cooking.
+
+- Hero: cobalt band, scanned "Sunday Sauce" card (tape strip, Caveat handwriting, dashed crimson box on `1 tbsp`, blue stain ring) beside the white typed copy with a hard yellow shadow. The yellow fix chip `#fix-chip` says "Tap to fix “1 tbs” → “1 tbsp”"; tapping it changes the typed amount, the status ("1 word to check" to "Fixed") and the chip, while the scan card stays as written.
+- Cook mode: butter yellow band with a phone mock; four `.cook-step` buttons toggle done, and `#cook-progress` plus `#cook-bar` follow ("0 of 4 steps done" to "4 of 4 steps done").
+- The box: self-made recipe-box SVG illustration (credited in the caption and footer) next to a working form with empty, error (empty and short), success and disabled (3 cards) states.
+- Price: one ink band with one sentence and one button. No plan cards, no 1-2-3 list.
 
 ### Screenshots (real Chromium, full page)
 
 | Page | 360px wide | 1440px wide |
 |------|------------|-------------|
 | before | `before/screenshots/before-360.png` (360×3709) | `before/screenshots/before-1440.png` (1440×3234) |
-| after | `designs/001-potluck-landing/review-360.png` (360×5672) | `designs/001-potluck-landing/review-1440.png` (1440×3709) |
+| after (round 2) | `designs/001-potluck-landing/review-360.png` (360×4587) | `designs/001-potluck-landing/review-1440.png` (1440×2560) |
 
 The before 360px screenshot is clipped at 360px, which is what a phone at that width shows; its content is 904px wide (see the overflow measurement below).
 
@@ -43,15 +52,22 @@ Measured in headless Chromium 161.0.8219.4 (Playwright 1.66.1) at 360×800 and 1
 | Check | before 360 | before 1440 | after 360 | after 1440 |
 |-------|-----------|-------------|-----------|-----------|
 | Horizontal overflow (scrollWidth vs viewport) | 904 vs 360 (fail) | 1440 vs 1440 | 360 vs 360 | 1440 vs 1440 |
-| Text contrast, lowest ratio | 1:1; 27 of 63 nodes fail | 1:1; 27 of 63 nodes fail | 4.81:1; 0 of 76 fail (+1 placeholder 7.56:1) | 4.81:1; 0 of 76 fail |
-| Tap targets under 44×44 | 14 of 15 fail (smallest 58×27.5) | 15 of 15 fail (smallest 46×23.5) | 0 of 19 (smallest 74×44) | 0 of 19 (smallest 74×44) |
-| 200% zoom at 1440 | n/a | scrollWidth 1808, 7 text elements off-screen (fail) | n/a | scrollWidth 1440, 0 off-screen, 0 clipped (pass) |
+| Text contrast, lowest ratio | 1:1; 27 of 63 nodes fail | 1:1; 27 of 63 nodes fail | 5.71:1; 0 of 73 fail (+1 placeholder 7.15:1) | 5.71:1; 0 of 73 fail |
+| Tap targets under 44×44 | 14 of 15 fail (smallest 58×27.5) | 15 of 15 fail (smallest 46×23.5) | 0 of 19 (smallest 57×44) | 0 of 19 (smallest 57×44) |
+| 200% zoom at 1440 | n/a | scrollWidth 1440, 7 text elements off-screen (fail) | n/a | layout 720, scrollWidth 1440, 0 off-screen, 0 clipped (pass) |
 | Console / request errors | 2 events (missing `js/app.js`) | 2 events | 0 | 0 |
-| Fonts in use | Inter only | Inter only | Fraunces + Public Sans | Fraunces + Public Sans |
+| Fonts in use | Inter only | Inter only | Anton + Space Grotesk + Caveat + IBM Plex Mono | Anton + Space Grotesk + Caveat + IBM Plex Mono |
 | Slop rules failed (S-01 to S-12) | 12 of 12 | 12 of 12 | 0 | 0 |
-| Empty / error / success / disabled states | none exist | none exist | all four reached | — |
+| Slop rules failed (S-13 to S-18) | 0 (not applicable to the sloppy page) | 0 | 0 | 0 |
+| Reduced motion (0 elements with motion) | n/a | n/a | pass | n/a |
 
-After page state check (`#recipe-form`, 360px): empty on load ("No cards yet."); empty submit error "Nothing to add yet. Paste a recipe link or type a dish name."; short input error "That is too short to be a link or a dish name. Check it and try again."; three adds succeed, the third disables the submit button (fill rgb(235, 224, 200), text rgb(91, 81, 69), cursor `not-allowed`) and the success line names the 3-card demo limit.
+After page product checks (`productDemo` in `after/measurements.json`):
+
+- Fix chip: before `1 tbs` / "1 word to check" / `aria-pressed=false`; after one click `1 tbsp` / "Fixed" / `aria-pressed=true` / chip "Fixed to “1 tbsp”. Tap to undo."; the scan card text is unchanged.
+- Cook mode: before "0 of 4 steps done" / bar 0%; after two taps "2 of 4 steps done" / bar 50%.
+- States (`#recipe-form`, 360px): empty on load ("The drawer is empty."); empty submit error "Nothing to add yet. Paste a recipe link or type a dish name."; short input error "That is too short to be a link or a dish name. Check it and try again."; three adds succeed, the third disables the submit button (fill rgb(221, 226, 239), text rgb(75, 86, 117), cursor `not-allowed`) and the success line names the 3-card demo limit.
+
+Taste signals on the after page: `warmDefault` false (page `#F2F5FC` is hue 222°, 63% saturation), `editorialHero` false (Anton h1, 68px at 1440, no serif), `numberedProof` 0, `twoPriceCards` 0, `productUi` 7 controls in main (1 in the first viewport at 1440), visual mix: 1 illustration (336×224 at 1440, 320×213 at 360), 3 keyframes and 3 animated elements at 1440, 0 elements with motion under `prefers-reduced-motion: reduce`.
 
 ## Reproduce
 
@@ -64,16 +80,17 @@ npm run verify:before
 npm run verify:after
 ```
 
-`verify:before` and `verify:after` run `verify.mjs`, overwrite the screenshots listed above and write `before/measurements.json` and `after/measurements.json`, printing one summary line per width.
+`verify:before` and `verify:after` run `verify.mjs`, overwrite the screenshots listed above and write `before/measurements.json` and `after/measurements.json`, printing one summary line per width. `verify:after` also clicks the fix chip, taps two cook steps, walks the box states and loads the page once with reduced motion.
 
-The workflow `.github/workflows/demo-verify.yml` runs the same two commands in GitHub Actions on demo changes outside `main` and on manual dispatch, then commits refreshed screenshots and measurements as Teck. That is how the screenshots and `measurements.json` files in this repository were produced.
+The workflow `.github/workflows/demo-verify.yml` runs the same two commands in GitHub Actions on demo changes outside `main` and on manual dispatch, then commits refreshed fonts, screenshots and measurements as Teck. That is how the fonts, screenshots and `measurements.json` files in this repository were produced.
 
 ## View the pages
 
-Open `before/index.html` or `after/index.html` directly in a browser; both are static and need no server. The after page imports `designs/001-potluck-landing/tokens.css` and its three fonts from `after/fonts/`.
+Open `before/index.html` or `after/index.html` directly in a browser; both are static and need no server. The after page imports `designs/001-potluck-landing/tokens.css` and its five font files from `after/fonts/`.
 
 ## Honest notes
 
 - Paper Spoon is fictional and the box demo stores nothing: cards live in memory and reset on reload. Loading is n/a (no network), and the success line says so when the 3-card limit is reached.
+- The before page fails the v0.2 gate hard (19 critical, 3 high). The v0.1 after page passed the old gate (S-01 to S-12 only) and now fails `S-13` to `S-18` and `B-001` to `B-003`; the regrade table is in the root [CHANGELOG.md](../../CHANGELOG.md#v01-output-now-fails-under-the-expanded-slop-list). The v0.1 page stays in git history at `131c2e7`.
 - `designs/001-potluck-landing/review.md` is the after build's review. `before/review.md` is the before page's review graded against the same constitution, so the fail and the pass can be compared rule by rule.
 - The constitution and design files are the ones produced for this demo; the clarify questions and checklist answers were completed by the owner (Teck) as part of the walkthrough.
