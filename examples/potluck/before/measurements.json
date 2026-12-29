@@ -1,0 +1,1808 @@
+{
+  "label": "before",
+  "page": "before/index.html",
+  "measuredAt": "2026-12-29T21:14:38.517Z",
+  "chromium": "161.0.8219.4",
+  "url": "file:///home/runner/work/design-kit/design-kit/examples/potluck/before/index.html",
+  "viewports": {
+    "360": {
+      "viewport": {
+        "width": 360,
+        "height": 800,
+        "deviceScaleFactor": 1
+      },
+      "screenshot": "before/screenshots/before-360.png",
+      "scroll": {
+        "innerWidth": 360,
+        "clientWidth": 360,
+        "scrollWidth": 904,
+        "bodyScrollWidth": 904,
+        "hasHorizontalScroll": true
+      },
+      "tapTargets": {
+        "total": 15,
+        "failureCount": 14,
+        "failures": [
+          {
+            "selector": "a.logo",
+            "text": "PaperSpoon",
+            "width": 140.2,
+            "height": 36
+          },
+          {
+            "selector": "a",
+            "text": "Features",
+            "width": 70,
+            "height": 27.5
+          },
+          {
+            "selector": "a",
+            "text": "How it works",
+            "width": 98,
+            "height": 27.5
+          },
+          {
+            "selector": "a",
+            "text": "Pricing",
+            "width": 58,
+            "height": 27.5
+          },
+          {
+            "selector": "a.nav-cta",
+            "text": "Get Started",
+            "width": 90,
+            "height": 27.5
+          },
+          {
+            "selector": "a.btn.btn-primary",
+            "text": "Get Started Free",
+            "width": 146,
+            "height": 43
+          },
+          {
+            "selector": "a.btn.btn-ghost",
+            "text": "Learn More",
+            "width": 116,
+            "height": 43
+          },
+          {
+            "selector": "a.btn",
+            "text": "Start Your Free Trial",
+            "width": 170,
+            "height": 41
+          },
+          {
+            "selector": "a.btn.btn-primary",
+            "text": "Upgrade Now",
+            "width": 130,
+            "height": 41
+          },
+          {
+            "selector": "a",
+            "text": "Features",
+            "width": 62,
+            "height": 43
+          },
+          {
+            "selector": "a",
+            "text": "Pricing",
+            "width": 50,
+            "height": 43
+          },
+          {
+            "selector": "a",
+            "text": "How it works",
+            "width": 70,
+            "height": 43
+          },
+          {
+            "selector": "a",
+            "text": "Privacy",
+            "width": 52,
+            "height": 43
+          },
+          {
+            "selector": "a",
+            "text": "Terms",
+            "width": 46,
+            "height": 43
+          }
+        ],
+        "min": {
+          "width": 58,
+          "height": 27.5,
+          "selector": "a"
+        }
+      },
+      "contrast": {
+        "textNodesChecked": 63,
+        "placeholdersChecked": 0,
+        "failureCount": 27,
+        "failures": [
+          {
+            "source": "text",
+            "text": "PaperSpoon",
+            "selector": "a.logo",
+            "ratio": 1,
+            "required": 3,
+            "fontSize": 24,
+            "fontWeight": 800,
+            "fg": "#6366F1",
+            "bg": "#6366F1"
+          },
+          {
+            "source": "text",
+            "text": "Features",
+            "selector": "a",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 13,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "How it works",
+            "selector": "a",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 13,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "Pricing",
+            "selector": "a",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 13,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "Get Started",
+            "selector": "a.nav-cta",
+            "ratio": 1.74,
+            "required": 4.5,
+            "fontSize": 13,
+            "fontWeight": 700,
+            "fg": "#94A3B8",
+            "bg": "#6366F1"
+          },
+          {
+            "source": "text",
+            "text": "✨ New: AI-powered recipe magic",
+            "selector": "span.badge",
+            "ratio": 2.89,
+            "required": 4.5,
+            "fontSize": 13,
+            "fontWeight": 700,
+            "fg": "#FFFFFF",
+            "bg": "#7E93ED"
+          },
+          {
+            "source": "text",
+            "text": "Revolutionize the way you cook with PaperSpoon. Seamlessly organ",
+            "selector": "p.sub",
+            "ratio": 2.93,
+            "required": 4.5,
+            "fontSize": 18,
+            "fontWeight": 400,
+            "fg": "#E0E5FB",
+            "bg": "#667EEA"
+          },
+          {
+            "source": "text",
+            "text": "Get Started Free",
+            "selector": "a.btn.btn-primary",
+            "ratio": 4.47,
+            "required": 4.5,
+            "fontSize": 14,
+            "fontWeight": 700,
+            "fg": "#FFFFFF",
+            "bg": "#6366F1"
+          },
+          {
+            "source": "text",
+            "text": "Learn More",
+            "selector": "a.btn.btn-ghost",
+            "ratio": 2.97,
+            "required": 4.5,
+            "fontSize": 14,
+            "fontWeight": 700,
+            "fg": "#FFFFFF",
+            "bg": "#7B90ED"
+          },
+          {
+            "source": "text",
+            "text": "Recipes Saved",
+            "selector": "span",
+            "ratio": 2.45,
+            "required": 4.5,
+            "fontSize": 14,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#F8FAFC"
+          },
+          {
+            "source": "text",
+            "text": "Average Rating",
+            "selector": "span",
+            "ratio": 2.45,
+            "required": 4.5,
+            "fontSize": 14,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#F8FAFC"
+          },
+          {
+            "source": "text",
+            "text": "Happy Cooks",
+            "selector": "span",
+            "ratio": 2.45,
+            "required": 4.5,
+            "fontSize": 14,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#F8FAFC"
+          },
+          {
+            "source": "text",
+            "text": "Snap a photo of any handwritten recipe card and let our magic ca",
+            "selector": "p",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 15,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "Save recipes from anywhere on the web with one click and keep th",
+            "selector": "p",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 15,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "Cook with confidence using a distraction-free view that guides y",
+            "selector": "p",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 15,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "Join thousands of home cooks who are already elevating their mea",
+            "selector": "p",
+            "ratio": 2.8,
+            "required": 4.5,
+            "fontSize": 16,
+            "fontWeight": 400,
+            "fg": "#EDE6FE",
+            "bg": "#9B73F7"
+          },
+          {
+            "source": "text",
+            "text": "Start Your Free Trial",
+            "selector": "a.btn",
+            "ratio": 4.47,
+            "required": 4.5,
+            "fontSize": 14,
+            "fontWeight": 700,
+            "fg": "#6366F1",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "Free forever",
+            "selector": "p.term",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 14,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "Get Started",
+            "selector": "a.btn.btn-primary",
+            "ratio": 4.47,
+            "required": 4.5,
+            "fontSize": 14,
+            "fontWeight": 700,
+            "fg": "#FFFFFF",
+            "bg": "#6366F1"
+          },
+          {
+            "source": "text",
+            "text": "For serious home cooks",
+            "selector": "p.term",
+            "ratio": 2.45,
+            "required": 4.5,
+            "fontSize": 14,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#F8FAFC"
+          },
+          {
+            "source": "text",
+            "text": "Upgrade Now",
+            "selector": "a.btn.btn-primary",
+            "ratio": 4.47,
+            "required": 4.5,
+            "fontSize": 14,
+            "fontWeight": 700,
+            "fg": "#FFFFFF",
+            "bg": "#6366F1"
+          },
+          {
+            "source": "text",
+            "text": "Features",
+            "selector": "a",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 13,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "Pricing",
+            "selector": "a",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 13,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "How it works",
+            "selector": "a",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 13,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "Privacy",
+            "selector": "a",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 13,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "Terms",
+            "selector": "a",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 13,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "© 2026 PaperSpoon. All rights reserved. Made with AI.",
+            "selector": "p",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 12,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          }
+        ],
+        "minRatio": 1,
+        "minRatioInfo": {
+          "source": "text",
+          "text": "PaperSpoon",
+          "selector": "a.logo",
+          "ratio": 1,
+          "required": 3,
+          "fontSize": 24,
+          "fontWeight": 800,
+          "fg": "#6366F1",
+          "bg": "#6366F1"
+        },
+        "minBodyRatio": 1.74,
+        "minBodyInfo": {
+          "source": "text",
+          "text": "Get Started",
+          "selector": "a.nav-cta",
+          "ratio": 1.74,
+          "required": 4.5,
+          "fontSize": 13,
+          "fontWeight": 700,
+          "fg": "#94A3B8",
+          "bg": "#6366F1"
+        }
+      },
+      "zoom200": null,
+      "consoleErrors": [
+        {
+          "type": "requestfailed",
+          "text": "file:///home/runner/work/design-kit/design-kit/examples/potluck/before/js/app.js net::ERR_FILE_NOT_FOUND"
+        },
+        {
+          "type": "console",
+          "text": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+        }
+      ],
+      "fonts": {
+        "bodyFamily": "Inter",
+        "headingFamilies": [
+          "Inter"
+        ],
+        "countsByPrimaryFamily": {
+          "Inter": 63
+        },
+        "loadedFaces": [
+          "Inter 400",
+          "Inter 700",
+          "Inter 800"
+        ]
+      },
+      "slopSignals": {
+        "gradients": [
+          {
+            "selector": "a.logo",
+            "area": 5047,
+            "text": "PaperSpoon",
+            "image": "linear-gradient(90deg, rgb(99, 102, 241), rgb(168, 85, 247))"
+          },
+          {
+            "selector": "section.hero",
+            "area": 363015,
+            "text": "✨ New: AI-powered recipe magic Unlock the Po",
+            "image": "linear-gradient(135deg, rgb(102, 126, 234) 0%, rgb(118, 75, 162) 52%, rgb(37, 99, 235) 100%)"
+          },
+          {
+            "selector": "span.card-icon",
+            "area": 3136,
+            "text": "📸",
+            "image": "linear-gradient(135deg, rgb(99, 102, 241), rgb(168, 85, 247))"
+          },
+          {
+            "selector": "span.card-icon",
+            "area": 3136,
+            "text": "🔗",
+            "image": "linear-gradient(135deg, rgb(99, 102, 241), rgb(168, 85, 247))"
+          },
+          {
+            "selector": "span.card-icon",
+            "area": 3136,
+            "text": "🍳",
+            "image": "linear-gradient(135deg, rgb(99, 102, 241), rgb(168, 85, 247))"
+          },
+          {
+            "selector": "section.cta-band",
+            "area": 183960,
+            "text": "Ready to Unlock Your Kitchen's Potential? Jo",
+            "image": "linear-gradient(135deg, rgb(99, 102, 241) 0%, rgb(139, 92, 246) 50%, rgb(37, 99, 235) 100%)"
+          }
+        ],
+        "backdropBlur": [
+          {
+            "selector": "span.badge",
+            "filter": "blur(12px)",
+            "background": "rgba(255, 255, 255, 0.16)"
+          },
+          {
+            "selector": "div.glass-panel",
+            "filter": "blur(18px)",
+            "background": "rgba(255, 255, 255, 0.14)"
+          }
+        ],
+        "gradientText": [
+          {
+            "selector": "a.logo",
+            "text": "PaperSpoon"
+          }
+        ],
+        "pills": [
+          {
+            "selector": "a.nav-cta",
+            "text": "Get Started",
+            "width": 90,
+            "height": 28,
+            "radius": "999px"
+          },
+          {
+            "selector": "span.badge",
+            "text": "✨ New: AI-powered recipe magic",
+            "width": 256,
+            "height": 38,
+            "radius": "999px"
+          },
+          {
+            "selector": "a.btn.btn-primary",
+            "text": "Get Started Free",
+            "width": 146,
+            "height": 43,
+            "radius": "999px"
+          },
+          {
+            "selector": "a.btn.btn-ghost",
+            "text": "Learn More",
+            "width": 116,
+            "height": 43,
+            "radius": "999px"
+          },
+          {
+            "selector": "span.card-icon",
+            "text": "📸",
+            "width": 56,
+            "height": 56,
+            "radius": "999px"
+          },
+          {
+            "selector": "span.card-icon",
+            "text": "🔗",
+            "width": 56,
+            "height": 56,
+            "radius": "999px"
+          },
+          {
+            "selector": "span.card-icon",
+            "text": "🍳",
+            "width": 56,
+            "height": 56,
+            "radius": "999px"
+          },
+          {
+            "selector": "a.btn",
+            "text": "Start Your Free Trial",
+            "width": 170,
+            "height": 41,
+            "radius": "999px"
+          },
+          {
+            "selector": "a.btn.btn-primary",
+            "text": "Get Started",
+            "width": 86,
+            "height": 62,
+            "radius": "999px"
+          },
+          {
+            "selector": "a.btn.btn-primary",
+            "text": "Upgrade Now",
+            "width": 130,
+            "height": 41,
+            "radius": "999px"
+          }
+        ],
+        "pillCount": 10,
+        "emojiLeaves": [
+          {
+            "selector": "span.badge",
+            "text": "✨ New: AI-powered recipe magic"
+          },
+          {
+            "selector": "h2",
+            "text": "✨ Features"
+          },
+          {
+            "selector": "span.card-icon",
+            "text": "📸"
+          },
+          {
+            "selector": "span.card-icon",
+            "text": "🔗"
+          },
+          {
+            "selector": "span.card-icon",
+            "text": "🍳"
+          },
+          {
+            "selector": "h2",
+            "text": "🚀 How it Works"
+          },
+          {
+            "selector": "span.emoji",
+            "text": "📷"
+          },
+          {
+            "selector": "span.emoji",
+            "text": "✨"
+          },
+          {
+            "selector": "span.emoji",
+            "text": "🍽️"
+          },
+          {
+            "selector": "h2",
+            "text": "💰 Pricing"
+          }
+        ],
+        "emojiCount": 10,
+        "threeItemRows": [
+          {
+            "selector": "div.stats",
+            "itemWidths": [
+              244,
+              244,
+              244
+            ],
+            "itemHeights": [
+              117,
+              117,
+              117
+            ],
+            "itemTexts": [
+              "10,000+ Recipes Saved",
+              "4.9/5 Average Rating",
+              "50K+ Happy Cooks"
+            ]
+          },
+          {
+            "selector": "div.cards",
+            "itemWidths": [
+              240,
+              240,
+              240
+            ],
+            "itemHeights": [
+              264,
+              264,
+              264
+            ],
+            "itemTexts": [
+              "📸 Scan Cards Snap a photo of an",
+              "🔗 Import Links Save recipes fro",
+              "🍳 Cook Mode Cook with confidenc"
+            ]
+          },
+          {
+            "selector": "div.how-steps",
+            "itemWidths": [
+              244,
+              244,
+              244
+            ],
+            "itemHeights": [
+              178,
+              178,
+              178
+            ],
+            "itemTexts": [
+              "📷 Upload Add your recipes in se",
+              "✨ Organize Let AI sort everythin",
+              "🍽️ Enjoy Cook amazing meals and"
+            ]
+          }
+        ],
+        "bigNumbers": [
+          {
+            "selector": "strong",
+            "text": "10,000+",
+            "fontSize": 36
+          },
+          {
+            "selector": "strong",
+            "text": "4.9/5",
+            "fontSize": 36
+          },
+          {
+            "selector": "strong",
+            "text": "50K+",
+            "fontSize": 36
+          },
+          {
+            "selector": "p.price",
+            "text": "$0",
+            "fontSize": 40
+          }
+        ],
+        "align": {
+          "total": 35,
+          "center": 35,
+          "start": 0,
+          "other": 0
+        },
+        "fillerHits": [
+          {
+            "term": "unlock the power",
+            "context": "AI-powered recipe magic Unlock the Power of Your Recipes Revolutionize the w"
+          },
+          {
+            "term": "unlock your",
+            "context": "with everyone. Ready to Unlock Your Kitchen's Potential? Join thousands"
+          },
+          {
+            "term": "next level",
+            "context": "ake your kitchen to the next level. Get Started Free Learn More 10,000"
+          },
+          {
+            "term": "level up",
+            "context": " you need to seamlessly level up your kitchen workflow. 📸 Scan Card"
+          },
+          {
+            "term": "revolutionize",
+            "context": "e Power of Your Recipes Revolutionize the way you cook with PaperSpoon. S"
+          },
+          {
+            "term": "revolutionize",
+            "context": "s Three simple steps to revolutionize your recipe collection. 📷 Upload A"
+          },
+          {
+            "term": "seamlessly",
+            "context": "u cook with PaperSpoon. Seamlessly organize, discover, and share your "
+          },
+          {
+            "term": "seamlessly",
+            "context": " Everything you need to seamlessly level up your kitchen workflow. 📸 "
+          },
+          {
+            "term": "ai-powered",
+            "context": "cing Get Started ✨ New: AI-powered recipe magic Unlock the Power of Yo"
+          }
+        ],
+        "defaultPaletteHits": [
+          "#0f172a",
+          "#2563eb",
+          "#6366f1",
+          "#64748b",
+          "#667eea",
+          "#764ba2",
+          "#8b5cf6",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "structure": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Unlock the Power of Your Recipes"
+          },
+          {
+            "level": 2,
+            "text": "✨ Features"
+          },
+          {
+            "level": 3,
+            "text": "Scan Cards"
+          },
+          {
+            "level": 3,
+            "text": "Import Links"
+          },
+          {
+            "level": 3,
+            "text": "Cook Mode"
+          },
+          {
+            "level": 2,
+            "text": "🚀 How it Works"
+          },
+          {
+            "level": 3,
+            "text": "Upload"
+          },
+          {
+            "level": 3,
+            "text": "Organize"
+          },
+          {
+            "level": 3,
+            "text": "Enjoy"
+          },
+          {
+            "level": 2,
+            "text": "Ready to Unlock Your Kitchen's Potential?"
+          },
+          {
+            "level": 2,
+            "text": "💰 Pricing"
+          },
+          {
+            "level": 3,
+            "text": "Starter"
+          },
+          {
+            "level": 3,
+            "text": "Pro"
+          }
+        ],
+        "landmarks": {
+          "header": 1,
+          "nav": 1,
+          "main": 0,
+          "footer": 1
+        },
+        "images": [],
+        "svgs": [
+          {
+            "width": 880,
+            "height": 300,
+            "label": "Abstract gradient rocket illustration",
+            "gradients": 4
+          }
+        ],
+        "unnamedControls": [],
+        "outline": [
+          {
+            "selector": "section.hero",
+            "heading": "Unlock the Power of Your Recipes"
+          },
+          {
+            "selector": "section",
+            "heading": ""
+          },
+          {
+            "selector": "section#features",
+            "heading": "✨ Features"
+          },
+          {
+            "selector": "section#how.how",
+            "heading": "🚀 How it Works"
+          },
+          {
+            "selector": "section.cta-band",
+            "heading": "Ready to Unlock Your Kitchen's Potential?"
+          },
+          {
+            "selector": "section#pricing",
+            "heading": "💰 Pricing"
+          }
+        ]
+      }
+    },
+    "1440": {
+      "viewport": {
+        "width": 1440,
+        "height": 800,
+        "deviceScaleFactor": 1
+      },
+      "screenshot": "before/screenshots/before-1440.png",
+      "scroll": {
+        "innerWidth": 1440,
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "hasHorizontalScroll": false
+      },
+      "tapTargets": {
+        "total": 15,
+        "failureCount": 15,
+        "failures": [
+          {
+            "selector": "a.logo",
+            "text": "PaperSpoon",
+            "width": 140.2,
+            "height": 36
+          },
+          {
+            "selector": "a",
+            "text": "Features",
+            "width": 70,
+            "height": 27.5
+          },
+          {
+            "selector": "a",
+            "text": "How it works",
+            "width": 98,
+            "height": 27.5
+          },
+          {
+            "selector": "a",
+            "text": "Pricing",
+            "width": 58,
+            "height": 27.5
+          },
+          {
+            "selector": "a.nav-cta",
+            "text": "Get Started",
+            "width": 90,
+            "height": 27.5
+          },
+          {
+            "selector": "a.btn.btn-primary",
+            "text": "Get Started Free",
+            "width": 146,
+            "height": 43
+          },
+          {
+            "selector": "a.btn.btn-ghost",
+            "text": "Learn More",
+            "width": 116,
+            "height": 43
+          },
+          {
+            "selector": "a.btn",
+            "text": "Start Your Free Trial",
+            "width": 170,
+            "height": 41
+          },
+          {
+            "selector": "a.btn.btn-primary",
+            "text": "Get Started",
+            "width": 113,
+            "height": 41
+          },
+          {
+            "selector": "a.btn.btn-primary",
+            "text": "Upgrade Now",
+            "width": 130,
+            "height": 41
+          },
+          {
+            "selector": "a",
+            "text": "Features",
+            "width": 62,
+            "height": 23.5
+          },
+          {
+            "selector": "a",
+            "text": "Pricing",
+            "width": 50,
+            "height": 23.5
+          },
+          {
+            "selector": "a",
+            "text": "How it works",
+            "width": 90,
+            "height": 23.5
+          },
+          {
+            "selector": "a",
+            "text": "Privacy",
+            "width": 52,
+            "height": 23.5
+          },
+          {
+            "selector": "a",
+            "text": "Terms",
+            "width": 46,
+            "height": 23.5
+          }
+        ],
+        "min": {
+          "width": 46,
+          "height": 23.5,
+          "selector": "a"
+        }
+      },
+      "contrast": {
+        "textNodesChecked": 63,
+        "placeholdersChecked": 0,
+        "failureCount": 27,
+        "failures": [
+          {
+            "source": "text",
+            "text": "PaperSpoon",
+            "selector": "a.logo",
+            "ratio": 1,
+            "required": 3,
+            "fontSize": 24,
+            "fontWeight": 800,
+            "fg": "#6366F1",
+            "bg": "#6366F1"
+          },
+          {
+            "source": "text",
+            "text": "Features",
+            "selector": "a",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 13,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "How it works",
+            "selector": "a",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 13,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "Pricing",
+            "selector": "a",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 13,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "Get Started",
+            "selector": "a.nav-cta",
+            "ratio": 1.74,
+            "required": 4.5,
+            "fontSize": 13,
+            "fontWeight": 700,
+            "fg": "#94A3B8",
+            "bg": "#6366F1"
+          },
+          {
+            "source": "text",
+            "text": "✨ New: AI-powered recipe magic",
+            "selector": "span.badge",
+            "ratio": 2.89,
+            "required": 4.5,
+            "fontSize": 13,
+            "fontWeight": 700,
+            "fg": "#FFFFFF",
+            "bg": "#7E93ED"
+          },
+          {
+            "source": "text",
+            "text": "Revolutionize the way you cook with PaperSpoon. Seamlessly organ",
+            "selector": "p.sub",
+            "ratio": 2.93,
+            "required": 4.5,
+            "fontSize": 18,
+            "fontWeight": 400,
+            "fg": "#E0E5FB",
+            "bg": "#667EEA"
+          },
+          {
+            "source": "text",
+            "text": "Get Started Free",
+            "selector": "a.btn.btn-primary",
+            "ratio": 4.47,
+            "required": 4.5,
+            "fontSize": 14,
+            "fontWeight": 700,
+            "fg": "#FFFFFF",
+            "bg": "#6366F1"
+          },
+          {
+            "source": "text",
+            "text": "Learn More",
+            "selector": "a.btn.btn-ghost",
+            "ratio": 2.97,
+            "required": 4.5,
+            "fontSize": 14,
+            "fontWeight": 700,
+            "fg": "#FFFFFF",
+            "bg": "#7B90ED"
+          },
+          {
+            "source": "text",
+            "text": "Recipes Saved",
+            "selector": "span",
+            "ratio": 2.45,
+            "required": 4.5,
+            "fontSize": 14,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#F8FAFC"
+          },
+          {
+            "source": "text",
+            "text": "Average Rating",
+            "selector": "span",
+            "ratio": 2.45,
+            "required": 4.5,
+            "fontSize": 14,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#F8FAFC"
+          },
+          {
+            "source": "text",
+            "text": "Happy Cooks",
+            "selector": "span",
+            "ratio": 2.45,
+            "required": 4.5,
+            "fontSize": 14,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#F8FAFC"
+          },
+          {
+            "source": "text",
+            "text": "Snap a photo of any handwritten recipe card and let our magic ca",
+            "selector": "p",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 15,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "Save recipes from anywhere on the web with one click and keep th",
+            "selector": "p",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 15,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "Cook with confidence using a distraction-free view that guides y",
+            "selector": "p",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 15,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "Join thousands of home cooks who are already elevating their mea",
+            "selector": "p",
+            "ratio": 2.8,
+            "required": 4.5,
+            "fontSize": 16,
+            "fontWeight": 400,
+            "fg": "#EDE6FE",
+            "bg": "#9B73F7"
+          },
+          {
+            "source": "text",
+            "text": "Start Your Free Trial",
+            "selector": "a.btn",
+            "ratio": 4.47,
+            "required": 4.5,
+            "fontSize": 14,
+            "fontWeight": 700,
+            "fg": "#6366F1",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "Free forever",
+            "selector": "p.term",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 14,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "Get Started",
+            "selector": "a.btn.btn-primary",
+            "ratio": 4.47,
+            "required": 4.5,
+            "fontSize": 14,
+            "fontWeight": 700,
+            "fg": "#FFFFFF",
+            "bg": "#6366F1"
+          },
+          {
+            "source": "text",
+            "text": "For serious home cooks",
+            "selector": "p.term",
+            "ratio": 2.45,
+            "required": 4.5,
+            "fontSize": 14,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#F8FAFC"
+          },
+          {
+            "source": "text",
+            "text": "Upgrade Now",
+            "selector": "a.btn.btn-primary",
+            "ratio": 4.47,
+            "required": 4.5,
+            "fontSize": 14,
+            "fontWeight": 700,
+            "fg": "#FFFFFF",
+            "bg": "#6366F1"
+          },
+          {
+            "source": "text",
+            "text": "Features",
+            "selector": "a",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 13,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "Pricing",
+            "selector": "a",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 13,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "How it works",
+            "selector": "a",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 13,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "Privacy",
+            "selector": "a",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 13,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "Terms",
+            "selector": "a",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 13,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          },
+          {
+            "source": "text",
+            "text": "© 2026 PaperSpoon. All rights reserved. Made with AI.",
+            "selector": "p",
+            "ratio": 2.56,
+            "required": 4.5,
+            "fontSize": 12,
+            "fontWeight": 400,
+            "fg": "#94A3B8",
+            "bg": "#FFFFFF"
+          }
+        ],
+        "minRatio": 1,
+        "minRatioInfo": {
+          "source": "text",
+          "text": "PaperSpoon",
+          "selector": "a.logo",
+          "ratio": 1,
+          "required": 3,
+          "fontSize": 24,
+          "fontWeight": 800,
+          "fg": "#6366F1",
+          "bg": "#6366F1"
+        },
+        "minBodyRatio": 1.74,
+        "minBodyInfo": {
+          "source": "text",
+          "text": "Get Started",
+          "selector": "a.nav-cta",
+          "ratio": 1.74,
+          "required": 4.5,
+          "fontSize": 13,
+          "fontWeight": 700,
+          "fg": "#94A3B8",
+          "bg": "#6366F1"
+        }
+      },
+      "zoom200": {
+        "viewportWidth": 1440,
+        "layoutWidth": 720,
+        "bodyScrollWidth": 1440,
+        "scrollWidth": 1808,
+        "hasHorizontalScroll": true,
+        "clippedTextCount": 0,
+        "clippedText": [],
+        "offscreenTextCount": 7,
+        "offscreenText": [
+          {
+            "selector": "strong",
+            "text": "50K+",
+            "left": 1154,
+            "right": 1574
+          },
+          {
+            "selector": "span",
+            "text": "Happy Cooks",
+            "left": 1275,
+            "right": 1453
+          },
+          {
+            "selector": "h3",
+            "text": "Cook Mode",
+            "left": 1154,
+            "right": 1534
+          },
+          {
+            "selector": "p",
+            "text": "Cook with confidence using a distraction-fre",
+            "left": 1154,
+            "right": 1534
+          },
+          {
+            "selector": "span.emoji",
+            "text": "🍽️",
+            "left": 1166,
+            "right": 1562
+          },
+          {
+            "selector": "h3",
+            "text": "Enjoy",
+            "left": 1166,
+            "right": 1562
+          },
+          {
+            "selector": "p",
+            "text": "Cook amazing meals and share them with every",
+            "left": 1166,
+            "right": 1562
+          }
+        ],
+        "pass": false
+      },
+      "consoleErrors": [
+        {
+          "type": "requestfailed",
+          "text": "file:///home/runner/work/design-kit/design-kit/examples/potluck/before/js/app.js net::ERR_FILE_NOT_FOUND"
+        },
+        {
+          "type": "console",
+          "text": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+        }
+      ],
+      "fonts": {
+        "bodyFamily": "Inter",
+        "headingFamilies": [
+          "Inter"
+        ],
+        "countsByPrimaryFamily": {
+          "Inter": 63
+        },
+        "loadedFaces": [
+          "Inter 400",
+          "Inter 700",
+          "Inter 800"
+        ]
+      },
+      "slopSignals": {
+        "gradients": [
+          {
+            "selector": "a.logo",
+            "area": 5047,
+            "text": "PaperSpoon",
+            "image": "linear-gradient(90deg, rgb(99, 102, 241), rgb(168, 85, 247))"
+          },
+          {
+            "selector": "section.hero",
+            "area": 1193670,
+            "text": "✨ New: AI-powered recipe magic Unlock the Po",
+            "image": "linear-gradient(135deg, rgb(102, 126, 234) 0%, rgb(118, 75, 162) 52%, rgb(37, 99, 235) 100%)"
+          },
+          {
+            "selector": "span.card-icon",
+            "area": 3136,
+            "text": "📸",
+            "image": "linear-gradient(135deg, rgb(99, 102, 241), rgb(168, 85, 247))"
+          },
+          {
+            "selector": "span.card-icon",
+            "area": 3136,
+            "text": "🔗",
+            "image": "linear-gradient(135deg, rgb(99, 102, 241), rgb(168, 85, 247))"
+          },
+          {
+            "selector": "span.card-icon",
+            "area": 3136,
+            "text": "🍳",
+            "image": "linear-gradient(135deg, rgb(99, 102, 241), rgb(168, 85, 247))"
+          },
+          {
+            "selector": "section.cta-band",
+            "area": 563040,
+            "text": "Ready to Unlock Your Kitchen's Potential? Jo",
+            "image": "linear-gradient(135deg, rgb(99, 102, 241) 0%, rgb(139, 92, 246) 50%, rgb(37, 99, 235) 100%)"
+          }
+        ],
+        "backdropBlur": [
+          {
+            "selector": "span.badge",
+            "filter": "blur(12px)",
+            "background": "rgba(255, 255, 255, 0.16)"
+          },
+          {
+            "selector": "div.glass-panel",
+            "filter": "blur(18px)",
+            "background": "rgba(255, 255, 255, 0.14)"
+          }
+        ],
+        "gradientText": [
+          {
+            "selector": "a.logo",
+            "text": "PaperSpoon"
+          }
+        ],
+        "pills": [
+          {
+            "selector": "a.nav-cta",
+            "text": "Get Started",
+            "width": 90,
+            "height": 28,
+            "radius": "999px"
+          },
+          {
+            "selector": "span.badge",
+            "text": "✨ New: AI-powered recipe magic",
+            "width": 256,
+            "height": 38,
+            "radius": "999px"
+          },
+          {
+            "selector": "a.btn.btn-primary",
+            "text": "Get Started Free",
+            "width": 146,
+            "height": 43,
+            "radius": "999px"
+          },
+          {
+            "selector": "a.btn.btn-ghost",
+            "text": "Learn More",
+            "width": 116,
+            "height": 43,
+            "radius": "999px"
+          },
+          {
+            "selector": "span.card-icon",
+            "text": "📸",
+            "width": 56,
+            "height": 56,
+            "radius": "999px"
+          },
+          {
+            "selector": "span.card-icon",
+            "text": "🔗",
+            "width": 56,
+            "height": 56,
+            "radius": "999px"
+          },
+          {
+            "selector": "span.card-icon",
+            "text": "🍳",
+            "width": 56,
+            "height": 56,
+            "radius": "999px"
+          },
+          {
+            "selector": "a.btn",
+            "text": "Start Your Free Trial",
+            "width": 170,
+            "height": 41,
+            "radius": "999px"
+          },
+          {
+            "selector": "a.btn.btn-primary",
+            "text": "Get Started",
+            "width": 113,
+            "height": 41,
+            "radius": "999px"
+          },
+          {
+            "selector": "a.btn.btn-primary",
+            "text": "Upgrade Now",
+            "width": 130,
+            "height": 41,
+            "radius": "999px"
+          }
+        ],
+        "pillCount": 10,
+        "emojiLeaves": [
+          {
+            "selector": "span.badge",
+            "text": "✨ New: AI-powered recipe magic"
+          },
+          {
+            "selector": "h2",
+            "text": "✨ Features"
+          },
+          {
+            "selector": "span.card-icon",
+            "text": "📸"
+          },
+          {
+            "selector": "span.card-icon",
+            "text": "🔗"
+          },
+          {
+            "selector": "span.card-icon",
+            "text": "🍳"
+          },
+          {
+            "selector": "h2",
+            "text": "🚀 How it Works"
+          },
+          {
+            "selector": "span.emoji",
+            "text": "📷"
+          },
+          {
+            "selector": "span.emoji",
+            "text": "✨"
+          },
+          {
+            "selector": "span.emoji",
+            "text": "🍽️"
+          },
+          {
+            "selector": "h2",
+            "text": "💰 Pricing"
+          }
+        ],
+        "emojiCount": 10,
+        "threeItemRows": [
+          {
+            "selector": "div.stats",
+            "itemWidths": [
+              335,
+              335,
+              335
+            ],
+            "itemHeights": [
+              117,
+              117,
+              117
+            ],
+            "itemTexts": [
+              "10,000+ Recipes Saved",
+              "4.9/5 Average Rating",
+              "50K+ Happy Cooks"
+            ]
+          },
+          {
+            "selector": "div.cards",
+            "itemWidths": [
+              335,
+              335,
+              335
+            ],
+            "itemHeights": [
+              242,
+              242,
+              242
+            ],
+            "itemTexts": [
+              "📸 Scan Cards Snap a photo of an",
+              "🔗 Import Links Save recipes fro",
+              "🍳 Cook Mode Cook with confidenc"
+            ]
+          },
+          {
+            "selector": "div.how-steps",
+            "itemWidths": [
+              335,
+              335,
+              335
+            ],
+            "itemHeights": [
+              178,
+              178,
+              178
+            ],
+            "itemTexts": [
+              "📷 Upload Add your recipes in se",
+              "✨ Organize Let AI sort everythin",
+              "🍽️ Enjoy Cook amazing meals and"
+            ]
+          }
+        ],
+        "bigNumbers": [
+          {
+            "selector": "strong",
+            "text": "10,000+",
+            "fontSize": 36
+          },
+          {
+            "selector": "strong",
+            "text": "4.9/5",
+            "fontSize": 36
+          },
+          {
+            "selector": "strong",
+            "text": "50K+",
+            "fontSize": 36
+          },
+          {
+            "selector": "p.price",
+            "text": "$0",
+            "fontSize": 40
+          }
+        ],
+        "align": {
+          "total": 35,
+          "center": 35,
+          "start": 0,
+          "other": 0
+        },
+        "fillerHits": [
+          {
+            "term": "unlock the power",
+            "context": "AI-powered recipe magic Unlock the Power of Your Recipes Revolutionize the w"
+          },
+          {
+            "term": "unlock your",
+            "context": "with everyone. Ready to Unlock Your Kitchen's Potential? Join thousands"
+          },
+          {
+            "term": "next level",
+            "context": "ake your kitchen to the next level. Get Started Free Learn More 10,000"
+          },
+          {
+            "term": "level up",
+            "context": " you need to seamlessly level up your kitchen workflow. 📸 Scan Card"
+          },
+          {
+            "term": "revolutionize",
+            "context": "e Power of Your Recipes Revolutionize the way you cook with PaperSpoon. S"
+          },
+          {
+            "term": "revolutionize",
+            "context": "s Three simple steps to revolutionize your recipe collection. 📷 Upload A"
+          },
+          {
+            "term": "seamlessly",
+            "context": "u cook with PaperSpoon. Seamlessly organize, discover, and share your "
+          },
+          {
+            "term": "seamlessly",
+            "context": " Everything you need to seamlessly level up your kitchen workflow. 📸 "
+          },
+          {
+            "term": "ai-powered",
+            "context": "cing Get Started ✨ New: AI-powered recipe magic Unlock the Power of Yo"
+          }
+        ],
+        "defaultPaletteHits": [
+          "#0f172a",
+          "#2563eb",
+          "#6366f1",
+          "#64748b",
+          "#667eea",
+          "#764ba2",
+          "#8b5cf6",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "structure": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Unlock the Power of Your Recipes"
+          },
+          {
+            "level": 2,
+            "text": "✨ Features"
+          },
+          {
+            "level": 3,
+            "text": "Scan Cards"
+          },
+          {
+            "level": 3,
+            "text": "Import Links"
+          },
+          {
+            "level": 3,
+            "text": "Cook Mode"
+          },
+          {
+            "level": 2,
+            "text": "🚀 How it Works"
+          },
+          {
+            "level": 3,
+            "text": "Upload"
+          },
+          {
+            "level": 3,
+            "text": "Organize"
+          },
+          {
+            "level": 3,
+            "text": "Enjoy"
+          },
+          {
+            "level": 2,
+            "text": "Ready to Unlock Your Kitchen's Potential?"
+          },
+          {
+            "level": 2,
+            "text": "💰 Pricing"
+          },
+          {
+            "level": 3,
+            "text": "Starter"
+          },
+          {
+            "level": 3,
+            "text": "Pro"
+          }
+        ],
+        "landmarks": {
+          "header": 1,
+          "nav": 1,
+          "main": 0,
+          "footer": 1
+        },
+        "images": [],
+        "svgs": [
+          {
+            "width": 880,
+            "height": 300,
+            "label": "Abstract gradient rocket illustration",
+            "gradients": 4
+          }
+        ],
+        "unnamedControls": [],
+        "outline": [
+          {
+            "selector": "section.hero",
+            "heading": "Unlock the Power of Your Recipes"
+          },
+          {
+            "selector": "section",
+            "heading": ""
+          },
+          {
+            "selector": "section#features",
+            "heading": "✨ Features"
+          },
+          {
+            "selector": "section#how.how",
+            "heading": "🚀 How it Works"
+          },
+          {
+            "selector": "section.cta-band",
+            "heading": "Ready to Unlock Your Kitchen's Potential?"
+          },
+          {
+            "selector": "section#pricing",
+            "heading": "💰 Pricing"
+          }
+        ]
+      }
+    }
+  },
+  "states": null
+}

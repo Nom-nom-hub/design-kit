@@ -1,0 +1,479 @@
+{
+  "label": "after",
+  "page": "after/index.html",
+  "measuredAt": "2026-12-29T21:14:41.403Z",
+  "chromium": "161.0.8219.4",
+  "url": "file:///home/runner/work/design-kit/design-kit/examples/potluck/after/index.html",
+  "viewports": {
+    "360": {
+      "viewport": {
+        "width": 360,
+        "height": 800,
+        "deviceScaleFactor": 1
+      },
+      "screenshot": "designs/001-potluck-landing/review-360.png",
+      "scroll": {
+        "innerWidth": 360,
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "bodyScrollWidth": 360,
+        "hasHorizontalScroll": false
+      },
+      "tapTargets": {
+        "total": 19,
+        "failureCount": 0,
+        "failures": [],
+        "min": {
+          "width": 74,
+          "height": 44,
+          "selector": "a"
+        }
+      },
+      "contrast": {
+        "textNodesChecked": 76,
+        "placeholdersChecked": 1,
+        "failureCount": 0,
+        "failures": [],
+        "minRatio": 4.81,
+        "minRatioInfo": {
+          "source": "text",
+          "text": "01 · The box",
+          "selector": "p.section-num",
+          "ratio": 4.81,
+          "required": 4.5,
+          "fontSize": 13,
+          "fontWeight": 600,
+          "fg": "#B0331A",
+          "bg": "#EBE0C8"
+        },
+        "minBodyRatio": 4.81,
+        "minBodyInfo": {
+          "source": "text",
+          "text": "01 · The box",
+          "selector": "p.section-num",
+          "ratio": 4.81,
+          "required": 4.5,
+          "fontSize": 13,
+          "fontWeight": 600,
+          "fg": "#B0331A",
+          "bg": "#EBE0C8"
+        }
+      },
+      "zoom200": null,
+      "consoleErrors": [],
+      "fonts": {
+        "bodyFamily": "Public Sans",
+        "headingFamilies": [
+          "Fraunces"
+        ],
+        "countsByPrimaryFamily": {
+          "Fraunces": 24,
+          "Public Sans": 52
+        },
+        "loadedFaces": [
+          "Fraunces 700",
+          "Public Sans 400",
+          "Public Sans 600"
+        ]
+      },
+      "slopSignals": {
+        "gradients": [],
+        "backdropBlur": [],
+        "gradientText": [],
+        "pills": [],
+        "pillCount": 0,
+        "emojiLeaves": [],
+        "emojiCount": 0,
+        "threeItemRows": [],
+        "bigNumbers": [
+          {
+            "selector": "span.step__num",
+            "text": "1",
+            "fontSize": 56
+          },
+          {
+            "selector": "span.step__num",
+            "text": "2",
+            "fontSize": 56
+          },
+          {
+            "selector": "span.step__num",
+            "text": "3",
+            "fontSize": 56
+          },
+          {
+            "selector": "p.plan__price",
+            "text": "$0",
+            "fontSize": 44
+          },
+          {
+            "selector": "p.plan__price",
+            "text": "$4",
+            "fontSize": 44
+          }
+        ],
+        "align": {
+          "total": 50,
+          "center": 0,
+          "start": 50,
+          "other": 0
+        },
+        "fillerHits": [],
+        "defaultPaletteHits": []
+      },
+      "structure": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "The recipes that raised you, kept in one safe place."
+          },
+          {
+            "level": 2,
+            "text": "Paste a link. Or type it the way she said it."
+          },
+          {
+            "level": 2,
+            "text": "Three steps, no recipe-box guilt."
+          },
+          {
+            "level": 3,
+            "text": "Point your phone at the card."
+          },
+          {
+            "level": 3,
+            "text": "Fix what the scan got wrong."
+          },
+          {
+            "level": 3,
+            "text": "Cook from it with wet hands."
+          },
+          {
+            "level": 2,
+            "text": "Free for the first box. Four dollars for the whole family."
+          },
+          {
+            "level": 3,
+            "text": "The Box"
+          },
+          {
+            "level": 3,
+            "text": "Family Table"
+          },
+          {
+            "level": 2,
+            "text": "The questions people ask before they trust a box."
+          }
+        ],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "images": [],
+        "svgs": [],
+        "unnamedControls": [],
+        "outline": [
+          {
+            "selector": "section.hero",
+            "heading": "The recipes that raised you, kept in one safe place."
+          },
+          {
+            "selector": "section#try.try",
+            "heading": "Paste a link. Or type it the way she said it."
+          },
+          {
+            "selector": "section#how.how",
+            "heading": "Three steps, no recipe-box guilt."
+          },
+          {
+            "selector": "section#pricing.pricing",
+            "heading": "Free for the first box. Four dollars for the whole family."
+          },
+          {
+            "selector": "section#faq.faq",
+            "heading": "The questions people ask before they trust a box."
+          }
+        ]
+      }
+    },
+    "1440": {
+      "viewport": {
+        "width": 1440,
+        "height": 800,
+        "deviceScaleFactor": 1
+      },
+      "screenshot": "designs/001-potluck-landing/review-1440.png",
+      "scroll": {
+        "innerWidth": 1440,
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "hasHorizontalScroll": false
+      },
+      "tapTargets": {
+        "total": 19,
+        "failureCount": 0,
+        "failures": [],
+        "min": {
+          "width": 74,
+          "height": 44,
+          "selector": "a"
+        }
+      },
+      "contrast": {
+        "textNodesChecked": 76,
+        "placeholdersChecked": 1,
+        "failureCount": 0,
+        "failures": [],
+        "minRatio": 4.81,
+        "minRatioInfo": {
+          "source": "text",
+          "text": "01 · The box",
+          "selector": "p.section-num",
+          "ratio": 4.81,
+          "required": 4.5,
+          "fontSize": 13,
+          "fontWeight": 600,
+          "fg": "#B0331A",
+          "bg": "#EBE0C8"
+        },
+        "minBodyRatio": 4.81,
+        "minBodyInfo": {
+          "source": "text",
+          "text": "01 · The box",
+          "selector": "p.section-num",
+          "ratio": 4.81,
+          "required": 4.5,
+          "fontSize": 13,
+          "fontWeight": 600,
+          "fg": "#B0331A",
+          "bg": "#EBE0C8"
+        }
+      },
+      "zoom200": {
+        "viewportWidth": 1440,
+        "layoutWidth": 720,
+        "bodyScrollWidth": 1440,
+        "scrollWidth": 1440,
+        "hasHorizontalScroll": false,
+        "clippedTextCount": 0,
+        "clippedText": [],
+        "offscreenTextCount": 0,
+        "offscreenText": [],
+        "pass": true
+      },
+      "consoleErrors": [],
+      "fonts": {
+        "bodyFamily": "Public Sans",
+        "headingFamilies": [
+          "Fraunces"
+        ],
+        "countsByPrimaryFamily": {
+          "Fraunces": 24,
+          "Public Sans": 52
+        },
+        "loadedFaces": [
+          "Fraunces 700",
+          "Public Sans 400",
+          "Public Sans 600"
+        ]
+      },
+      "slopSignals": {
+        "gradients": [],
+        "backdropBlur": [],
+        "gradientText": [],
+        "pills": [],
+        "pillCount": 0,
+        "emojiLeaves": [],
+        "emojiCount": 0,
+        "threeItemRows": [],
+        "bigNumbers": [
+          {
+            "selector": "span.step__num",
+            "text": "1",
+            "fontSize": 56
+          },
+          {
+            "selector": "span.step__num",
+            "text": "2",
+            "fontSize": 56
+          },
+          {
+            "selector": "span.step__num",
+            "text": "3",
+            "fontSize": 56
+          },
+          {
+            "selector": "p.plan__price",
+            "text": "$0",
+            "fontSize": 44
+          },
+          {
+            "selector": "p.plan__price",
+            "text": "$4",
+            "fontSize": 44
+          }
+        ],
+        "align": {
+          "total": 50,
+          "center": 0,
+          "start": 50,
+          "other": 0
+        },
+        "fillerHits": [],
+        "defaultPaletteHits": []
+      },
+      "structure": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "The recipes that raised you, kept in one safe place."
+          },
+          {
+            "level": 2,
+            "text": "Paste a link. Or type it the way she said it."
+          },
+          {
+            "level": 2,
+            "text": "Three steps, no recipe-box guilt."
+          },
+          {
+            "level": 3,
+            "text": "Point your phone at the card."
+          },
+          {
+            "level": 3,
+            "text": "Fix what the scan got wrong."
+          },
+          {
+            "level": 3,
+            "text": "Cook from it with wet hands."
+          },
+          {
+            "level": 2,
+            "text": "Free for the first box. Four dollars for the whole family."
+          },
+          {
+            "level": 3,
+            "text": "The Box"
+          },
+          {
+            "level": 3,
+            "text": "Family Table"
+          },
+          {
+            "level": 2,
+            "text": "The questions people ask before they trust a box."
+          }
+        ],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "images": [],
+        "svgs": [],
+        "unnamedControls": [],
+        "outline": [
+          {
+            "selector": "section.hero",
+            "heading": "The recipes that raised you, kept in one safe place."
+          },
+          {
+            "selector": "section#try.try",
+            "heading": "Paste a link. Or type it the way she said it."
+          },
+          {
+            "selector": "section#how.how",
+            "heading": "Three steps, no recipe-box guilt."
+          },
+          {
+            "selector": "section#pricing.pricing",
+            "heading": "Free for the first box. Four dollars for the whole family."
+          },
+          {
+            "selector": "section#faq.faq",
+            "heading": "The questions people ask before they trust a box."
+          }
+        ]
+      }
+    }
+  },
+  "states": {
+    "emptyOnLoad": {
+      "visible": true,
+      "title": "No cards yet."
+    },
+    "afterEmpty": {
+      "errorVisible": true,
+      "errorText": "Nothing to add yet. Paste a recipe link or type a dish name.",
+      "inputInvalid": "true"
+    },
+    "afterShort": {
+      "errorVisible": true,
+      "errorText": "That is too short to be a link or a dish name. Check it and try again.",
+      "inputInvalid": "true"
+    },
+    "adds": [
+      {
+        "items": 1,
+        "titles": [
+          "Sunday sauce, low and slow"
+        ],
+        "successVisible": true,
+        "successText": "Saved to your box: Sunday sauce, low and slow.",
+        "errorHidden": true,
+        "emptyHidden": true,
+        "submitDisabled": false,
+        "submitStyle": {
+          "background": "rgb(138, 37, 18)",
+          "color": "rgb(255, 249, 238)",
+          "cursor": "pointer"
+        },
+        "focusAfterSubmit": "recipe-link"
+      },
+      {
+        "items": 2,
+        "titles": [
+          "Sunday sauce, low and slow",
+          "Link from example.com"
+        ],
+        "successVisible": true,
+        "successText": "Saved to your box: Link from example.com.",
+        "errorHidden": true,
+        "emptyHidden": true,
+        "submitDisabled": false,
+        "submitStyle": {
+          "background": "rgb(138, 37, 18)",
+          "color": "rgb(255, 249, 238)",
+          "cursor": "pointer"
+        },
+        "focusAfterSubmit": "recipe-link"
+      },
+      {
+        "items": 3,
+        "titles": [
+          "Sunday sauce, low and slow",
+          "Link from example.com",
+          "Grandma's pancakes"
+        ],
+        "successVisible": true,
+        "successText": "Saved to your box: Grandma's pancakes. The demo box holds 3 cards, so adding is off until you reload.",
+        "errorHidden": true,
+        "emptyHidden": true,
+        "submitDisabled": true,
+        "submitStyle": {
+          "background": "rgb(235, 224, 200)",
+          "color": "rgb(91, 81, 69)",
+          "cursor": "not-allowed"
+        },
+        "focusAfterSubmit": "recipe-link"
+      }
+    ],
+    "disabledReached": true,
+    "successReached": true,
+    "errorReached": true
+  }
+}
