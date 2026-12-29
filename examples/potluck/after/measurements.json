@@ -1,7 +1,7 @@
 {
   "label": "after",
   "page": "after/index.html",
-  "measuredAt": "2026-12-29T23:02:47.551Z",
+  "measuredAt": "2026-12-29T23:03:45.741Z",
   "chromium": "161.0.8219.4",
   "url": "file:///home/runner/work/design-kit/design-kit/examples/potluck/after/index.html",
   "viewports": {
@@ -21,79 +21,87 @@
       },
       "tapTargets": {
         "total": 19,
-        "failureCount": 0,
-        "failures": [],
+        "failureCount": 5,
+        "failures": [
+          {
+            "selector": "button#fix-chip.fix-chip",
+            "text": "Scan read Tap to fix “1 tbs” → “1 tbsp”",
+            "width": 241,
+            "height": 21
+          },
+          {
+            "selector": "button.cook-step",
+            "text": "1 Warm the olive oil in a heavy pot. Done",
+            "width": 258.5,
+            "height": 21
+          },
+          {
+            "selector": "button.cook-step",
+            "text": "2 Add onion and garlic. Cook until soft. Don",
+            "width": 279.1,
+            "height": 21
+          },
+          {
+            "selector": "button.cook-step",
+            "text": "3 Add tomatoes and a pinch of sugar. Simmer ",
+            "width": 320,
+            "height": 36
+          },
+          {
+            "selector": "button.cook-step",
+            "text": "4 Taste, add salt, and stir in the basil. Do",
+            "width": 270.7,
+            "height": 21
+          }
+        ],
         "min": {
-          "width": 74.9,
-          "height": 44,
-          "selector": "a"
+          "width": 241,
+          "height": 21,
+          "selector": "button#fix-chip.fix-chip"
         }
       },
       "contrast": {
-        "textNodesChecked": 76,
+        "textNodesChecked": 77,
         "placeholdersChecked": 1,
         "failureCount": 0,
         "failures": [],
-        "minRatio": 4.81,
+        "minRatio": 18.26,
         "minRatioInfo": {
           "source": "text",
-          "text": "01 · The box",
-          "selector": "p.section-num",
-          "ratio": 4.81,
+          "text": "Scan read",
+          "selector": "span.fix-chip__tag",
+          "ratio": 18.26,
           "required": 4.5,
-          "fontSize": 13,
-          "fontWeight": 600,
-          "fg": "#B0331A",
-          "bg": "#EBE0C8"
+          "fontSize": 13.33,
+          "fontWeight": 400,
+          "fg": "#000000",
+          "bg": "#EFEFEF"
         },
-        "minBodyRatio": 4.81,
+        "minBodyRatio": 18.26,
         "minBodyInfo": {
           "source": "text",
-          "text": "01 · The box",
-          "selector": "p.section-num",
-          "ratio": 4.81,
+          "text": "Scan read",
+          "selector": "span.fix-chip__tag",
+          "ratio": 18.26,
           "required": 4.5,
-          "fontSize": 13,
-          "fontWeight": 600,
-          "fg": "#B0331A",
-          "bg": "#EBE0C8"
+          "fontSize": 13.33,
+          "fontWeight": 400,
+          "fg": "#000000",
+          "bg": "#EFEFEF"
         }
       },
       "zoom200": null,
-      "consoleErrors": [
-        {
-          "type": "requestfailed",
-          "text": "file:///home/runner/work/design-kit/design-kit/examples/potluck/after/fonts/fraunces-700.woff2 net::ERR_FILE_NOT_FOUND"
-        },
-        {
-          "type": "console",
-          "text": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
-        },
-        {
-          "type": "requestfailed",
-          "text": "file:///home/runner/work/design-kit/design-kit/examples/potluck/after/fonts/public-sans-600.woff2 net::ERR_FILE_NOT_FOUND"
-        },
-        {
-          "type": "console",
-          "text": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
-        },
-        {
-          "type": "requestfailed",
-          "text": "file:///home/runner/work/design-kit/design-kit/examples/potluck/after/fonts/public-sans-400.woff2 net::ERR_FILE_NOT_FOUND"
-        },
-        {
-          "type": "console",
-          "text": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
-        }
-      ],
+      "consoleErrors": [],
       "fonts": {
-        "bodyFamily": "Public Sans",
+        "bodyFamily": "Space Grotesk",
         "headingFamilies": [
-          "Fraunces"
+          "Anton",
+          "Space Grotesk"
         ],
         "countsByPrimaryFamily": {
-          "Fraunces": 24,
-          "Public Sans": 52
+          "Anton": 4,
+          "Space Grotesk": 59,
+          "Arial": 14
         },
         "loadedFaces": []
       },
@@ -106,37 +114,11 @@
         "emojiLeaves": [],
         "emojiCount": 0,
         "threeItemRows": [],
-        "bigNumbers": [
-          {
-            "selector": "span.step__num",
-            "text": "1",
-            "fontSize": 56
-          },
-          {
-            "selector": "span.step__num",
-            "text": "2",
-            "fontSize": 56
-          },
-          {
-            "selector": "span.step__num",
-            "text": "3",
-            "fontSize": 56
-          },
-          {
-            "selector": "p.plan__price",
-            "text": "$0",
-            "fontSize": 44
-          },
-          {
-            "selector": "p.plan__price",
-            "text": "$4",
-            "fontSize": 44
-          }
-        ],
+        "bigNumbers": [],
         "align": {
-          "total": 50,
+          "total": 39,
           "center": 0,
-          "start": 50,
+          "start": 39,
           "other": 0
         },
         "fillerHits": [],
@@ -144,32 +126,14 @@
       },
       "productSignals": {
         "warmDefault": {
-          "creamSurfaces": [
-            {
-              "hex": "#F6F0E2",
-              "where": "header.site-header"
-            },
-            {
-              "hex": "#FFFCF4",
-              "where": "article.plan"
-            },
-            {
-              "hex": "#EBE0C8",
-              "where": "footer.site-footer"
-            }
-          ],
-          "rustAccents": [
-            {
-              "hex": "#B0331A",
-              "where": "p.section-num text"
-            }
-          ],
-          "hit": true
+          "creamSurfaces": [],
+          "rustAccents": [],
+          "hit": false
         },
         "editorialHero": {
-          "h1FontSize": 44,
-          "h1Family": "Fraunces, \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif",
-          "h1Serif": true,
+          "h1FontSize": 48,
+          "h1Family": "Anton, Impact, \"Arial Narrow Bold\", sans-serif",
+          "h1Serif": false,
           "firstViewport": {
             "images": 0,
             "illustrations": 0,
@@ -178,9 +142,14 @@
           "hit": false
         },
         "productUi": {
-          "controlsInMain": 2,
+          "controlsInMain": 7,
           "firstViewportControls": 0,
           "labels": [
+            "button#fix-chip.fix-chip",
+            "button.cook-step",
+            "button.cook-step",
+            "button.cook-step",
+            "button.cook-step",
             "input#recipe-link.recipe-form__input",
             "button#recipe-submit.button"
           ]
@@ -188,25 +157,21 @@
         "visualMix": {
           "images": 0,
           "imagesFirstViewport": 0,
-          "illustrations": 0,
+          "illustrations": 1,
           "illustrationsFirstViewport": 0,
           "textures": 0,
           "keyframes": 0,
           "animatedElements": 0
         },
         "images": [],
-        "illustrations": [],
-        "numberedProof": [
+        "illustrations": [
           {
-            "selector": "section#how.how",
-            "heading": "Three steps, no recipe-box guilt.",
-            "items": [
-              "1 Point your phone at the card. One photo of",
-              "2 Fix what the scan got wrong. “1 tbs” becom",
-              "3 Cook from it with wet hands. Cook mode set"
-            ]
+            "label": "An open recipe box packed with index cards and a wooden spoon",
+            "width": 320,
+            "height": 213
           }
         ],
+        "numberedProof": [],
         "twoPriceCards": [],
         "motion": {
           "keyframes": [],
@@ -218,43 +183,19 @@
         "headings": [
           {
             "level": 1,
-            "text": "The recipes that raised you, kept in one safe place."
+            "text": "Sunday sauce, saved from a smudged index card."
           },
           {
             "level": 2,
-            "text": "Paste a link. Or type it the way she said it."
+            "text": "Big type for wet hands. One tap to cross a step off."
           },
           {
             "level": 2,
-            "text": "Three steps, no recipe-box guilt."
-          },
-          {
-            "level": 3,
-            "text": "Point your phone at the card."
-          },
-          {
-            "level": 3,
-            "text": "Fix what the scan got wrong."
-          },
-          {
-            "level": 3,
-            "text": "Cook from it with wet hands."
+            "text": "Every card goes in the same drawer."
           },
           {
             "level": 2,
-            "text": "Free for the first box. Four dollars for the whole family."
-          },
-          {
-            "level": 3,
-            "text": "The Box"
-          },
-          {
-            "level": 3,
-            "text": "Family Table"
-          },
-          {
-            "level": 2,
-            "text": "The questions people ask before they trust a box."
+            "text": "Free for 25 cards. $4 a month when the whole family joins."
           }
         ],
         "landmarks": {
@@ -264,28 +205,37 @@
           "footer": 1
         },
         "images": [],
-        "svgs": [],
+        "svgs": [
+          {
+            "width": 92,
+            "height": 92,
+            "label": "",
+            "gradients": 0
+          },
+          {
+            "width": 320,
+            "height": 213,
+            "label": "",
+            "gradients": 0
+          }
+        ],
         "unnamedControls": [],
         "outline": [
           {
-            "selector": "section.hero",
-            "heading": "The recipes that raised you, kept in one safe place."
+            "selector": "section.hero.band--cobalt",
+            "heading": "Sunday sauce, saved from a smudged index card."
           },
           {
-            "selector": "section#try.try",
-            "heading": "Paste a link. Or type it the way she said it."
+            "selector": "section#cook.cook.band--yellow",
+            "heading": "Big type for wet hands. One tap to cross a step off."
           },
           {
-            "selector": "section#how.how",
-            "heading": "Three steps, no recipe-box guilt."
+            "selector": "section#box.box-section",
+            "heading": "Every card goes in the same drawer."
           },
           {
-            "selector": "section#pricing.pricing",
-            "heading": "Free for the first box. Four dollars for the whole family."
-          },
-          {
-            "selector": "section#faq.faq",
-            "heading": "The questions people ask before they trust a box."
+            "selector": "section#price.price.band--ink",
+            "heading": "Free for 25 cards. $4 a month when the whole family joins."
           }
         ]
       }
@@ -306,42 +256,73 @@
       },
       "tapTargets": {
         "total": 19,
-        "failureCount": 0,
-        "failures": [],
+        "failureCount": 5,
+        "failures": [
+          {
+            "selector": "button#fix-chip.fix-chip",
+            "text": "Scan read Tap to fix “1 tbs” → “1 tbsp”",
+            "width": 241,
+            "height": 21
+          },
+          {
+            "selector": "button.cook-step",
+            "text": "1 Warm the olive oil in a heavy pot. Done",
+            "width": 258.5,
+            "height": 21
+          },
+          {
+            "selector": "button.cook-step",
+            "text": "2 Add onion and garlic. Cook until soft. Don",
+            "width": 279.1,
+            "height": 21
+          },
+          {
+            "selector": "button.cook-step",
+            "text": "3 Add tomatoes and a pinch of sugar. Simmer ",
+            "width": 416.1,
+            "height": 21
+          },
+          {
+            "selector": "button.cook-step",
+            "text": "4 Taste, add salt, and stir in the basil. Do",
+            "width": 270.7,
+            "height": 21
+          }
+        ],
         "min": {
-          "width": 74.9,
-          "height": 44,
-          "selector": "a"
+          "width": 241,
+          "height": 21,
+          "selector": "button#fix-chip.fix-chip"
         }
       },
       "contrast": {
-        "textNodesChecked": 76,
+        "textNodesChecked": 77,
         "placeholdersChecked": 1,
         "failureCount": 0,
         "failures": [],
-        "minRatio": 4.81,
+        "minRatio": 18.26,
         "minRatioInfo": {
           "source": "text",
-          "text": "01 · The box",
-          "selector": "p.section-num",
-          "ratio": 4.81,
+          "text": "Scan read",
+          "selector": "span.fix-chip__tag",
+          "ratio": 18.26,
           "required": 4.5,
-          "fontSize": 13,
-          "fontWeight": 600,
-          "fg": "#B0331A",
-          "bg": "#EBE0C8"
+          "fontSize": 13.33,
+          "fontWeight": 400,
+          "fg": "#000000",
+          "bg": "#EFEFEF"
         },
-        "minBodyRatio": 4.81,
+        "minBodyRatio": 18.26,
         "minBodyInfo": {
           "source": "text",
-          "text": "01 · The box",
-          "selector": "p.section-num",
-          "ratio": 4.81,
+          "text": "Scan read",
+          "selector": "span.fix-chip__tag",
+          "ratio": 18.26,
           "required": 4.5,
-          "fontSize": 13,
-          "fontWeight": 600,
-          "fg": "#B0331A",
-          "bg": "#EBE0C8"
+          "fontSize": 13.33,
+          "fontWeight": 400,
+          "fg": "#000000",
+          "bg": "#EFEFEF"
         }
       },
       "zoom200": {
@@ -356,40 +337,17 @@
         "offscreenText": [],
         "pass": true
       },
-      "consoleErrors": [
-        {
-          "type": "requestfailed",
-          "text": "file:///home/runner/work/design-kit/design-kit/examples/potluck/after/fonts/fraunces-700.woff2 net::ERR_FILE_NOT_FOUND"
-        },
-        {
-          "type": "console",
-          "text": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
-        },
-        {
-          "type": "requestfailed",
-          "text": "file:///home/runner/work/design-kit/design-kit/examples/potluck/after/fonts/public-sans-600.woff2 net::ERR_FILE_NOT_FOUND"
-        },
-        {
-          "type": "console",
-          "text": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
-        },
-        {
-          "type": "requestfailed",
-          "text": "file:///home/runner/work/design-kit/design-kit/examples/potluck/after/fonts/public-sans-400.woff2 net::ERR_FILE_NOT_FOUND"
-        },
-        {
-          "type": "console",
-          "text": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
-        }
-      ],
+      "consoleErrors": [],
       "fonts": {
-        "bodyFamily": "Public Sans",
+        "bodyFamily": "Space Grotesk",
         "headingFamilies": [
-          "Fraunces"
+          "Anton",
+          "Space Grotesk"
         ],
         "countsByPrimaryFamily": {
-          "Fraunces": 24,
-          "Public Sans": 52
+          "Anton": 4,
+          "Space Grotesk": 59,
+          "Arial": 14
         },
         "loadedFaces": []
       },
@@ -402,37 +360,11 @@
         "emojiLeaves": [],
         "emojiCount": 0,
         "threeItemRows": [],
-        "bigNumbers": [
-          {
-            "selector": "span.step__num",
-            "text": "1",
-            "fontSize": 56
-          },
-          {
-            "selector": "span.step__num",
-            "text": "2",
-            "fontSize": 56
-          },
-          {
-            "selector": "span.step__num",
-            "text": "3",
-            "fontSize": 56
-          },
-          {
-            "selector": "p.plan__price",
-            "text": "$0",
-            "fontSize": 44
-          },
-          {
-            "selector": "p.plan__price",
-            "text": "$4",
-            "fontSize": 44
-          }
-        ],
+        "bigNumbers": [],
         "align": {
-          "total": 50,
+          "total": 39,
           "center": 0,
-          "start": 50,
+          "start": 39,
           "other": 0
         },
         "fillerHits": [],
@@ -440,43 +372,30 @@
       },
       "productSignals": {
         "warmDefault": {
-          "creamSurfaces": [
-            {
-              "hex": "#F6F0E2",
-              "where": "body"
-            },
-            {
-              "hex": "#FFFCF4",
-              "where": "article.plan"
-            },
-            {
-              "hex": "#EBE0C8",
-              "where": "footer.site-footer"
-            }
-          ],
-          "rustAccents": [
-            {
-              "hex": "#B0331A",
-              "where": "p.section-num text"
-            }
-          ],
-          "hit": true
+          "creamSurfaces": [],
+          "rustAccents": [],
+          "hit": false
         },
         "editorialHero": {
-          "h1FontSize": 76,
-          "h1Family": "Fraunces, \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif",
-          "h1Serif": true,
+          "h1FontSize": 17,
+          "h1Family": "Anton, Impact, \"Arial Narrow Bold\", sans-serif",
+          "h1Serif": false,
           "firstViewport": {
             "images": 0,
             "illustrations": 0,
-            "uiControls": 0
+            "uiControls": 1
           },
-          "hit": true
+          "hit": false
         },
         "productUi": {
-          "controlsInMain": 2,
-          "firstViewportControls": 0,
+          "controlsInMain": 7,
+          "firstViewportControls": 1,
           "labels": [
+            "button#fix-chip.fix-chip",
+            "button.cook-step",
+            "button.cook-step",
+            "button.cook-step",
+            "button.cook-step",
             "input#recipe-link.recipe-form__input",
             "button#recipe-submit.button"
           ]
@@ -484,34 +403,22 @@
         "visualMix": {
           "images": 0,
           "imagesFirstViewport": 0,
-          "illustrations": 0,
+          "illustrations": 1,
           "illustrationsFirstViewport": 0,
           "textures": 0,
           "keyframes": 0,
           "animatedElements": 0
         },
         "images": [],
-        "illustrations": [],
-        "numberedProof": [
+        "illustrations": [
           {
-            "selector": "section#how.how",
-            "heading": "Three steps, no recipe-box guilt.",
-            "items": [
-              "1 Point your phone at the card. One photo of",
-              "2 Fix what the scan got wrong. “1 tbs” becom",
-              "3 Cook from it with wet hands. Cook mode set"
-            ]
+            "label": "An open recipe box packed with index cards and a wooden spoon",
+            "width": 1056,
+            "height": 704
           }
         ],
-        "twoPriceCards": [
-          {
-            "selector": "div.plans",
-            "cards": [
-              "The Box $0 Free, forever. Up to 25 recipes. Scan",
-              "FOR THE WHOLE FAMILY Family Table $4/month One b"
-            ]
-          }
-        ],
+        "numberedProof": [],
+        "twoPriceCards": [],
         "motion": {
           "keyframes": [],
           "animatedElements": [],
@@ -522,43 +429,19 @@
         "headings": [
           {
             "level": 1,
-            "text": "The recipes that raised you, kept in one safe place."
+            "text": "Sunday sauce, saved from a smudged index card."
           },
           {
             "level": 2,
-            "text": "Paste a link. Or type it the way she said it."
+            "text": "Big type for wet hands. One tap to cross a step off."
           },
           {
             "level": 2,
-            "text": "Three steps, no recipe-box guilt."
-          },
-          {
-            "level": 3,
-            "text": "Point your phone at the card."
-          },
-          {
-            "level": 3,
-            "text": "Fix what the scan got wrong."
-          },
-          {
-            "level": 3,
-            "text": "Cook from it with wet hands."
+            "text": "Every card goes in the same drawer."
           },
           {
             "level": 2,
-            "text": "Free for the first box. Four dollars for the whole family."
-          },
-          {
-            "level": 3,
-            "text": "The Box"
-          },
-          {
-            "level": 3,
-            "text": "Family Table"
-          },
-          {
-            "level": 2,
-            "text": "The questions people ask before they trust a box."
+            "text": "Free for 25 cards. $4 a month when the whole family joins."
           }
         ],
         "landmarks": {
@@ -568,28 +451,37 @@
           "footer": 1
         },
         "images": [],
-        "svgs": [],
+        "svgs": [
+          {
+            "width": 92,
+            "height": 92,
+            "label": "",
+            "gradients": 0
+          },
+          {
+            "width": 1056,
+            "height": 704,
+            "label": "",
+            "gradients": 0
+          }
+        ],
         "unnamedControls": [],
         "outline": [
           {
-            "selector": "section.hero",
-            "heading": "The recipes that raised you, kept in one safe place."
+            "selector": "section.hero.band--cobalt",
+            "heading": "Sunday sauce, saved from a smudged index card."
           },
           {
-            "selector": "section#try.try",
-            "heading": "Paste a link. Or type it the way she said it."
+            "selector": "section#cook.cook.band--yellow",
+            "heading": "Big type for wet hands. One tap to cross a step off."
           },
           {
-            "selector": "section#how.how",
-            "heading": "Three steps, no recipe-box guilt."
+            "selector": "section#box.box-section",
+            "heading": "Every card goes in the same drawer."
           },
           {
-            "selector": "section#pricing.pricing",
-            "heading": "Free for the first box. Four dollars for the whole family."
-          },
-          {
-            "selector": "section#faq.faq",
-            "heading": "The questions people ask before they trust a box."
+            "selector": "section#price.price.band--ink",
+            "heading": "Free for 25 cards. $4 a month when the whole family joins."
           }
         ]
       }
@@ -598,7 +490,7 @@
   "states": {
     "emptyOnLoad": {
       "visible": true,
-      "title": "No cards yet."
+      "title": "The drawer is empty."
     },
     "afterEmpty": {
       "errorVisible": true,
@@ -622,8 +514,8 @@
         "emptyHidden": true,
         "submitDisabled": false,
         "submitStyle": {
-          "background": "rgb(138, 37, 18)",
-          "color": "rgb(255, 249, 238)",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)",
           "cursor": "pointer"
         },
         "focusAfterSubmit": "recipe-link"
@@ -640,8 +532,8 @@
         "emptyHidden": true,
         "submitDisabled": false,
         "submitStyle": {
-          "background": "rgb(138, 37, 18)",
-          "color": "rgb(255, 249, 238)",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)",
           "cursor": "pointer"
         },
         "focusAfterSubmit": "recipe-link"
@@ -659,8 +551,8 @@
         "emptyHidden": true,
         "submitDisabled": true,
         "submitStyle": {
-          "background": "rgb(235, 224, 200)",
-          "color": "rgb(91, 81, 69)",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)",
           "cursor": "not-allowed"
         },
         "focusAfterSubmit": "recipe-link"
@@ -670,7 +562,45 @@
     "successReached": true,
     "errorReached": true
   },
-  "productDemo": {},
+  "productDemo": {
+    "fixWord": {
+      "before": {
+        "amount": "1 tbs",
+        "status": "1 word to check",
+        "pressed": "false"
+      },
+      "after": {
+        "amount": "1 tbsp",
+        "status": "Fixed",
+        "pressed": "true",
+        "chip": "Fixed to “1 tbsp”. Tap to undo."
+      },
+      "works": true
+    },
+    "cookMode": {
+      "before": {
+        "progress": "0 of 4 steps done",
+        "bar": "0%",
+        "pressed": [
+          "false",
+          "false",
+          "false",
+          "false"
+        ]
+      },
+      "after": {
+        "progress": "2 of 4 steps done",
+        "bar": "50%",
+        "pressed": [
+          "true",
+          "true",
+          "false",
+          "false"
+        ]
+      },
+      "works": true
+    }
+  },
   "reducedMotion": {
     "elementsWithMotion": 0,
     "examples": [],
