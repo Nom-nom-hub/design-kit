@@ -16,7 +16,9 @@ if str(ROOT) not in sys.path:
 from designkit import __version__  # noqa: E402
 from designkit.init import ASSETS, COMMANDS, COMMAND_DESCRIPTIONS, TEMPLATE_FILES  # noqa: E402
 
-SLOP_IDS = [f"S-{n:02d}" for n in range(1, 13)]
+SLOP_IDS = [f"S-{n:02d}" for n in range(1, 19)]
+SECOND_FAMILY_IDS = [f"S-{n:02d}" for n in range(13, 19)]
+BAR_IDS = [f"B-{n:03d}" for n in range(1, 4)]
 ACCESS_IDS = [f"A-{n:03d}" for n in range(1, 9)]
 
 
@@ -237,6 +239,8 @@ class InstalledAssetTests(unittest.TestCase):
             self.assertIn(rule, text)
         for rule in ACCESS_IDS:
             self.assertIn(f"`{rule}`", text)
+        for rule in BAR_IDS:
+            self.assertIn(f"`{rule}`", text)
         for rule in SLOP_IDS:
             self.assertIn(f"| {rule} |", text)
         self.assertIn("What it looks like", text)
@@ -253,6 +257,16 @@ class InstalledAssetTests(unittest.TestCase):
             "gradient logo wordmarks",
             "unlock the power of",
             "generic stock hero art",
+            "cream + terracotta",
+            "oversized editorial serif hero",
+            "never shows the product working",
+            "words and rules",
+            "1-2-3",
+            "two pricing cards side by side",
+            "the bar to clear",
+            "the page that ...",
+            "what is the one thing you remember?",
+            "where does the page show the product doing its job?",
             "what it looks like",
         ):
             self.assertIn(phrase, lowered, phrase)
@@ -264,8 +278,96 @@ class InstalledAssetTests(unittest.TestCase):
         for rule in SLOP_IDS:
             self.assertIn(f"| {rule} |", constitution)
             self.assertIn(rule, review_template)
-        self.assertIn("`S-01` to `S-12`", review)
+        self.assertIn("`S-01` to `S-18`", review)
         self.assertIn("cite the rule number", review)
+        for rule in BAR_IDS:
+            self.assertIn(rule, review_template)
+        self.assertIn("What is the one thing you remember?", review)
+        self.assertIn("Where does the page show the product doing its job?", review)
+        self.assertIn("What is the one thing you remember?", review_template)
+        self.assertIn("Where does the page show the product doing its job?", review_template)
+
+    def test_second_slop_family_rows_are_checkable(self) -> None:
+        text = (ASSETS / "templates/constitution-template.md").read_text(encoding="utf-8")
+        rows = {}
+        for line in text.splitlines():
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) == 3 and cells[0] in SECOND_FAMILY_IDS:
+                rows[cells[0]] = cells
+        self.assertEqual(sorted(rows), SECOND_FAMILY_IDS)
+        # Every new rule is a MUST NOT with a non-empty "what it looks like" cell
+        # that names a measurable signal, not a mood word.
+        signals = {
+            "S-13": ("hsl hue", "lightness"),
+            "S-14": ("56px", "serif", "first 800px"),
+            "S-15": ("selector", "main job", "first two viewports"),
+            "S-16": ("0 images", "0 drawn illustrations", "0 keyframe animations"),
+            "S-17": ("exactly 3", "ordered list"),
+            "S-18": ("exactly 2", "price", "button"),
+        }
+        for rule in SECOND_FAMILY_IDS:
+            self.assertIn("MUST NOT", rows[rule][1], rule)
+            looks = rows[rule][2].lower()
+            self.assertGreater(len(looks), 80, rule)
+            for word in signals[rule]:
+                self.assertIn(word, looks, f"{rule} missing signal '{word}'")
+        for rule in ("S-13", "S-14", "S-15", "S-16", "S-17", "S-18"):
+            self.assertNotIn("vibes", rows[rule][2].lower())
+
+    def test_bar_to_clear_is_a_positive_gate_in_template_and_review(self) -> None:
+        constitution = (ASSETS / "templates/constitution-template.md").read_text(encoding="utf-8")
+        direction = (ASSETS / "templates/direction-template.md").read_text(encoding="utf-8")
+        direction_cmd = (ASSETS / "commands/direction.md").read_text(encoding="utf-8")
+        review_cmd = (ASSETS / "commands/review.md").read_text(encoding="utf-8")
+        checklist = (ASSETS / "templates/checklist-template.md").read_text(encoding="utf-8")
+        checklist_cmd = (ASSETS / "commands/checklist.md").read_text(encoding="utf-8")
+        self.assertIn("## 5. The bar to clear", constitution)
+        for rule in BAR_IDS:
+            self.assertIn(f"`{rule}`", constitution)
+        self.assertIn('"The page that ..."', constitution)
+        self.assertIn("CRITICAL FAIL", constitution)
+        for mood in ("clean", "warm", "modern", "editorial", "tasteful"):
+            self.assertIn(mood, constitution.lower())
+        # direction.md must write the named idea; review must quote it and answer both questions.
+        self.assertIn("Named idea (B-001)", direction)
+        self.assertIn("The page that ...", direction)
+        self.assertIn("Named idea (B-001)", direction_cmd)
+        self.assertIn("The page that ...", direction_cmd)
+        for question in (
+            "What is the one thing you remember?",
+            "Where does the page show the product doing its job?",
+        ):
+            self.assertIn(question, review_cmd)
+        self.assertIn("CRITICAL", review_cmd)
+        self.assertIn("B-001", review_cmd)
+        self.assertIn("B-002", review_cmd)
+        self.assertIn("B-003", review_cmd)
+        self.assertIn("S-13", review_cmd)
+        self.assertIn("S-18", review_cmd)
+        self.assertIn("do not polish it", review_cmd)
+        # checklist template and command carry the bar questions too.
+        self.assertIn("B-001", checklist)
+        self.assertIn("B-002", checklist)
+        self.assertIn("S-13..S-18", checklist)
+        self.assertIn("repeat the page's one idea", checklist_cmd)
+        self.assertIn("both slop families", checklist_cmd.lower())
+
+    def test_installed_constitution_and_commands_are_updated_together(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            result = run_cli(Path(tmp), "init", "--here", "--agent", "all")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            root = Path(tmp)
+            installed = (root / ".designkit/memory/constitution.md").read_text(encoding="utf-8")
+            review = (root / ".claude/commands/designkit.review.md").read_text(encoding="utf-8")
+            codex = (root / ".agents/skills/designkit-review/SKILL.md").read_text(encoding="utf-8")
+            template = (root / ".designkit/templates/review-template.md").read_text(encoding="utf-8")
+            self.assertIn("| S-18 |", installed)
+            self.assertIn("`B-003`", installed)
+            self.assertIn("`S-01` to `S-18`", review)
+            self.assertIn("What is the one thing you remember?", review)
+            self.assertIn("Where does the page show the product doing its job?", codex)
+            self.assertIn("S-18", template)
+            self.assertIn("bar to clear", installed.lower())
 
     def test_design_and_direction_templates_have_required_parts(self) -> None:
         design = (ASSETS / "templates/design-template.md").read_text(encoding="utf-8")
@@ -290,6 +392,9 @@ class InstalledAssetTests(unittest.TestCase):
         for piece in (
             "Constitution check gate",
             "Violations",
+            "Named idea (B-001)",
+            "The page that ...",
+            "S-18",
             "focus-visible",
             "disabled",
             "loading",
