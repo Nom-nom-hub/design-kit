@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Updraft — Saturday launch queue</title>
+  <meta name="description" content="Updraft is a sample desktop launch queue for Kinross Gliding Club. Move colour-coded flight strips across Waiting, Grid, Airborne and Landed with one click.">
+  <link rel="stylesheet" href="designs/001-launch-queue/tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-app-type="desktop-app">
+  <a class="skip-link" href="#main">Skip to the launch queue</a>
+
+  <div class="desk">
+    <div class="desk-note" id="desk-minimized" hidden>
+      <p class="desk-note__title">Updraft — Launch queue (minimized)</p>
+      <button class="btn btn--desk" id="restore-min-btn" type="button">Restore window</button>
+    </div>
+
+    <div class="desk-note desk-note--closed" id="desk-closed" hidden>
+      <div class="desk-note__copy">
+        <p class="desk-note__title">Window closed.</p>
+        <p class="desk-note__body">The board stays in this tab for the demo. Reopen it to keep working.</p>
+      </div>
+      <button class="btn btn--desk" id="reopen-btn" type="button">Reopen Updraft</button>
+    </div>
+
+    <div class="app-window" id="app-window">
+      <header class="titlebar" data-titlebar>
+        <div class="titlebar__id">
+          <svg class="glider-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <path d="M16 2c1.3 0 2.1 1.1 2.1 3v7.4L30 16v3l-11.9-1.8v6.6l5.1 3v3L16 28.6 8.8 29.8v-3l5.1-3v-6.6L2 19v-3l11.9-3.6V5c0-1.9.8-3 2.1-3z"/>
+          </svg>
+          <p class="titlebar__title">
+            <span class="titlebar__app">Updraft</span>
+            <span class="titlebar__full">— Saturday launch queue</span>
+            <span class="titlebar__short">— Launch queue</span>
+          </p>
+          <p class="titlebar__org">Kinross Gliding Club</p>
+        </div>
+        <div class="window-controls" data-window-controls role="group" aria-label="Window controls">
+          <button class="win-btn" id="win-min" type="button" aria-label="Minimize window"><span class="win-dot win-dot--min" aria-hidden="true"></span></button>
+          <button class="win-btn" id="win-max" type="button" aria-label="Maximize window" aria-pressed="false"><span class="win-dot win-dot--max" aria-hidden="true"></span></button>
+          <button class="win-btn" id="win-close" type="button" aria-label="Close window"><span class="win-dot win-dot--close" aria-hidden="true"></span></button>
+        </div>
+      </header>
+
+      <div class="menubar" role="menubar" data-menubar aria-label="Application menu">
+        <div class="menubar__group">
+          <button class="menubar__btn" type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-file" data-menu-btn="file">File</button>
+          <div class="menu" id="menu-file" role="menu" aria-label="File" hidden>
+            <button class="menu__item" type="button" role="menuitem" data-cmd="log-flight">Log a flight</button>
+            <button class="menu__item" type="button" role="menuitem" data-cmd="sync">Sync tower log</button>
+            <button class="menu__item" type="button" role="menuitem" data-cmd="close-window">Close window</button>
+          </div>
+        </div>
+        <div class="menubar__group">
+          <button class="menubar__btn" type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-edit" data-menu-btn="edit">Edit</button>
+          <div class="menu" id="menu-edit" role="menu" aria-label="Edit" hidden>
+            <button class="menu__item" type="button" role="menuitem" data-cmd="undo" id="undo-menu-item" aria-disabled="true">Undo last move</button>
+            <button class="menu__item" type="button" role="menuitem" data-cmd="clear-search">Clear search and filter</button>
+          </div>
+        </div>
+        <div class="menubar__group">
+          <button class="menubar__btn" type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-view" data-menu-btn="view">View</button>
+          <div class="menu" id="menu-view" role="menu" aria-label="View" hidden>
+            <button class="menu__item menu__item--check" type="button" role="menuitemradio" aria-checked="true" data-cmd="view" data-view="all"><svg class="menu__check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Show all bays</button>
+            <button class="menu__item menu__item--check" type="button" role="menuitemradio" aria-checked="false" data-cmd="view" data-view="waiting"><svg class="menu__check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Waiting only</button>
+            <button class="menu__item menu__item--check" type="button" role="menuitemradio" aria-checked="false" data-cmd="view" data-view="grid"><svg class="menu__check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Grid only</button>
+            <button class="menu__item menu__item--check" type="button" role="menuitemradio" aria-checked="false" data-cmd="view" data-view="airborne"><svg class="menu__check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Airborne only</button>
+            <button class="menu__item menu__item--check" type="button" role="menuitemradio" aria-checked="false" data-cmd="view" data-view="landed"><svg class="menu__check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Landed only</button>
+          </div>
+        </div>
+        <div class="menubar__group">
+          <button class="menubar__btn" type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-help" data-menu-btn="help">Help</button>
+          <div class="menu menu--right" id="menu-help" role="menu" aria-label="Help" hidden>
+            <button class="menu__item" type="button" role="menuitem" data-cmd="about">About Updraft</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar" role="group" aria-label="Board tools">
+        <div class="search">
+          <svg class="search__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.5"/>
+            <path d="M10.5 10.5 14 14"/>
+          </svg>
+          <input class="search__input" id="search" type="search" autocomplete="off" placeholder="Find pilot, glider or strip" aria-label="Find pilot, glider or strip">
+        </div>
+        <div class="view-filter" role="group" aria-label="Show bays">
+          <button class="view-btn" type="button" data-view="all" aria-pressed="true">All bays</button>
+          <button class="view-btn" type="button" data-view="waiting" aria-pressed="false">Waiting</button>
+          <button class="view-btn" type="button" data-view="grid" aria-pressed="false">Grid</button>
+          <button class="view-btn" type="button" data-view="airborne" aria-pressed="false">Airborne</button>
+          <button class="view-btn" type="button" data-view="landed" aria-pressed="false">Landed</button>
+        </div>
+        <div class="toolbar__actions">
+          <button class="btn btn--primary" id="log-flight-btn" type="button">Log a flight</button>
+          <button class="btn" id="sync-btn" type="button">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="sync-label">Sync tower log</span>
+          </button>
+          <button class="btn" id="reset-btn" type="button">Reset demo</button>
+        </div>
+      </div>
+
+      <main class="workspace" id="main" tabindex="-1">
+        <div class="workspace__head">
+          <div class="workspace__title-row">
+            <h1 id="board-title">Today's launch queue</h1>
+            <p class="tag tag--sample">Sample data</p>
+          </div>
+          <p class="workspace__sub" id="board-sub">Saturday 29 Dec · 5 strips on the board</p>
+        </div>
+
+        <form class="launch-form" id="launch-form" novalidate aria-labelledby="launch-title">
+          <div class="launch-form__head">
+            <h2 id="launch-title">Log a launch</h2>
+            <p class="launch-form__hint">Adds a white strip to Waiting.</p>
+          </div>
+          <div class="launch-form__error" id="launch-error" role="alert" tabindex="-1" hidden></div>
+          <div class="launch-form__row">
+            <div class="field">
+              <label class="field__label" for="pilot">Pilot name</label>
+              <input class="field__input" id="pilot" name="pilot" type="text" autocomplete="off" placeholder="Mia Fraser" aria-describedby="pilot-error">
+              <p class="field__error" id="pilot-error" hidden></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="reg">Glider registration</label>
+              <input class="field__input" id="reg" name="reg" type="text" autocomplete="off" placeholder="G-CKZ" aria-describedby="reg-error">
+              <p class="field__error" id="reg-error" hidden></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="glider">Glider type</label>
+              <input class="field__input" id="glider" name="glider" type="text" autocomplete="off" placeholder="ASK 21" aria-describedby="glider-error">
+              <p class="field__error" id="glider-error" hidden></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="launch-type">Launch type</label>
+              <select class="field__input field__input--select" id="launch-type" name="launch-type">
+                <option value="Winch">Winch</option>
+                <option value="Aero tow">Aero tow</option>
+              </select>
+            </div>
+            <div class="field field--time">
+              <label class="field__label" for="launch-time">Time</label>
+              <input class="field__input" id="launch-time" name="launch-time" type="time" value="10:45" aria-describedby="launch-time-error">
+              <p class="field__error" id="launch-time-error" hidden></p>
+            </div>
+            <button class="btn btn--primary launch-form__submit" id="launch-submit" type="submit">Add to waiting</button>
+          </div>
+        </form>
+
+        <section class="board" id="board" aria-label="Flight strips by bay" aria-busy="false">
+          <div class="bays" id="bays">
+            <section class="bay" data-bay="waiting" aria-labelledby="bay-waiting-title">
+              <div class="bay__head">
+                <h2 class="bay__title" id="bay-waiting-title" tabindex="-1" data-bay-heading="waiting">Waiting</h2>
+                <span class="bay__count" data-bay-count="waiting">2</span>
+              </div>
+              <div class="bay__rule bay__rule--waiting" aria-hidden="true"></div>
+              <div class="bay__list" data-bay-list="waiting"></div>
+              <div class="bay__skeleton" data-bay-skeleton="waiting" hidden aria-hidden="true"></div>
+            </section>
+
+            <section class="bay" data-bay="grid" aria-labelledby="bay-grid-title">
+              <div class="bay__head">
+                <h2 class="bay__title" id="bay-grid-title" tabindex="-1" data-bay-heading="grid">Grid</h2>
+                <span class="bay__count" data-bay-count="grid">1</span>
+              </div>
+              <div class="bay__rule bay__rule--grid" aria-hidden="true"></div>
+              <div class="bay__list" data-bay-list="grid"></div>
+              <div class="bay__skeleton" data-bay-skeleton="grid" hidden aria-hidden="true"></div>
+            </section>
+
+            <section class="bay" data-bay="airborne" aria-labelledby="bay-airborne-title">
+              <div class="bay__head">
+                <h2 class="bay__title" id="bay-airborne-title" tabindex="-1" data-bay-heading="airborne">Airborne</h2>
+                <span class="bay__count" data-bay-count="airborne">0</span>
+              </div>
+              <div class="bay__rule bay__rule--airborne" aria-hidden="true"></div>
+              <div class="bay__list" data-bay-list="airborne"></div>
+              <div class="bay__skeleton" data-bay-skeleton="airborne" hidden aria-hidden="true"></div>
+            </section>
+
+            <section class="bay" data-bay="landed" aria-labelledby="bay-landed-title">
+              <div class="bay__head">
+                <h2 class="bay__title" id="bay-landed-title" tabindex="-1" data-bay-heading="landed">Landed</h2>
+                <span class="bay__count" data-bay-count="landed">2</span>
+              </div>
+              <div class="bay__rule bay__rule--landed" aria-hidden="true"></div>
+              <div class="bay__list" data-bay-list="landed"></div>
+              <div class="bay__skeleton" data-bay-skeleton="landed" hidden aria-hidden="true"></div>
+            </section>
+          </div>
+
+          <div class="board-empty" id="board-empty" hidden>
+            <svg class="board-empty__art" viewBox="0 0 168 104" role="img" aria-labelledby="search-art-title search-art-desc">
+              <title id="search-art-title">A stack of flight strips with a magnifier</title>
+              <desc id="search-art-desc">Two hand-drawn paper flight strips lie under a magnifying glass, with no strip in focus.</desc>
+              <rect class="art-ticket art-ticket--back" x="34" y="14" width="76" height="34" rx="4" transform="rotate(-6 72 31)"/>
+              <rect class="art-ticket" x="46" y="36" width="78" height="36" rx="4" transform="rotate(3 85 54)"/>
+              <path class="art-ticket-line" d="M58 50h42M58 60h26"/>
+              <circle class="art-glass" cx="120" cy="58" r="18"/>
+              <path class="art-glass-handle" d="M133 71l15 14"/>
+            </svg>
+            <h2 class="board-empty__title" id="board-empty-heading">No flights match that search.</h2>
+            <p class="board-empty__body" id="board-empty-body">Try a pilot, a registration like G-CKZ, or a strip number like ST-014.</p>
+            <button class="btn btn--primary" id="clear-search-btn" type="button">Clear search</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="statusbar">
+        <p class="statusbar__left">Local demo · sample data, resets on reload · <span id="strip-count">5 strips</span> on the board</p>
+        <p class="statusbar__msg" id="status-msg" role="status" aria-live="polite">Ready. Board shows 5 strips.</p>
+        <p class="statusbar__filed">Filed today: <span id="filed-count">0</span></p>
+      </footer>
+    </div>
+  </div>
+
+  <dialog class="about" id="about-dialog" aria-labelledby="about-title">
+    <div class="about__body">
+      <p class="about__meta">Updraft 0.3 demo · Kinross Gliding Club</p>
+      <h2 class="about__title" id="about-title">About Updraft</h2>
+      <svg class="about__art" viewBox="0 0 180 112" role="img" aria-labelledby="about-art-title about-art-desc">
+        <title id="about-art-title">A glider climbing away on the tow line</title>
+        <desc id="about-art-desc">A hand-drawn sailplane climbs over two hills with the tow rope still trailing behind it.</desc>
+        <circle class="art-sun" cx="148" cy="24" r="13"/>
+        <path class="art-cloud" d="M26 32c1-7 10-9 14-4 5-4 13-1 13 5 5 0 7 3 6 6H22c-3-1-3-6 4-7z"/>
+        <path class="art-hill art-hill--back" d="M0 86c24-22 44-24 64-10 16 10 32 10 48-2 18-14 40-10 68 10v28H0z"/>
+        <path class="art-hill art-hill--front" d="M0 98c26-12 48-10 70 0 28 10 58 6 82-4 10-4 20-4 28 0v18H0z"/>
+        <path class="art-rope" d="M22 95c30-8 54-22 82-34"/>
+        <g class="art-glider" transform="translate(86 18) rotate(-16) scale(1.12)">
+          <path class="art-body" d="M18 2c2 0 3.2 2 3.2 5v10.8L41 24v4.4l-19.8-2.6v11.8L29 42.4v4.6L18 44.2 7 47v-4.6l7.8-4.8V25.8L-5 28.4V24l19.8-6.2V7C14.8 4 16 2 18 2z"/>
+          <path class="art-canopy" d="M15.6 10.4c0-2.2 4.8-2.2 4.8 0v4.2h-4.8z"/>
+        </g>
+      </svg>
+      <p class="about__copy">Updraft keeps a gliding club's launch queue on paper flight strips, so the duty instructor can see every glider on the field at a glance and move it through Waiting, Grid, Airborne and Landed with one click.</p>
+      <p class="about__copy">This is a local demo: sample data only, nothing leaves this browser, and the board resets when you reload.</p>
+      <p class="about__credit">Illustrations and glider mark: self-made SVG for this demo.</p>
+      <div class="about__actions">
+        <button class="btn btn--primary" id="about-close" type="button">Close about window</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
