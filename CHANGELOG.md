@@ -59,7 +59,7 @@ Measured in real Chromium 161.0.8219.4 (`examples/settle/designs/001-invoice-des
 | Slop findings, S-01 to S-24 | 0 |
 | Screenshots | 360x2278, 1440x1010 |
 
-### Desktop app window: Updraft (PR #9)
+### Desktop app window: Updraft (PR #10)
 
 - `examples/updraft`: Updraft, the fictional Kinross Gliding Club launch queue, `designs/001-launch-queue/`. Real desktop window on a dark slate desk: 48px title bar, three working window controls, menu bar, toolbar, log-a-launch form, four colour-coded strip bays and a status bar; no website left rail. Barlow Condensed + IBM Plex Sans + JetBrains Mono, 115 tokens all used, 61 requirement IDs, 20 tasks, 25 of 25 checklist answers Yes, analyze report with 0 findings.
 - Named idea: *the desktop app that puts the gliding club's launch queue on colour-coded paper flight strips and moves each strip across four bays with one click.*
@@ -84,7 +84,7 @@ Measured in real Chromium 161.0.8219.4 (`examples/updraft/designs/001-launch-que
 | Slop findings, S-01 to S-24 | 0 |
 | Screenshots | 360x1932, 1440x800 |
 
-### Mobile app screen: Wren (PR #10)
+### Mobile app screen: Wren (PR #9)
 
 - `examples/wren`: Wren, a fictional phone bird log, `designs/001-bird-log/`. Phone-first layout at 360px, centred 390px app column on a mist-teal stage at desktop; pine ink, kingfisher teal, marigold action; Gabarito + Atkinson Hyperlegible + Spline Sans Mono; 104 tokens all used, 0 raw hex, 53 requirement IDs, 12 tasks, 25 of 25 checklist answers Yes, analyze report with 0 findings.
 - Named idea: *the phone bird log that turns a sighting into three taps and stamps each species onto a hand-drawn life list.*
