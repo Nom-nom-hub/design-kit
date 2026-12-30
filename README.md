@@ -16,21 +16,26 @@ Implementation never starts without `direction.md` and `tokens.css`. If the revi
 
 ## Install
 
-The PyPI package is `designkit-cli` (the plain `designkit` name belongs to another project). Once it is on PyPI, install it with:
+GitHub is the install path. No account is needed. Install straight from the repository:
 
 ```sh
-uv tool install designkit-cli     # or: pipx install designkit-cli
+uv tool install git+https://github.com/Nom-nom-hub/design-kit
 designkit --version               # designkit 0.4.0
 ```
 
-From the repo (works today, no PyPI needed):
+The same install with pipx:
 
 ```sh
-git clone https://github.com/Nom-nom-hub/design-kit.git
-cd design-kit
-pipx install .                    # or: pip install -e .
-designkit --version               # designkit 0.4.0
+pipx install git+https://github.com/Nom-nom-hub/design-kit
 ```
+
+Or download the wheel from the release page, [v0.4.0](https://github.com/Nom-nom-hub/design-kit/releases/tag/v0.4.0), save it in a folder, and install that file:
+
+```sh
+pip install designkit_cli-0.4.0-py3-none-any.whl     # or: uv tool install designkit_cli-0.4.0-py3-none-any.whl
+```
+
+To install the tagged release from the repository, add the tag to the URL: `uv tool install "git+https://github.com/Nom-nom-hub/design-kit@v0.4.0"`.
 
 ## Quick start
 
@@ -389,7 +394,7 @@ v0.4.0. Honest notes:
 
 - What is tested: the CLI and installed files (38 unit tests, `python3 -m unittest discover -s tests` from a clone: clean-folder init, every agent key with its files and format shape, `generic`, `all`, `designkit agents`, overwrite refusal, helper numbering, slop `S-01` to `S-24`, bar `B-001` to `B-005`, `B-004` and `B-005` in templates and commands), and the five examples (Paper Spoon, Settle, Updraft, Wren, gallery) measured in real Chromium by `verify.mjs` / `examples/verify-app.mjs` and the gallery's `interactions.mjs`, locally and in GitHub Actions.
 - What is not tested: the agent integrations. Only Claude Code, Cursor and Codex were part of earlier rounds (Codex's skill folder was checked against `@openai/codex` 0.180.0). The other 37 agents and every new format added in v0.4.0 (Copilot prompts, Gemini and Tabnine TOML, Goose YAML recipes, Forge/Junie/Cline hyphenated commands, all skill folders) are checked by unit test only and were not run in the real tool. The nine commands were run on the Paper Spoon demo, the three round 3 examples and the gallery page only; they are untested in real third-party projects, and the example flow files, checklist answers and reviews were written in a walkthrough by the owner, not by an independent user. The demo products are fictional: sample data lives in memory and loading waits are local simulations (no network calls). The gallery has no product data; click-through of its hosted-only links (`../potluck/` and so on, `../../before/`) is checked on the owner's host; locally their hrefs are audited.
-- Release: v0.4.0 is tagged in git. `.github/workflows/release.yml` builds the sdist and wheel on a `v*.*.*` tag, reads the notes from `CHANGELOG.md` and creates the GitHub release with both files attached. `.github/workflows/publish-pypi.yml` publishes `designkit-cli` to PyPI with Trusted Publishing on the same tag; PyPI needs the owner's trusted publisher entry once (project `designkit-cli`, repo `Nom-nom-hub/design-kit`, workflow `publish-pypi.yml`, environment `pypi`).
+- Release: v0.4.0 is tagged in git and published on the [GitHub release page](https://github.com/Nom-nom-hub/design-kit/releases/tag/v0.4.0) with the wheel and sdist attached. `.github/workflows/release.yml` builds both files on a `v*.*.*` tag, reads the notes from `CHANGELOG.md` and creates the GitHub release. GitHub is the only install path: the git repository or the wheel on the release page.
 - `gh-pages` was not touched in any round. Hosted copies are updated by the owner.
 - Not in v0.4: a Design Kit website, editor extensions, a hook system, and a web UI.
 
