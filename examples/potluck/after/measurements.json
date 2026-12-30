@@ -1,0 +1,598 @@
+{
+  "label": "after",
+  "page": "after/index.html",
+  "measuredAt": "2026-12-30T02:06:23.595Z",
+  "chromium": "161.0.8219.4",
+  "url": "file:///home/runner/work/design-kit/design-kit/examples/potluck/after/index.html",
+  "viewports": {
+    "360": {
+      "viewport": {
+        "width": 360,
+        "height": 800,
+        "deviceScaleFactor": 1
+      },
+      "screenshot": "designs/001-potluck-landing/review-360.png",
+      "scroll": {
+        "innerWidth": 360,
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "bodyScrollWidth": 360,
+        "hasHorizontalScroll": false
+      },
+      "tapTargets": {
+        "total": 19,
+        "failureCount": 0,
+        "failures": [],
+        "min": {
+          "width": 57,
+          "height": 44,
+          "selector": "a"
+        }
+      },
+      "contrast": {
+        "textNodesChecked": 73,
+        "placeholdersChecked": 1,
+        "failureCount": 0,
+        "failures": [],
+        "minRatio": 5.71,
+        "minRatioInfo": {
+          "source": "text",
+          "text": "1 word to check",
+          "selector": "span#fix-status.typed-card__status",
+          "ratio": 5.71,
+          "required": 4.5,
+          "fontSize": 12,
+          "fontWeight": 500,
+          "fg": "#C42135",
+          "bg": "#FCFDFF"
+        },
+        "minBodyRatio": 5.71,
+        "minBodyInfo": {
+          "source": "text",
+          "text": "1 word to check",
+          "selector": "span#fix-status.typed-card__status",
+          "ratio": 5.71,
+          "required": 4.5,
+          "fontSize": 12,
+          "fontWeight": 500,
+          "fg": "#C42135",
+          "bg": "#FCFDFF"
+        }
+      },
+      "zoom200": null,
+      "consoleErrors": [],
+      "fonts": {
+        "bodyFamily": "Space Grotesk",
+        "headingFamilies": [
+          "Anton"
+        ],
+        "countsByPrimaryFamily": {
+          "Anton": 9,
+          "Space Grotesk": 38,
+          "IBM Plex Mono": 17,
+          "Caveat": 9
+        },
+        "loadedFaces": [
+          "Anton 400",
+          "Space Grotesk 400",
+          "Space Grotesk 600",
+          "Caveat 700",
+          "IBM Plex Mono 500"
+        ]
+      },
+      "slopSignals": {
+        "gradients": [],
+        "backdropBlur": [],
+        "gradientText": [],
+        "pills": [],
+        "pillCount": 0,
+        "emojiLeaves": [],
+        "emojiCount": 0,
+        "threeItemRows": [],
+        "bigNumbers": [],
+        "align": {
+          "total": 39,
+          "center": 0,
+          "start": 39,
+          "other": 0
+        },
+        "fillerHits": [],
+        "defaultPaletteHits": []
+      },
+      "productSignals": {
+        "warmDefault": {
+          "creamSurfaces": [],
+          "rustAccents": [],
+          "hit": false
+        },
+        "editorialHero": {
+          "h1FontSize": 40,
+          "h1Family": "Anton, Impact, \"Arial Narrow Bold\", sans-serif",
+          "h1Serif": false,
+          "firstViewport": {
+            "images": 0,
+            "illustrations": 0,
+            "uiControls": 0
+          },
+          "hit": false
+        },
+        "productUi": {
+          "controlsInMain": 7,
+          "firstViewportControls": 0,
+          "labels": [
+            "button#fix-chip.fix-chip",
+            "button.cook-step",
+            "button.cook-step",
+            "button.cook-step",
+            "button.cook-step",
+            "input#recipe-link.recipe-form__input",
+            "button#recipe-submit.button"
+          ]
+        },
+        "visualMix": {
+          "images": 0,
+          "imagesFirstViewport": 0,
+          "illustrations": 1,
+          "illustrationsFirstViewport": 0,
+          "textures": 0,
+          "keyframes": 2,
+          "animatedElements": 3
+        },
+        "images": [],
+        "illustrations": [
+          {
+            "label": "An open recipe box packed with index cards and a wooden spoon",
+            "width": 320,
+            "height": 213
+          }
+        ],
+        "numberedProof": [],
+        "twoPriceCards": [],
+        "motion": {
+          "keyframes": [
+            "card-up",
+            "phone-up"
+          ],
+          "animatedElements": [
+            {
+              "selector": "article.scan-card",
+              "name": "card-up",
+              "duration": "0.42s"
+            },
+            {
+              "selector": "article#typed-card.typed-card",
+              "name": "card-up",
+              "duration": "0.42s"
+            },
+            {
+              "selector": "div.phone",
+              "name": "phone-up",
+              "duration": "0.42s"
+            }
+          ],
+          "textureElements": []
+        }
+      },
+      "structure": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Sunday sauce, saved from a smudged index card."
+          },
+          {
+            "level": 2,
+            "text": "Big type for wet hands. One tap to cross a step off."
+          },
+          {
+            "level": 2,
+            "text": "Every card goes in the same drawer."
+          },
+          {
+            "level": 2,
+            "text": "Free for 25 cards. $4 a month when the whole family joins."
+          }
+        ],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "images": [],
+        "svgs": [
+          {
+            "width": 32,
+            "height": 32,
+            "label": "",
+            "gradients": 0
+          },
+          {
+            "width": 320,
+            "height": 213,
+            "label": "",
+            "gradients": 0
+          }
+        ],
+        "unnamedControls": [],
+        "outline": [
+          {
+            "selector": "section.hero.band--cobalt",
+            "heading": "Sunday sauce, saved from a smudged index card."
+          },
+          {
+            "selector": "section#cook.cook.band--yellow",
+            "heading": "Big type for wet hands. One tap to cross a step off."
+          },
+          {
+            "selector": "section#box.box-section",
+            "heading": "Every card goes in the same drawer."
+          },
+          {
+            "selector": "section#price.price.band--ink",
+            "heading": "Free for 25 cards. $4 a month when the whole family joins."
+          }
+        ]
+      }
+    },
+    "1440": {
+      "viewport": {
+        "width": 1440,
+        "height": 800,
+        "deviceScaleFactor": 1
+      },
+      "screenshot": "designs/001-potluck-landing/review-1440.png",
+      "scroll": {
+        "innerWidth": 1440,
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "hasHorizontalScroll": false
+      },
+      "tapTargets": {
+        "total": 19,
+        "failureCount": 0,
+        "failures": [],
+        "min": {
+          "width": 57,
+          "height": 44,
+          "selector": "a"
+        }
+      },
+      "contrast": {
+        "textNodesChecked": 73,
+        "placeholdersChecked": 1,
+        "failureCount": 0,
+        "failures": [],
+        "minRatio": 5.71,
+        "minRatioInfo": {
+          "source": "text",
+          "text": "1 word to check",
+          "selector": "span#fix-status.typed-card__status",
+          "ratio": 5.71,
+          "required": 4.5,
+          "fontSize": 12,
+          "fontWeight": 500,
+          "fg": "#C42135",
+          "bg": "#FCFDFF"
+        },
+        "minBodyRatio": 5.71,
+        "minBodyInfo": {
+          "source": "text",
+          "text": "1 word to check",
+          "selector": "span#fix-status.typed-card__status",
+          "ratio": 5.71,
+          "required": 4.5,
+          "fontSize": 12,
+          "fontWeight": 500,
+          "fg": "#C42135",
+          "bg": "#FCFDFF"
+        }
+      },
+      "zoom200": {
+        "viewportWidth": 1440,
+        "layoutWidth": 720,
+        "bodyScrollWidth": 1440,
+        "scrollWidth": 1440,
+        "hasHorizontalScroll": false,
+        "clippedTextCount": 0,
+        "clippedText": [],
+        "offscreenTextCount": 0,
+        "offscreenText": [],
+        "pass": true
+      },
+      "consoleErrors": [],
+      "fonts": {
+        "bodyFamily": "Space Grotesk",
+        "headingFamilies": [
+          "Anton"
+        ],
+        "countsByPrimaryFamily": {
+          "Anton": 9,
+          "Space Grotesk": 38,
+          "IBM Plex Mono": 17,
+          "Caveat": 9
+        },
+        "loadedFaces": [
+          "Anton 400",
+          "Space Grotesk 400",
+          "Space Grotesk 600",
+          "Caveat 700",
+          "IBM Plex Mono 500"
+        ]
+      },
+      "slopSignals": {
+        "gradients": [],
+        "backdropBlur": [],
+        "gradientText": [],
+        "pills": [],
+        "pillCount": 0,
+        "emojiLeaves": [],
+        "emojiCount": 0,
+        "threeItemRows": [],
+        "bigNumbers": [],
+        "align": {
+          "total": 39,
+          "center": 0,
+          "start": 39,
+          "other": 0
+        },
+        "fillerHits": [],
+        "defaultPaletteHits": []
+      },
+      "productSignals": {
+        "warmDefault": {
+          "creamSurfaces": [],
+          "rustAccents": [],
+          "hit": false
+        },
+        "editorialHero": {
+          "h1FontSize": 68,
+          "h1Family": "Anton, Impact, \"Arial Narrow Bold\", sans-serif",
+          "h1Serif": false,
+          "firstViewport": {
+            "images": 0,
+            "illustrations": 0,
+            "uiControls": 1
+          },
+          "hit": false
+        },
+        "productUi": {
+          "controlsInMain": 7,
+          "firstViewportControls": 1,
+          "labels": [
+            "button#fix-chip.fix-chip",
+            "button.cook-step",
+            "button.cook-step",
+            "button.cook-step",
+            "button.cook-step",
+            "input#recipe-link.recipe-form__input",
+            "button#recipe-submit.button"
+          ]
+        },
+        "visualMix": {
+          "images": 0,
+          "imagesFirstViewport": 0,
+          "illustrations": 1,
+          "illustrationsFirstViewport": 0,
+          "textures": 0,
+          "keyframes": 3,
+          "animatedElements": 3
+        },
+        "images": [],
+        "illustrations": [
+          {
+            "label": "An open recipe box packed with index cards and a wooden spoon",
+            "width": 336,
+            "height": 224
+          }
+        ],
+        "numberedProof": [],
+        "twoPriceCards": [],
+        "motion": {
+          "keyframes": [
+            "card-in-left",
+            "card-in-right",
+            "phone-up"
+          ],
+          "animatedElements": [
+            {
+              "selector": "article.scan-card",
+              "name": "card-in-left",
+              "duration": "0.42s"
+            },
+            {
+              "selector": "article#typed-card.typed-card",
+              "name": "card-in-right",
+              "duration": "0.42s"
+            },
+            {
+              "selector": "div.phone",
+              "name": "phone-up",
+              "duration": "0.42s"
+            }
+          ],
+          "textureElements": []
+        }
+      },
+      "structure": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Sunday sauce, saved from a smudged index card."
+          },
+          {
+            "level": 2,
+            "text": "Big type for wet hands. One tap to cross a step off."
+          },
+          {
+            "level": 2,
+            "text": "Every card goes in the same drawer."
+          },
+          {
+            "level": 2,
+            "text": "Free for 25 cards. $4 a month when the whole family joins."
+          }
+        ],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "images": [],
+        "svgs": [
+          {
+            "width": 32,
+            "height": 32,
+            "label": "",
+            "gradients": 0
+          },
+          {
+            "width": 336,
+            "height": 224,
+            "label": "",
+            "gradients": 0
+          }
+        ],
+        "unnamedControls": [],
+        "outline": [
+          {
+            "selector": "section.hero.band--cobalt",
+            "heading": "Sunday sauce, saved from a smudged index card."
+          },
+          {
+            "selector": "section#cook.cook.band--yellow",
+            "heading": "Big type for wet hands. One tap to cross a step off."
+          },
+          {
+            "selector": "section#box.box-section",
+            "heading": "Every card goes in the same drawer."
+          },
+          {
+            "selector": "section#price.price.band--ink",
+            "heading": "Free for 25 cards. $4 a month when the whole family joins."
+          }
+        ]
+      }
+    }
+  },
+  "states": {
+    "emptyOnLoad": {
+      "visible": true,
+      "title": "The drawer is empty."
+    },
+    "afterEmpty": {
+      "errorVisible": true,
+      "errorText": "Nothing to add yet. Paste a recipe link or type a dish name.",
+      "inputInvalid": "true"
+    },
+    "afterShort": {
+      "errorVisible": true,
+      "errorText": "That is too short to be a link or a dish name. Check it and try again.",
+      "inputInvalid": "true"
+    },
+    "adds": [
+      {
+        "items": 1,
+        "titles": [
+          "Sunday sauce, low and slow"
+        ],
+        "successVisible": true,
+        "successText": "Saved to your box: Sunday sauce, low and slow.",
+        "errorHidden": true,
+        "emptyHidden": true,
+        "submitDisabled": false,
+        "submitStyle": {
+          "background": "rgb(255, 210, 63)",
+          "color": "rgb(16, 26, 51)",
+          "cursor": "pointer"
+        },
+        "focusAfterSubmit": "recipe-link"
+      },
+      {
+        "items": 2,
+        "titles": [
+          "Sunday sauce, low and slow",
+          "Link from example.com"
+        ],
+        "successVisible": true,
+        "successText": "Saved to your box: Link from example.com.",
+        "errorHidden": true,
+        "emptyHidden": true,
+        "submitDisabled": false,
+        "submitStyle": {
+          "background": "rgb(244, 192, 31)",
+          "color": "rgb(16, 26, 51)",
+          "cursor": "pointer"
+        },
+        "focusAfterSubmit": "recipe-link"
+      },
+      {
+        "items": 3,
+        "titles": [
+          "Sunday sauce, low and slow",
+          "Link from example.com",
+          "Grandma's pancakes"
+        ],
+        "successVisible": true,
+        "successText": "Saved to your box: Grandma's pancakes. The demo box holds 3 cards, so adding is off until you reload.",
+        "errorHidden": true,
+        "emptyHidden": true,
+        "submitDisabled": true,
+        "submitStyle": {
+          "background": "rgb(221, 226, 239)",
+          "color": "rgb(75, 86, 117)",
+          "cursor": "not-allowed"
+        },
+        "focusAfterSubmit": "recipe-link"
+      }
+    ],
+    "disabledReached": true,
+    "successReached": true,
+    "errorReached": true
+  },
+  "productDemo": {
+    "fixWord": {
+      "before": {
+        "amount": "1 tbs",
+        "status": "1 word to check",
+        "pressed": "false"
+      },
+      "after": {
+        "amount": "1 tbsp",
+        "status": "Fixed",
+        "pressed": "true",
+        "chip": "Fixed to “1 tbsp”. Tap to undo."
+      },
+      "works": true
+    },
+    "cookMode": {
+      "before": {
+        "progress": "0 of 4 steps done",
+        "bar": "0%",
+        "pressed": [
+          "false",
+          "false",
+          "false",
+          "false"
+        ]
+      },
+      "after": {
+        "progress": "2 of 4 steps done",
+        "bar": "50%",
+        "pressed": [
+          "true",
+          "true",
+          "false",
+          "false"
+        ]
+      },
+      "works": true
+    }
+  },
+  "reducedMotion": {
+    "elementsWithMotion": 0,
+    "examples": [],
+    "pass": true
+  }
+}

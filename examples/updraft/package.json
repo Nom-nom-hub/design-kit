@@ -1,0 +1,15 @@
+{
+  "name": "designkit-updraft-demo",
+  "private": true,
+  "type": "module",
+  "description": "Design Kit desktop app example: Updraft gliding club launch queue, measured in real Chromium.",
+  "scripts": {
+    "verify": "node verify.mjs --page index.html --interactions interactions.mjs --out designs/001-launch-queue/measurements.json --shot-360 designs/001-launch-queue/review-360.png --shot-1440 designs/001-launch-queue/review-1440.png --label updraft"
+  },
+  "devDependencies": {
+    "@fontsource/barlow-condensed": "6.0.1",
+    "@fontsource/ibm-plex-sans": "6.0.1",
+    "@fontsource/jetbrains-mono": "6.0.1",
+    "playwright": "1.66.1"
+  }
+}

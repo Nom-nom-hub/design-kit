@@ -1,0 +1,1138 @@
+{
+  "label": "gallery",
+  "page": "index.html",
+  "measuredAt": "2026-12-30T02:41:07.129Z",
+  "chromium": "161.0.8219.4",
+  "url": "file:///home/runner/work/design-kit/design-kit/examples/gallery/index.html",
+  "viewports": {
+    "360": {
+      "viewport": {
+        "width": 360,
+        "height": 800,
+        "deviceScaleFactor": 1
+      },
+      "screenshot": "designs/001-examples-gallery/review-360.png",
+      "scroll": {
+        "innerWidth": 360,
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "bodyScrollWidth": 360,
+        "hasHorizontalScroll": false
+      },
+      "tapTargets": {
+        "total": 18,
+        "failureCount": 0,
+        "failures": [],
+        "min": {
+          "width": 82,
+          "height": 44,
+          "selector": "a"
+        }
+      },
+      "contrast": {
+        "textNodesChecked": 92,
+        "placeholdersChecked": 0,
+        "failureCount": 0,
+        "failures": [],
+        "minRatio": 5.33,
+        "minRatioInfo": {
+          "source": "text",
+          "text": "Design Kit · Example proof sheet",
+          "selector": "p.kicker",
+          "ratio": 5.33,
+          "required": 4.5,
+          "fontSize": 11,
+          "fontWeight": 700,
+          "fg": "#C2005F",
+          "bg": "#EEF1ED"
+        },
+        "minBodyRatio": 5.33,
+        "minBodyInfo": {
+          "source": "text",
+          "text": "Design Kit · Example proof sheet",
+          "selector": "p.kicker",
+          "ratio": 5.33,
+          "required": 4.5,
+          "fontSize": 11,
+          "fontWeight": 700,
+          "fg": "#C2005F",
+          "bg": "#EEF1ED"
+        }
+      },
+      "zoom200": null,
+      "consoleErrors": [],
+      "fonts": {
+        "bodyFamily": "Instrument Sans",
+        "headingFamilies": [
+          "Syne"
+        ],
+        "countsByPrimaryFamily": {
+          "Instrument Sans": 31,
+          "Syne": 10,
+          "Space Mono": 51
+        },
+        "loadedFaces": [
+          "Syne 700",
+          "Syne 800",
+          "Instrument Sans 400",
+          "Instrument Sans 500",
+          "Instrument Sans 600",
+          "Space Mono 400",
+          "Space Mono 700"
+        ]
+      },
+      "slopSignals": {
+        "gradients": [],
+        "backdropBlur": [],
+        "gradientText": [],
+        "pills": [],
+        "pillCount": 0,
+        "emojiLeaves": [],
+        "emojiCount": 0,
+        "threeItemRows": [],
+        "bigNumbers": [],
+        "align": {
+          "total": 27,
+          "center": 0,
+          "start": 27,
+          "other": 0
+        },
+        "fillerHits": [],
+        "defaultPaletteHits": []
+      },
+      "productSignals": {
+        "warmDefault": {
+          "creamSurfaces": [],
+          "rustAccents": [],
+          "hit": false
+        },
+        "editorialHero": {
+          "h1FontSize": 32,
+          "h1Family": "Syne, \"Trebuchet MS\", sans-serif",
+          "h1Serif": false,
+          "firstViewport": {
+            "images": 0,
+            "illustrations": 0,
+            "uiControls": 5
+          },
+          "hit": false
+        },
+        "productUi": {
+          "controlsInMain": 5,
+          "firstViewportControls": 5,
+          "labels": [
+            "button.filter",
+            "button.filter",
+            "button.filter",
+            "button.filter",
+            "button.filter"
+          ]
+        },
+        "visualMix": {
+          "images": 4,
+          "imagesFirstViewport": 0,
+          "illustrations": 0,
+          "illustrationsFirstViewport": 0,
+          "textures": 0,
+          "keyframes": 0,
+          "animatedElements": 0
+        },
+        "images": [
+          {
+            "src": "previews/paper-spoon-1440.png",
+            "alt": "Paper Spoon landing page: cobalt hero with the handwritten Sunday Sauce card beside the typed recipe, and a butter-yellow cook-mode band below."
+          },
+          {
+            "src": "previews/settle-1440.png",
+            "alt": "Settle invoice desk: mint page with a pine top bar, a five-row invoice ledger with lime Approve invoice buttons, and a log form on the right."
+          },
+          {
+            "src": "previews/updraft-1440.png",
+            "alt": "Updraft launch queue: a desktop window on a dark slate desk with a title bar, menu bar, four color-coded flight strip bays and a status bar."
+          },
+          {
+            "src": "previews/wren-390.png",
+            "alt": "Wren phone bird log: a phone-width Today screen with a hand-drawn wren field memo, three sighting cards and a bottom tab bar with Today, Life list and Places."
+          }
+        ],
+        "illustrations": [],
+        "numberedProof": [],
+        "twoPriceCards": [],
+        "motion": {
+          "keyframes": [],
+          "animatedElements": [],
+          "textureElements": []
+        }
+      },
+      "appSignals": {
+        "appType": "landing",
+        "isDesktop": false,
+        "chrome": {
+          "titlebars": 0,
+          "windowControls": [],
+          "menubars": 0,
+          "bottomNavs": []
+        },
+        "fakeChrome": [],
+        "missingWindowChrome": [],
+        "statCardRows": [],
+        "placeholderLinks": [],
+        "missingAnchorTargets": [],
+        "controlsCount": 18,
+        "density": {
+          "h1FontSizePx": 32,
+          "bodySizesPx": [
+            11,
+            12,
+            14,
+            16,
+            18,
+            48
+          ],
+          "medianBodySizePx": 14,
+          "rowCount": 0,
+          "rowHeightsPx": {
+            "min": null,
+            "median": null,
+            "max": null
+          },
+          "workspaceHeadings": [
+            {
+              "selector": "h1#hero-title",
+              "text": "Four working examples on one proof sheet.",
+              "fontSize": 32
+            },
+            {
+              "selector": "h2#examples-title.plates__title",
+              "text": "Examples",
+              "fontSize": 22
+            },
+            {
+              "selector": "h3#plate-1-name.plate__name",
+              "text": "Paper Spoon",
+              "fontSize": 28
+            },
+            {
+              "selector": "h3#plate-2-name.plate__name",
+              "text": "Settle",
+              "fontSize": 28
+            },
+            {
+              "selector": "h3#plate-3-name.plate__name",
+              "text": "Updraft",
+              "fontSize": 28
+            },
+            {
+              "selector": "h3#plate-4-name.plate__name",
+              "text": "Wren",
+              "fontSize": 28
+            },
+            {
+              "selector": "h2#before-title",
+              "text": "The unchecked before page: Paper Spoon's sloppy fi",
+              "fontSize": 28
+            }
+          ]
+        }
+      },
+      "copySignals": {
+        "loremHits": [],
+        "placeholderNameHits": [],
+        "vagueControls": [],
+        "controls": [
+          {
+            "selector": "a.skip",
+            "label": "Skip to the examples",
+            "disabled": false
+          },
+          {
+            "selector": "a.brand",
+            "label": "Design Kit PROOF SHEET",
+            "disabled": false
+          },
+          {
+            "selector": "a",
+            "label": "Examples",
+            "disabled": false
+          },
+          {
+            "selector": "a",
+            "label": "Before the kit",
+            "disabled": false
+          },
+          {
+            "selector": "a",
+            "label": "GitHub repo",
+            "disabled": false
+          },
+          {
+            "selector": "button.filter",
+            "label": "SHOW ALL (4)",
+            "disabled": false
+          },
+          {
+            "selector": "button.filter",
+            "label": "SHOW WEBSITE (1)",
+            "disabled": false
+          },
+          {
+            "selector": "button.filter",
+            "label": "SHOW WEB APP (1)",
+            "disabled": false
+          },
+          {
+            "selector": "button.filter",
+            "label": "SHOW DESKTOP APP (1)",
+            "disabled": false
+          },
+          {
+            "selector": "button.filter",
+            "label": "SHOW MOBILE APP (1)",
+            "disabled": false
+          },
+          {
+            "selector": "a.cta",
+            "label": "Open Paper Spoon demo →",
+            "disabled": false
+          },
+          {
+            "selector": "a.cta",
+            "label": "Open Settle demo →",
+            "disabled": false
+          },
+          {
+            "selector": "a.cta",
+            "label": "Open Updraft demo →",
+            "disabled": false
+          },
+          {
+            "selector": "a.cta",
+            "label": "Open Wren demo →",
+            "disabled": false
+          },
+          {
+            "selector": "a.cta.cta--on-ink",
+            "label": "Open the before page →",
+            "disabled": false
+          },
+          {
+            "selector": "a",
+            "label": "GitHub repo",
+            "disabled": false
+          },
+          {
+            "selector": "a",
+            "label": "Examples",
+            "disabled": false
+          },
+          {
+            "selector": "a",
+            "label": "Before the kit",
+            "disabled": false
+          }
+        ],
+        "headlines": [
+          {
+            "selector": "h1#hero-title",
+            "text": "Four working examples on one proof sheet."
+          },
+          {
+            "selector": "h2#examples-title.plates__title",
+            "text": "Examples"
+          },
+          {
+            "selector": "h2#before-title",
+            "text": "The unchecked before page: Paper Spoon's sloppy first draft."
+          }
+        ]
+      },
+      "structure": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Four working examples on one proof sheet."
+          },
+          {
+            "level": 2,
+            "text": "Examples"
+          },
+          {
+            "level": 3,
+            "text": "Paper Spoon"
+          },
+          {
+            "level": 3,
+            "text": "Settle"
+          },
+          {
+            "level": 3,
+            "text": "Updraft"
+          },
+          {
+            "level": 3,
+            "text": "Wren"
+          },
+          {
+            "level": 2,
+            "text": "The unchecked before page: Paper Spoon's sloppy first draft."
+          }
+        ],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "images": [
+          {
+            "alt": "Paper Spoon landing page: cobalt hero with the handwritten Sunday Sauce card beside the typed recipe, and a butter-yellow cook-mode band below.",
+            "src": "previews/paper-spoon-1440.png"
+          },
+          {
+            "alt": "Settle invoice desk: mint page with a pine top bar, a five-row invoice ledger with lime Approve invoice buttons, and a log form on the right.",
+            "src": "previews/settle-1440.png"
+          },
+          {
+            "alt": "Updraft launch queue: a desktop window on a dark slate desk with a title bar, menu bar, four color-coded flight strip bays and a status bar.",
+            "src": "previews/updraft-1440.png"
+          },
+          {
+            "alt": "Wren phone bird log: a phone-width Today screen with a hand-drawn wren field memo, three sighting cards and a bottom tab bar with Today, Life list and Places.",
+            "src": "previews/wren-390.png"
+          }
+        ],
+        "svgs": [
+          {
+            "width": 26,
+            "height": 26,
+            "label": "",
+            "gradients": 0
+          }
+        ],
+        "unnamedControls": [],
+        "outline": [
+          {
+            "selector": "section.hero.wrap",
+            "heading": "Four working examples on one proof sheet."
+          },
+          {
+            "selector": "section#examples.plates.wrap",
+            "heading": "Examples"
+          },
+          {
+            "selector": "section.before",
+            "heading": "The unchecked before page: Paper Spoon's sloppy first draft."
+          }
+        ]
+      }
+    },
+    "1440": {
+      "viewport": {
+        "width": 1440,
+        "height": 800,
+        "deviceScaleFactor": 1
+      },
+      "screenshot": "designs/001-examples-gallery/review-1440.png",
+      "scroll": {
+        "innerWidth": 1440,
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "hasHorizontalScroll": false
+      },
+      "tapTargets": {
+        "total": 18,
+        "failureCount": 0,
+        "failures": [],
+        "min": {
+          "width": 82,
+          "height": 44,
+          "selector": "a"
+        }
+      },
+      "contrast": {
+        "textNodesChecked": 101,
+        "placeholdersChecked": 0,
+        "failureCount": 0,
+        "failures": [],
+        "minRatio": 5.33,
+        "minRatioInfo": {
+          "source": "text",
+          "text": "Design Kit · Example proof sheet",
+          "selector": "p.kicker",
+          "ratio": 5.33,
+          "required": 4.5,
+          "fontSize": 11,
+          "fontWeight": 700,
+          "fg": "#C2005F",
+          "bg": "#EEF1ED"
+        },
+        "minBodyRatio": 5.33,
+        "minBodyInfo": {
+          "source": "text",
+          "text": "Design Kit · Example proof sheet",
+          "selector": "p.kicker",
+          "ratio": 5.33,
+          "required": 4.5,
+          "fontSize": 11,
+          "fontWeight": 700,
+          "fg": "#C2005F",
+          "bg": "#EEF1ED"
+        }
+      },
+      "zoom200": {
+        "viewportWidth": 1440,
+        "layoutWidth": 720,
+        "bodyScrollWidth": 1440,
+        "scrollWidth": 1440,
+        "hasHorizontalScroll": false,
+        "clippedTextCount": 0,
+        "clippedText": [],
+        "offscreenTextCount": 0,
+        "offscreenText": [],
+        "pass": true
+      },
+      "consoleErrors": [],
+      "fonts": {
+        "bodyFamily": "Instrument Sans",
+        "headingFamilies": [
+          "Syne"
+        ],
+        "countsByPrimaryFamily": {
+          "Instrument Sans": 35,
+          "Syne": 10,
+          "Space Mono": 56
+        },
+        "loadedFaces": [
+          "Syne 700",
+          "Syne 800",
+          "Instrument Sans 400",
+          "Instrument Sans 500",
+          "Instrument Sans 600",
+          "Space Mono 400",
+          "Space Mono 700"
+        ]
+      },
+      "slopSignals": {
+        "gradients": [],
+        "backdropBlur": [],
+        "gradientText": [],
+        "pills": [],
+        "pillCount": 0,
+        "emojiLeaves": [],
+        "emojiCount": 0,
+        "threeItemRows": [],
+        "bigNumbers": [],
+        "align": {
+          "total": 28,
+          "center": 0,
+          "start": 28,
+          "other": 0
+        },
+        "fillerHits": [],
+        "defaultPaletteHits": []
+      },
+      "productSignals": {
+        "warmDefault": {
+          "creamSurfaces": [],
+          "rustAccents": [],
+          "hit": false
+        },
+        "editorialHero": {
+          "h1FontSize": 64,
+          "h1Family": "Syne, \"Trebuchet MS\", sans-serif",
+          "h1Serif": false,
+          "firstViewport": {
+            "images": 1,
+            "illustrations": 0,
+            "uiControls": 5
+          },
+          "hit": false
+        },
+        "productUi": {
+          "controlsInMain": 5,
+          "firstViewportControls": 5,
+          "labels": [
+            "button.filter",
+            "button.filter",
+            "button.filter",
+            "button.filter",
+            "button.filter"
+          ]
+        },
+        "visualMix": {
+          "images": 4,
+          "imagesFirstViewport": 1,
+          "illustrations": 0,
+          "illustrationsFirstViewport": 0,
+          "textures": 0,
+          "keyframes": 0,
+          "animatedElements": 0
+        },
+        "images": [
+          {
+            "src": "previews/paper-spoon-1440.png",
+            "alt": "Paper Spoon landing page: cobalt hero with the handwritten Sunday Sauce card beside the typed recipe, and a butter-yellow cook-mode band below."
+          },
+          {
+            "src": "previews/settle-1440.png",
+            "alt": "Settle invoice desk: mint page with a pine top bar, a five-row invoice ledger with lime Approve invoice buttons, and a log form on the right."
+          },
+          {
+            "src": "previews/updraft-1440.png",
+            "alt": "Updraft launch queue: a desktop window on a dark slate desk with a title bar, menu bar, four color-coded flight strip bays and a status bar."
+          },
+          {
+            "src": "previews/wren-390.png",
+            "alt": "Wren phone bird log: a phone-width Today screen with a hand-drawn wren field memo, three sighting cards and a bottom tab bar with Today, Life list and Places."
+          }
+        ],
+        "illustrations": [],
+        "numberedProof": [],
+        "twoPriceCards": [],
+        "motion": {
+          "keyframes": [],
+          "animatedElements": [],
+          "textureElements": []
+        }
+      },
+      "appSignals": {
+        "appType": "landing",
+        "isDesktop": false,
+        "chrome": {
+          "titlebars": 0,
+          "windowControls": [],
+          "menubars": 0,
+          "bottomNavs": []
+        },
+        "fakeChrome": [],
+        "missingWindowChrome": [],
+        "statCardRows": [],
+        "placeholderLinks": [],
+        "missingAnchorTargets": [],
+        "controlsCount": 18,
+        "density": {
+          "h1FontSizePx": 64,
+          "bodySizesPx": [
+            11,
+            12,
+            14,
+            16,
+            18,
+            48
+          ],
+          "medianBodySizePx": 14,
+          "rowCount": 0,
+          "rowHeightsPx": {
+            "min": null,
+            "median": null,
+            "max": null
+          },
+          "workspaceHeadings": [
+            {
+              "selector": "h1#hero-title",
+              "text": "Four working examples on one proof sheet.",
+              "fontSize": 64
+            },
+            {
+              "selector": "h2#examples-title.plates__title",
+              "text": "Examples",
+              "fontSize": 22
+            },
+            {
+              "selector": "h3#plate-1-name.plate__name",
+              "text": "Paper Spoon",
+              "fontSize": 48
+            },
+            {
+              "selector": "h3#plate-2-name.plate__name",
+              "text": "Settle",
+              "fontSize": 48
+            },
+            {
+              "selector": "h3#plate-3-name.plate__name",
+              "text": "Updraft",
+              "fontSize": 48
+            },
+            {
+              "selector": "h3#plate-4-name.plate__name",
+              "text": "Wren",
+              "fontSize": 48
+            },
+            {
+              "selector": "h2#before-title",
+              "text": "The unchecked before page: Paper Spoon's sloppy fi",
+              "fontSize": 48
+            }
+          ]
+        }
+      },
+      "copySignals": {
+        "loremHits": [],
+        "placeholderNameHits": [],
+        "vagueControls": [],
+        "controls": [
+          {
+            "selector": "a.skip",
+            "label": "Skip to the examples",
+            "disabled": false
+          },
+          {
+            "selector": "a.brand",
+            "label": "Design Kit PROOF SHEET",
+            "disabled": false
+          },
+          {
+            "selector": "a",
+            "label": "Examples",
+            "disabled": false
+          },
+          {
+            "selector": "a",
+            "label": "Before the kit",
+            "disabled": false
+          },
+          {
+            "selector": "a",
+            "label": "GitHub repo",
+            "disabled": false
+          },
+          {
+            "selector": "button.filter",
+            "label": "SHOW ALL (4)",
+            "disabled": false
+          },
+          {
+            "selector": "button.filter",
+            "label": "SHOW WEBSITE (1)",
+            "disabled": false
+          },
+          {
+            "selector": "button.filter",
+            "label": "SHOW WEB APP (1)",
+            "disabled": false
+          },
+          {
+            "selector": "button.filter",
+            "label": "SHOW DESKTOP APP (1)",
+            "disabled": false
+          },
+          {
+            "selector": "button.filter",
+            "label": "SHOW MOBILE APP (1)",
+            "disabled": false
+          },
+          {
+            "selector": "a.cta",
+            "label": "Open Paper Spoon demo →",
+            "disabled": false
+          },
+          {
+            "selector": "a.cta",
+            "label": "Open Settle demo →",
+            "disabled": false
+          },
+          {
+            "selector": "a.cta",
+            "label": "Open Updraft demo →",
+            "disabled": false
+          },
+          {
+            "selector": "a.cta",
+            "label": "Open Wren demo →",
+            "disabled": false
+          },
+          {
+            "selector": "a.cta.cta--on-ink",
+            "label": "Open the before page →",
+            "disabled": false
+          },
+          {
+            "selector": "a",
+            "label": "GitHub repo",
+            "disabled": false
+          },
+          {
+            "selector": "a",
+            "label": "Examples",
+            "disabled": false
+          },
+          {
+            "selector": "a",
+            "label": "Before the kit",
+            "disabled": false
+          }
+        ],
+        "headlines": [
+          {
+            "selector": "h1#hero-title",
+            "text": "Four working examples on one proof sheet."
+          },
+          {
+            "selector": "h2#examples-title.plates__title",
+            "text": "Examples"
+          },
+          {
+            "selector": "h2#before-title",
+            "text": "The unchecked before page: Paper Spoon's sloppy first draft."
+          }
+        ]
+      },
+      "structure": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Four working examples on one proof sheet."
+          },
+          {
+            "level": 2,
+            "text": "Examples"
+          },
+          {
+            "level": 3,
+            "text": "Paper Spoon"
+          },
+          {
+            "level": 3,
+            "text": "Settle"
+          },
+          {
+            "level": 3,
+            "text": "Updraft"
+          },
+          {
+            "level": 3,
+            "text": "Wren"
+          },
+          {
+            "level": 2,
+            "text": "The unchecked before page: Paper Spoon's sloppy first draft."
+          }
+        ],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "images": [
+          {
+            "alt": "Paper Spoon landing page: cobalt hero with the handwritten Sunday Sauce card beside the typed recipe, and a butter-yellow cook-mode band below.",
+            "src": "previews/paper-spoon-1440.png"
+          },
+          {
+            "alt": "Settle invoice desk: mint page with a pine top bar, a five-row invoice ledger with lime Approve invoice buttons, and a log form on the right.",
+            "src": "previews/settle-1440.png"
+          },
+          {
+            "alt": "Updraft launch queue: a desktop window on a dark slate desk with a title bar, menu bar, four color-coded flight strip bays and a status bar.",
+            "src": "previews/updraft-1440.png"
+          },
+          {
+            "alt": "Wren phone bird log: a phone-width Today screen with a hand-drawn wren field memo, three sighting cards and a bottom tab bar with Today, Life list and Places.",
+            "src": "previews/wren-390.png"
+          }
+        ],
+        "svgs": [
+          {
+            "width": 26,
+            "height": 26,
+            "label": "",
+            "gradients": 0
+          },
+          {
+            "width": 84,
+            "height": 84,
+            "label": "Print registration mark: cyan, magenta and yellow circles over a black crosshair",
+            "gradients": 0
+          }
+        ],
+        "unnamedControls": [],
+        "outline": [
+          {
+            "selector": "section.hero.wrap",
+            "heading": "Four working examples on one proof sheet."
+          },
+          {
+            "selector": "section#examples.plates.wrap",
+            "heading": "Examples"
+          },
+          {
+            "selector": "section.before",
+            "heading": "The unchecked before page: Paper Spoon's sloppy first draft."
+          }
+        ]
+      }
+    }
+  },
+  "interactions": {
+    "linkAudit": {
+      "pass": true,
+      "totalLinks": 13,
+      "unexpected": [],
+      "leadingSlash": [],
+      "githubIoHrefs": [],
+      "githubIoInMarkup": 0,
+      "emptyOrHash": [],
+      "missingAnchorTargets": [],
+      "demoLinks": [
+        {
+          "key": "potluck",
+          "href": "../potluck/",
+          "text": "Open Paper Spoon demo →"
+        },
+        {
+          "key": "settle",
+          "href": "../settle/",
+          "text": "Open Settle demo →"
+        },
+        {
+          "key": "updraft",
+          "href": "../updraft/",
+          "text": "Open Updraft demo →"
+        },
+        {
+          "key": "wren",
+          "href": "../wren/",
+          "text": "Open Wren demo →"
+        }
+      ],
+      "beforeLinks": [
+        "Before the kit",
+        "Open the before page →",
+        "Before the kit"
+      ],
+      "repoLinks": [
+        {
+          "text": "GitHub repo",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "relOk": true
+        },
+        {
+          "text": "GitHub repo",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "relOk": true
+        }
+      ],
+      "demoLinksPass": true,
+      "beforePass": true,
+      "repoPass": true,
+      "orderPass": true,
+      "typePass": true
+    },
+    "imageAudit": {
+      "pass": true,
+      "images": [
+        {
+          "key": "potluck",
+          "src": "previews/paper-spoon-1440.png",
+          "natural": "1440x900",
+          "altLength": 143,
+          "pass": true
+        },
+        {
+          "key": "settle",
+          "src": "previews/settle-1440.png",
+          "natural": "1440x900",
+          "altLength": 141,
+          "pass": true
+        },
+        {
+          "key": "updraft",
+          "src": "previews/updraft-1440.png",
+          "natural": "1440x900",
+          "altLength": 140,
+          "pass": true
+        },
+        {
+          "key": "wren",
+          "src": "previews/wren-390.png",
+          "natural": "390x844",
+          "altLength": 158,
+          "pass": true
+        }
+      ]
+    },
+    "resourceAudit": {
+      "pass": true,
+      "externalResources": [],
+      "externalDomRefs": [],
+      "externalCssUrls": [],
+      "localRefs": [
+        "designs/001-examples-gallery/tokens.css",
+        "styles.css",
+        "previews/paper-spoon-1440.png",
+        "previews/settle-1440.png",
+        "previews/updraft-1440.png",
+        "previews/wren-390.png",
+        "app.js"
+      ]
+    },
+    "copyStrings": {
+      "pass": true,
+      "h1": "Four working examples on one proof sheet.",
+      "filterLabels": [
+        "show all (4)",
+        "show website (1)",
+        "show web app (1)",
+        "show desktop app (1)",
+        "show mobile app (1)"
+      ],
+      "plateNames": [
+        "Paper Spoon",
+        "Settle",
+        "Updraft",
+        "Wren"
+      ],
+      "tags": [
+        "Website",
+        "Web app",
+        "Desktop app",
+        "Mobile app"
+      ],
+      "viewports": [
+        "Preview 1440×900",
+        "Preview 1440×900",
+        "Preview 1440×900",
+        "Preview 390×844"
+      ],
+      "checks": [
+        "5.71:1 lowest · 0 of 73 text nodes fail",
+        "0 of 19 fail · smallest 57×44",
+        "PASS · 0 slop findings",
+        "5.11:1 lowest · 0 of 69 text nodes fail",
+        "0 of 24 fail · smallest 59×44",
+        "PASS · 0 slop findings",
+        "5.55:1 lowest · 0 fail at 360 and 1440",
+        "0 of 29 fail · smallest 44×44",
+        "PASS · 0 slop findings",
+        "5.71:1 lowest · 0 of 27 text nodes fail",
+        "0 of 8 fail · smallest 111×44",
+        "PASS · 0 slop findings"
+      ],
+      "barLabels": [
+        "Paper Spoon color bar: cobalt, butter yellow, paper, ink, red",
+        "Settle color bar: pine, lime, mint, ink, amber",
+        "Updraft color bar: slate, navy, butter, sky, mint",
+        "Wren color bar: teal, marigold, mist, ink, crimson"
+      ],
+      "beforeHref": [
+        "../../before/"
+      ],
+      "beforeVerdict": [
+        "FAIL",
+        "19 critical · 3 high findings",
+        "12 of 12 S-01–S-12 rules hit",
+        "Contrast 1:1 · 27 of 63 text nodes fail"
+      ]
+    },
+    "filters": {
+      "pass": true,
+      "initial": {
+        "visiblePlates": [
+          "potluck",
+          "settle",
+          "updraft",
+          "wren"
+        ],
+        "pressed": [
+          "all"
+        ],
+        "status": "Showing 4 of 4 examples.",
+        "statusRole": "status",
+        "statusLive": "polite"
+      },
+      "cases": [
+        {
+          "filter": "website",
+          "plate": "Paper Spoon",
+          "pass": true,
+          "visiblePlates": [
+            "potluck"
+          ],
+          "pressed": [
+            "website"
+          ],
+          "status": "Showing 1 of 4 examples: Paper Spoon, website.",
+          "hiddenAllNone": true
+        },
+        {
+          "filter": "web-app",
+          "plate": "Settle",
+          "pass": true,
+          "visiblePlates": [
+            "settle"
+          ],
+          "pressed": [
+            "web-app"
+          ],
+          "status": "Showing 1 of 4 examples: Settle, web app.",
+          "hiddenAllNone": true
+        },
+        {
+          "filter": "desktop-app",
+          "plate": "Updraft",
+          "pass": true,
+          "visiblePlates": [
+            "updraft"
+          ],
+          "pressed": [
+            "desktop-app"
+          ],
+          "status": "Showing 1 of 4 examples: Updraft, desktop app.",
+          "hiddenAllNone": true
+        },
+        {
+          "filter": "mobile-app",
+          "plate": "Wren",
+          "pass": true,
+          "visiblePlates": [
+            "wren"
+          ],
+          "pressed": [
+            "mobile-app"
+          ],
+          "status": "Showing 1 of 4 examples: Wren, mobile app.",
+          "hiddenAllNone": true
+        }
+      ],
+      "reset": {
+        "visiblePlates": [
+          "potluck",
+          "settle",
+          "updraft",
+          "wren"
+        ],
+        "pressed": [
+          "all"
+        ],
+        "status": "Showing 4 of 4 examples."
+      }
+    },
+    "keyboardFilter": {
+      "pass": true,
+      "visiblePlates": [
+        "updraft"
+      ],
+      "pressed": [
+        "desktop-app"
+      ],
+      "status": "Showing 1 of 4 examples: Updraft, desktop app."
+    },
+    "reducedMotionFilter": {
+      "pass": true,
+      "visiblePlates": [
+        "wren"
+      ],
+      "runningAnimations": 0,
+      "elementsWithMotion": 0
+    }
+  },
+  "reducedMotion": {
+    "elementsWithMotion": 0,
+    "examples": [],
+    "pass": true
+  }
+}

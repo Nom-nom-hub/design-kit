@@ -1,185 +1,319 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Design Kit — four screens built with the kit</title>
-<style>
-  @font-face { font-family: "Archivo"; src: url("fonts/archivo-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-  @font-face { font-family: "Archivo"; src: url("fonts/archivo-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-  @font-face { font-family: "Archivo"; src: url("fonts/archivo-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-  @font-face { font-family: "DM Mono"; src: url("fonts/dm-mono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-  @font-face { font-family: "DM Mono"; src: url("fonts/dm-mono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-
-  :root {
-    --page: #eff0ee;
-    --ink: #14161a;
-    --ink-soft: #55595f;
-    --line: #c9ccc8;
-    --line-strong: #14161a;
-    --accent: #2447d6;
-    --font-body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", monospace;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--page);
-    color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 17px;
-    line-height: 1.5;
-  }
-  .wrap { max-width: 1060px; margin: 0 auto; padding: 40px 24px 80px; }
-
-  .kicker {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    margin: 0 0 22px;
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    border-bottom: 1px solid var(--line-strong);
-    padding-bottom: 12px;
-  }
-  h1 {
-    font-size: clamp(34px, 5.4vw, 58px);
-    line-height: 1.02;
-    letter-spacing: -.025em;
-    font-weight: 600;
-    margin: 0 0 18px;
-    max-width: 18ch;
-  }
-  .lede { margin: 0 0 8px; max-width: 56ch; font-size: 18px; color: var(--ink-soft); }
-  .lede strong { color: var(--ink); font-weight: 500; }
-
-  ol.list { list-style: none; margin: 44px 0 0; padding: 0; border-top: 1px solid var(--line-strong); }
-  li.row { border-bottom: 1px solid var(--line); }
-  a.card {
-    display: grid;
-    grid-template-columns: 52px minmax(0, 1fr) 280px;
-    gap: 24px;
-    align-items: center;
-    padding: 26px 0;
-    text-decoration: none;
-    color: inherit;
-  }
-  a.card:hover .name, a.card:focus-visible .name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-  a.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
-  .num { font-family: var(--font-mono); font-size: 14px; color: var(--ink-soft); padding-top: 6px; }
-  .name, .type, .idea, .open { display: block; }
-  .name { font-size: 25px; font-weight: 600; letter-spacing: -.015em; margin: 0 0 4px; }
-  .type {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: .07em;
-    color: var(--accent);
-    margin: 0 0 10px;
-  }
-  .idea { margin: 0 0 12px; max-width: 54ch; }
-  .open { font-family: var(--font-mono); font-size: 13px; color: var(--ink); }
-  .open span { border-bottom: 1px solid currentColor; padding-bottom: 1px; }
-  .shot {
-    width: 100%;
-    aspect-ratio: 1024 / 692;
-    object-fit: cover;
-    object-position: top center;
-    height: auto;
-    border: 1px solid var(--line);
-    background: #fff;
-    display: block;
-  }
-
-  .foot {
-    margin-top: 48px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 28px;
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--ink-soft);
-  }
-  .foot a { color: var(--ink); }
-
-  @media (max-width: 820px) {
-    a.card { grid-template-columns: 36px minmax(0, 1fr); align-items: start; }
-    .shot { grid-column: 1 / -1; margin-top: 6px; }
-    .name { font-size: 22px; }
-  }
-  @media (max-width: 480px) {
-    .wrap { padding: 28px 18px 60px; }
-    .kicker { flex-direction: column; gap: 4px; }
-    a.card { grid-template-columns: 1fr; gap: 12px; }
-    .num { padding-top: 0; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Kit examples — proof sheet</title>
+  <meta name="description" content="Four working examples built with Design Kit: a website, a web app, a desktop app and a mobile app. Each opens as a live demo with its Chromium preview and measured checks.">
+  <link rel="stylesheet" href="designs/001-examples-gallery/tokens.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-<main class="wrap">
-  <p class="kicker"><span>Design Kit · v0.3.0</span><span>Four examples</span></p>
-  <h1>Four screens, built with the kit.</h1>
-  <p class="lede">Each one starts from a named idea, names <strong>real products it borrows from</strong>, and passes the same checks: no slop patterns, 4.5:1 contrast, working controls, 200% zoom. Open any of them and click around.</p>
+<body id="top" data-app-type="landing">
+  <a class="skip" href="#main">Skip to the examples</a>
 
-  <ol class="list">
-    <li class="row">
-      <a class="card" href="potluck/">
-        <span class="num">01</span>
-        <span>
-          <span class="name">Paper Spoon</span>
-          <span class="type">Website · landing page</span>
-          <span class="idea">The page puts the stained handwritten card next to the typewritten recipe, and lets you tap the word the scan got wrong.</span>
-          <span class="open"><span>Open the page</span></span>
-        </span>
-        <img class="shot" src="potluck/shot.png" alt="Paper Spoon landing page" width="1024" height="692">
+  <header class="masthead">
+    <div class="wrap masthead__inner">
+      <a class="brand" href="#top">
+        <svg class="brand__mark" viewBox="0 0 26 26" aria-hidden="true" focusable="false">
+          <rect x="1" y="1" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M13 1v24M1 13h24" fill="none" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <span class="brand__name">Design Kit</span>
+        <span class="brand__sub">Proof sheet</span>
       </a>
-    </li>
-    <li class="row">
-      <a class="card" href="settle/">
-        <span class="num">02</span>
-        <span>
-          <span class="name">Settle</span>
-          <span class="type">Web app screen</span>
-          <span class="idea">A studio's invoice inbox becomes one ledger line per bill. One Approve click stamps the bill and moves the running total.</span>
-          <span class="open"><span>Open the screen</span></span>
-        </span>
-        <img class="shot" src="settle/shot.png" alt="Settle invoice desk screen" width="1024" height="692">
-      </a>
-    </li>
-    <li class="row">
-      <a class="card" href="updraft/">
-        <span class="num">03</span>
-        <span>
-          <span class="name">Updraft</span>
-          <span class="type">Desktop app window</span>
-          <span class="idea">A gliding club's launch queue on colour-coded paper flight strips. One click moves a strip across the four bays.</span>
-          <span class="open"><span>Open the window</span></span>
-        </span>
-        <img class="shot" src="updraft/shot.png" alt="Updraft desktop launch board" width="1024" height="692">
-      </a>
-    </li>
-    <li class="row">
-      <a class="card" href="wren/">
-        <span class="num">04</span>
-        <span>
-          <span class="name">Wren</span>
-          <span class="type">Mobile app screen</span>
-          <span class="idea">A phone bird log that turns a sighting into three taps, then stamps each species onto a hand-drawn life list.</span>
-          <span class="open"><span>Open the screen</span></span>
-        </span>
-        <img class="shot" src="wren/shot.png" alt="Wren mobile bird log" width="1024" height="692">
-      </a>
-    </li>
-  </ol>
+      <nav class="nav" aria-label="Primary">
+        <a href="#examples">Examples</a>
+        <a href="../before/">Before the kit</a>
+        <a href="https://github.com/Nom-nom-hub/design-kit" target="_blank" rel="noopener noreferrer" aria-label="Design Kit on GitHub (opens in a new tab)">GitHub repo</a>
+      </nav>
+    </div>
+  </header>
 
-  <p class="foot">
-    <span>Repo: <a href="https://github.com/Nom-nom-hub/design-kit">github.com/Nom-nom-hub/design-kit</a></span>
-    <span>Before the kit: <a href="../before/">the same landing page, unchecked</a></span>
-  </p>
-</main>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <p class="kicker"><span class="kicker__mark" aria-hidden="true"></span>Design Kit · Example proof sheet</p>
+        <h1 id="hero-title">Four working examples on one proof sheet.</h1>
+        <p class="hero__lede">Each example below went through the Design Kit flow: a written brief, named references, tokens, tasks and a measured review in Chromium. Open a demo to use the page or app itself.</p>
+      </div>
+      <aside class="docket" aria-label="Sheet details">
+        <div class="docket__head">
+          <p class="docket__label">Sheet details</p>
+          <svg class="reg" viewBox="0 0 84 84" role="img" aria-label="Print registration mark: cyan, magenta and yellow circles over a black crosshair">
+            <circle class="reg__c" cx="38" cy="42" r="15"/>
+            <circle class="reg__m" cx="46" cy="42" r="15"/>
+            <circle class="reg__y" cx="42" cy="34" r="15"/>
+            <path class="reg__cross" d="M42 4v76M4 42h76"/>
+            <circle class="reg__ring" cx="42" cy="42" r="25"/>
+          </svg>
+        </div>
+        <dl class="docket__list">
+          <div>
+            <dt>Plates</dt>
+            <dd>01–04</dd>
+          </div>
+          <div>
+            <dt>App types</dt>
+            <dd>Website, web app, desktop app, mobile app</dd>
+          </div>
+          <div>
+            <dt>Checks</dt>
+            <dd>Measured in Chromium by examples/verify-app.mjs</dd>
+          </div>
+          <div>
+            <dt>Built with</dt>
+            <dd>Design Kit v0.3.0</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <section id="examples" class="plates wrap" aria-labelledby="examples-title">
+      <div class="plates__bar">
+        <h2 id="examples-title" class="plates__title">Examples</h2>
+        <div class="filters" role="group" aria-labelledby="filter-label">
+          <span id="filter-label" class="filters__label">Filter by type</span>
+          <button type="button" class="filter" data-filter="all" aria-pressed="true">Show all (4)</button>
+          <button type="button" class="filter" data-filter="website" aria-pressed="false">Show website (1)</button>
+          <button type="button" class="filter" data-filter="web-app" aria-pressed="false">Show web app (1)</button>
+          <button type="button" class="filter" data-filter="desktop-app" aria-pressed="false">Show desktop app (1)</button>
+          <button type="button" class="filter" data-filter="mobile-app" aria-pressed="false">Show mobile app (1)</button>
+        </div>
+        <p id="filter-status" class="plates__status" role="status" aria-live="polite">Showing 4 of 4 examples.</p>
+      </div>
+
+      <article class="plate" data-plate="potluck" data-type="website" aria-labelledby="plate-1-name">
+        <span class="crop crop--tl" aria-hidden="true"></span>
+        <span class="crop crop--tr" aria-hidden="true"></span>
+        <span class="crop crop--bl" aria-hidden="true"></span>
+        <span class="crop crop--br" aria-hidden="true"></span>
+        <div class="plate__meta">
+          <span class="plate__no">Plate 01</span>
+          <span class="tag">Website</span>
+          <span class="plate__viewport">Preview 1440×900</span>
+        </div>
+        <div class="plate__body">
+          <figure class="plate__figure">
+            <img src="previews/paper-spoon-1440.png" width="1440" height="900" alt="Paper Spoon landing page: cobalt hero with the handwritten Sunday Sauce card beside the typed recipe, and a butter-yellow cook-mode band below.">
+            <figcaption>Paper Spoon at 1440×900 · Chromium screenshot of the reviewed build</figcaption>
+          </figure>
+          <div class="plate__caption">
+            <div class="plate__intro">
+              <h3 id="plate-1-name" class="plate__name">Paper Spoon</h3>
+              <p class="plate__line">A recipe box landing page that sets a stained handwritten card beside the typed recipe and lets you fix the scanned word in one tap.</p>
+              <a class="cta" href="potluck/" data-demo="potluck">Open Paper Spoon demo <span class="cta__arrow" aria-hidden="true">→</span></a>
+            </div>
+            <div class="plate__data">
+              <div class="ink-strip" role="img" aria-label="Paper Spoon color bar: cobalt, butter yellow, paper, ink, red">
+                <span class="swatch swatch--potluck-cobalt"></span>
+                <span class="swatch swatch--potluck-yellow"></span>
+                <span class="swatch swatch--potluck-paper"></span>
+                <span class="swatch swatch--potluck-ink"></span>
+                <span class="swatch swatch--potluck-red"></span>
+              </div>
+              <p class="caption">Color bar from the example's tokens.css</p>
+              <dl class="checks">
+                <div class="checks__row">
+                  <dt>Contrast</dt>
+                  <dd>5.71:1 lowest · 0 of 73 text nodes fail</dd>
+                </div>
+                <div class="checks__row">
+                  <dt>Tap targets</dt>
+                  <dd>0 of 19 fail · smallest 57×44</dd>
+                </div>
+                <div class="checks__row">
+                  <dt>Review</dt>
+                  <dd>PASS · 0 slop findings</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="plate" data-plate="settle" data-type="web-app" aria-labelledby="plate-2-name">
+        <span class="crop crop--tl" aria-hidden="true"></span>
+        <span class="crop crop--tr" aria-hidden="true"></span>
+        <span class="crop crop--bl" aria-hidden="true"></span>
+        <span class="crop crop--br" aria-hidden="true"></span>
+        <div class="plate__meta">
+          <span class="plate__no">Plate 02</span>
+          <span class="tag">Web app</span>
+          <span class="plate__viewport">Preview 1440×900</span>
+        </div>
+        <div class="plate__body">
+          <figure class="plate__figure">
+            <img src="previews/settle-1440.png" width="1440" height="900" alt="Settle invoice desk: mint page with a pine top bar, a five-row invoice ledger with lime Approve invoice buttons, and a log form on the right.">
+            <figcaption>Settle at 1440×900 · Chromium screenshot of the reviewed build</figcaption>
+          </figure>
+          <div class="plate__caption">
+            <div class="plate__intro">
+              <h3 id="plate-2-name" class="plate__name">Settle</h3>
+              <p class="plate__line">An invoice desk for a design studio that turns the inbox into one ledger line per bill and approves a bill with one click.</p>
+              <a class="cta" href="settle/" data-demo="settle">Open Settle demo <span class="cta__arrow" aria-hidden="true">→</span></a>
+            </div>
+            <div class="plate__data">
+              <div class="ink-strip" role="img" aria-label="Settle color bar: pine, lime, mint, ink, amber">
+                <span class="swatch swatch--settle-pine"></span>
+                <span class="swatch swatch--settle-lime"></span>
+                <span class="swatch swatch--settle-mint"></span>
+                <span class="swatch swatch--settle-ink"></span>
+                <span class="swatch swatch--settle-amber"></span>
+              </div>
+              <p class="caption">Color bar from the example's tokens.css</p>
+              <dl class="checks">
+                <div class="checks__row">
+                  <dt>Contrast</dt>
+                  <dd>5.11:1 lowest · 0 of 69 text nodes fail</dd>
+                </div>
+                <div class="checks__row">
+                  <dt>Tap targets</dt>
+                  <dd>0 of 24 fail · smallest 59×44</dd>
+                </div>
+                <div class="checks__row">
+                  <dt>Review</dt>
+                  <dd>PASS · 0 slop findings</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="plate" data-plate="updraft" data-type="desktop-app" aria-labelledby="plate-3-name">
+        <span class="crop crop--tl" aria-hidden="true"></span>
+        <span class="crop crop--tr" aria-hidden="true"></span>
+        <span class="crop crop--bl" aria-hidden="true"></span>
+        <span class="crop crop--br" aria-hidden="true"></span>
+        <div class="plate__meta">
+          <span class="plate__no">Plate 03</span>
+          <span class="tag">Desktop app</span>
+          <span class="plate__viewport">Preview 1440×900</span>
+        </div>
+        <div class="plate__body">
+          <figure class="plate__figure">
+            <img src="previews/updraft-1440.png" width="1440" height="900" alt="Updraft launch queue: a desktop window on a dark slate desk with a title bar, menu bar, four color-coded flight strip bays and a status bar.">
+            <figcaption>Updraft at 1440×900 · Chromium screenshot of the reviewed build</figcaption>
+          </figure>
+          <div class="plate__caption">
+            <div class="plate__intro">
+              <h3 id="plate-3-name" class="plate__name">Updraft</h3>
+              <p class="plate__line">A gliding club launch queue that puts each flight on a color-coded paper strip and moves it across four bays with one click.</p>
+              <a class="cta" href="updraft/" data-demo="updraft">Open Updraft demo <span class="cta__arrow" aria-hidden="true">→</span></a>
+            </div>
+            <div class="plate__data">
+              <div class="ink-strip" role="img" aria-label="Updraft color bar: slate, navy, butter, sky, mint">
+                <span class="swatch swatch--updraft-slate"></span>
+                <span class="swatch swatch--updraft-navy"></span>
+                <span class="swatch swatch--updraft-butter"></span>
+                <span class="swatch swatch--updraft-sky"></span>
+                <span class="swatch swatch--updraft-mint"></span>
+              </div>
+              <p class="caption">Color bar from the example's tokens.css</p>
+              <dl class="checks">
+                <div class="checks__row">
+                  <dt>Contrast</dt>
+                  <dd>5.55:1 lowest · 0 fail at 360 and 1440</dd>
+                </div>
+                <div class="checks__row">
+                  <dt>Tap targets</dt>
+                  <dd>0 of 29 fail · smallest 44×44</dd>
+                </div>
+                <div class="checks__row">
+                  <dt>Review</dt>
+                  <dd>PASS · 0 slop findings</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="plate plate--portrait" data-plate="wren" data-type="mobile-app" aria-labelledby="plate-4-name">
+        <span class="crop crop--tl" aria-hidden="true"></span>
+        <span class="crop crop--tr" aria-hidden="true"></span>
+        <span class="crop crop--bl" aria-hidden="true"></span>
+        <span class="crop crop--br" aria-hidden="true"></span>
+        <div class="plate__meta">
+          <span class="plate__no">Plate 04</span>
+          <span class="tag">Mobile app</span>
+          <span class="plate__viewport">Preview 390×844</span>
+        </div>
+        <div class="plate__body">
+          <figure class="plate__figure">
+            <img src="previews/wren-390.png" width="390" height="844" alt="Wren phone bird log: a phone-width Today screen with a hand-drawn wren field memo, three sighting cards and a bottom tab bar with Today, Life list and Places.">
+            <figcaption>Wren at 390×844 · Chromium screenshot of the reviewed build</figcaption>
+          </figure>
+          <div class="plate__caption">
+            <div class="plate__intro">
+              <h3 id="plate-4-name" class="plate__name">Wren</h3>
+              <p class="plate__line">A phone bird log that saves a sighting in three taps and stamps each species onto a hand-drawn life list.</p>
+              <a class="cta" href="wren/" data-demo="wren">Open Wren demo <span class="cta__arrow" aria-hidden="true">→</span></a>
+            </div>
+            <div class="plate__data">
+              <div class="ink-strip" role="img" aria-label="Wren color bar: teal, marigold, mist, ink, crimson">
+                <span class="swatch swatch--wren-teal"></span>
+                <span class="swatch swatch--wren-marigold"></span>
+                <span class="swatch swatch--wren-mist"></span>
+                <span class="swatch swatch--wren-ink"></span>
+                <span class="swatch swatch--wren-crimson"></span>
+              </div>
+              <p class="caption">Color bar from the example's tokens.css</p>
+              <dl class="checks">
+                <div class="checks__row">
+                  <dt>Contrast</dt>
+                  <dd>5.71:1 lowest · 0 of 27 text nodes fail</dd>
+                </div>
+                <div class="checks__row">
+                  <dt>Tap targets</dt>
+                  <dd>0 of 8 fail · smallest 111×44</dd>
+                </div>
+                <div class="checks__row">
+                  <dt>Review</dt>
+                  <dd>PASS · 0 slop findings</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="before" aria-labelledby="before-title">
+      <div class="wrap before__inner">
+        <div class="before__copy">
+          <p class="kicker kicker--on-ink"><span class="kicker__mark" aria-hidden="true"></span>Before the kit</p>
+          <h2 id="before-title">The unchecked before page: Paper Spoon's sloppy first draft.</h2>
+          <p class="before__lede">Kept for comparison, the before page has the gradient hero, emoji icon cards, invented stats and Inter-only type. The kit's review fails it on 19 critical and 3 high findings, with all 12 rules in the first slop family hit.</p>
+          <a class="cta cta--on-ink" href="../before/">Open the before page <span class="cta__arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="verdict" role="group" aria-label="Before page review result">
+          <p class="verdict__word">FAIL</p>
+          <p class="verdict__line">19 critical · 3 high findings</p>
+          <p class="verdict__line">12 of 12 S-01–S-12 rules hit</p>
+          <p class="verdict__line">Contrast 1:1 · 27 of 63 text nodes fail</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <p class="footer__name">Design Kit</p>
+        <p class="footer__note">v0.3.0 · MIT license · Built with the kit's own flow.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="https://github.com/Nom-nom-hub/design-kit" target="_blank" rel="noopener noreferrer" aria-label="Design Kit on GitHub (opens in a new tab)">GitHub repo</a>
+        <a href="#examples">Examples</a>
+        <a href="../before/">Before the kit</a>
+      </nav>
+    </div>
+    <div class="wrap footer__colophon">
+      <p>Self-contained: fonts, styles, script and previews load from this folder, with no network requests at run time.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,120 @@
+/* Design Kit Examples Gallery — proof sheet
+   Design tokens for designs/001-examples-gallery. Every color, font, size,
+   space, border, duration and layout value used by index.html, styles.css and
+   app.js lives here. Raw hex appears only in this file. */
+
+:root {
+  /* Color — print proof sheet */
+  --color-paper: #EEF1ED;
+  --color-paper-deep: #E4E8E2;
+  --color-surface: #FFFFFF;
+  --color-ink: #111416;
+  --color-ink-soft: #2E3336;
+  --color-ink-muted: #555C60;
+  --color-magenta: #C2005F;
+  --color-magenta-hover: #A3004F;
+  --color-magenta-on-ink: #FF9CC6;
+  --color-on-ink: #F4F5F2;
+  --color-on-ink-soft: #C4CAC4;
+  --color-cyan: #0093C4;
+  --color-yellow: #F2C300;
+  --color-line: #C5CAC4;
+  --color-focus: #C2005F;
+  --color-focus-on-ink: #F2C300;
+
+  /* Color bars — exact values from each example's tokens.css */
+  --swatch-potluck-cobalt: #1B3FA0;
+  --swatch-potluck-yellow: #FFD23F;
+  --swatch-potluck-paper: #F2F5FC;
+  --swatch-potluck-ink: #101A33;
+  --swatch-potluck-red: #C42135;
+  --swatch-settle-pine: #0E4A38;
+  --swatch-settle-lime: #D7F26B;
+  --swatch-settle-mint: #EDF2EE;
+  --swatch-settle-ink: #12231C;
+  --swatch-settle-amber: #FFE08A;
+  --swatch-updraft-slate: #1B2632;
+  --swatch-updraft-navy: #173D5F;
+  --swatch-updraft-butter: #FFE28C;
+  --swatch-updraft-sky: #C6E6F2;
+  --swatch-updraft-mint: #C4E9D2;
+  --swatch-wren-teal: #0B6B66;
+  --swatch-wren-marigold: #F0B100;
+  --swatch-wren-mist: #D9E6E2;
+  --swatch-wren-ink: #14352C;
+  --swatch-wren-crimson: #A3123A;
+
+  /* Type families */
+  --font-display: "Syne", "Trebuchet MS", sans-serif;
+  --font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Space Mono", "Courier New", monospace;
+
+  /* Type scale */
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2rem;
+  --text-4xl: 3rem;
+  --text-5xl: 4rem;
+
+  /* Weights, leading, tracking */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extra: 800;
+  --leading-none: 1;
+  --leading-tight: 1.02;
+  --leading-snug: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.6;
+  --tracking-tight: -0.02em;
+  --tracking-wide: 0.06em;
+  --tracking-wider: 0.14em;
+
+  /* Spacing (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+  --space-11: 80px;
+
+  /* Layout */
+  --page-max: 1280px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --tap-min: 44px;
+  --cta-min-h: 48px;
+  --measure: 56ch;
+  --measure-narrow: 46ch;
+  --plate-gap: clamp(28px, 4vw, 56px);
+  --wren-figure-max: 414px;
+  --mat: 10px;
+  --swatch-h: 16px;
+  --crop-size: 14px;
+  --brand-mark: 26px;
+  --reg-size: 84px;
+  --filter-gap: 8px;
+  --badge-h: 24px;
+
+  /* Borders, focus */
+  --border-hair: 1px;
+  --border-2: 2px;
+  --border-3: 3px;
+  --focus-width: 3px;
+  --focus-offset: 2px;
+
+  /* Motion */
+  --duration-fast: 140ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --arrow-shift: 3px;
+}
