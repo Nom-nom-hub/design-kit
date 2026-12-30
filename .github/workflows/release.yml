@@ -2,8 +2,8 @@ name: Release
 
 # Builds the sdist and wheel on a vX.Y.Z tag, takes the release notes from the
 # matching CHANGELOG.md section, and creates the GitHub release with both files
-# attached. Runs on its own, so the GitHub release still ships if the PyPI
-# publish job fails.
+# attached. GitHub is the only install path: the git repository and the wheel
+# on the release page.
 on:
   push:
     tags:
@@ -56,13 +56,14 @@ jobs:
           notes = notes.strip()
           install = (
               "## Install\n\n"
+              "GitHub is the install path. No account is needed.\n\n"
               "```sh\n"
-              "uv tool install designkit-cli    # or: pipx install designkit-cli\n"
+              "uv tool install git+https://github.com/Nom-nom-hub/design-kit    # or: pipx install git+https://github.com/Nom-nom-hub/design-kit\n"
               "designkit --version\n"
               "```\n\n"
-              "Or install the wheel attached to this release:\n\n"
+              "Or download the wheel attached to this release and install that file:\n\n"
               "```sh\n"
-              f"pipx install designkit_cli-{version}-py3-none-any.whl\n"
+              f"pip install designkit_cli-{version}-py3-none-any.whl    # or: uv tool install designkit_cli-{version}-py3-none-any.whl\n"
               "```\n\n"
           )
           pathlib.Path("release-notes.md").write_text(install + notes + "\n", encoding="utf-8")
