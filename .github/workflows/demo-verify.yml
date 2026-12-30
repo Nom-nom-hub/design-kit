@@ -118,6 +118,7 @@ jobs:
           git config user.name "Teck"
           git config user.email "ftwenty903@gmail.com"
           git add -A examples
+          git reset -q -- examples/potluck/package-lock.json examples/settle/package-lock.json examples/updraft/package-lock.json examples/wren/package-lock.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
