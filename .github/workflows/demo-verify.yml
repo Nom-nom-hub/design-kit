@@ -1,7 +1,7 @@
 name: Demo verification
 
-# Re-measures the Paper Spoon demo in real Chromium and commits the fresh
-# screenshots, measurements.json and self-hosted font files. Runs on demo
+# Re-measures every example in real Chromium and commits the fresh screenshots,
+# measurements.json and self-hosted font files. Runs on example or workflow
 # changes outside main and on manual dispatch. Commits as Teck, the owner.
 on:
   workflow_dispatch:
@@ -9,11 +9,7 @@ on:
     branches-ignore:
       - main
     paths:
-      - "examples/potluck/before/**"
-      - "examples/potluck/after/**"
-      - "examples/potluck/designs/**"
-      - "examples/potluck/verify.mjs"
-      - "examples/potluck/package.json"
+      - "examples/**"
       - ".github/workflows/demo-verify.yml"
 
 permissions:
@@ -24,50 +20,108 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect changed examples
+        id: changed
+        run: |
+          git fetch origin main --quiet
+          if git diff --quiet origin/main...HEAD -- examples/potluck; then
+            echo "potluck=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "potluck=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
 
-      - name: Install Playwright Chromium and Fontsource packages
+      - name: Install Potluck dependencies and Playwright Chromium
         working-directory: examples/potluck
         run: |
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
 
-      - name: Copy self-hosted fonts from the Fontsource packages
-        working-directory: examples/potluck
+      - name: Install round 3 example dependencies
         run: |
-          mkdir -p before/fonts after/fonts
-          cp node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2 before/fonts/inter-400.woff2
-          cp node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2 before/fonts/inter-700.woff2
-          cp node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2 before/fonts/inter-800.woff2
-          cp node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2 after/fonts/anton-400.woff2
-          cp node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-400-normal.woff2 after/fonts/space-grotesk-400.woff2
-          cp node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-600-normal.woff2 after/fonts/space-grotesk-600.woff2
-          cp node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2 after/fonts/caveat-700.woff2
-          cp node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2 after/fonts/ibm-plex-mono-500.woff2
-          rm -f after/fonts/fraunces-700.woff2 after/fonts/public-sans-400.woff2 after/fonts/public-sans-600.woff2
+          for dir in settle updraft wren; do
+            if [ -f "examples/$dir/package.json" ]; then
+              (cd "examples/$dir" && npm install --no-audit --no-fund)
+            fi
+          done
 
-      - name: Measure before and after
+      - name: Copy self-hosted fonts from the Fontsource packages
+        run: |
+          # Paper Spoon (website / landing page)
+          mkdir -p examples/potluck/before/fonts examples/potluck/after/fonts
+          cp examples/potluck/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2 examples/potluck/before/fonts/inter-400.woff2
+          cp examples/potluck/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2 examples/potluck/before/fonts/inter-700.woff2
+          cp examples/potluck/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2 examples/potluck/before/fonts/inter-800.woff2
+          cp examples/potluck/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2 examples/potluck/after/fonts/anton-400.woff2
+          cp examples/potluck/node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-400-normal.woff2 examples/potluck/after/fonts/space-grotesk-400.woff2
+          cp examples/potluck/node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-600-normal.woff2 examples/potluck/after/fonts/space-grotesk-600.woff2
+          cp examples/potluck/node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2 examples/potluck/after/fonts/caveat-700.woff2
+          cp examples/potluck/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2 examples/potluck/after/fonts/ibm-plex-mono-500.woff2
+          rm -f examples/potluck/after/fonts/fraunces-700.woff2 examples/potluck/after/fonts/public-sans-400.woff2 examples/potluck/after/fonts/public-sans-600.woff2
+
+          # Settle (web app screen)
+          if [ -f examples/settle/package.json ]; then
+            mkdir -p examples/settle/fonts
+            cp examples/settle/node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff2 examples/settle/fonts/bricolage-700.woff2
+            cp examples/settle/node_modules/@fontsource/archivo/files/archivo-latin-400-normal.woff2 examples/settle/fonts/archivo-400.woff2
+            cp examples/settle/node_modules/@fontsource/archivo/files/archivo-latin-500-normal.woff2 examples/settle/fonts/archivo-500.woff2
+            cp examples/settle/node_modules/@fontsource/archivo/files/archivo-latin-600-normal.woff2 examples/settle/fonts/archivo-600.woff2
+            cp examples/settle/node_modules/@fontsource/dm-mono/files/dm-mono-latin-400-normal.woff2 examples/settle/fonts/dm-mono-400.woff2
+            cp examples/settle/node_modules/@fontsource/dm-mono/files/dm-mono-latin-500-normal.woff2 examples/settle/fonts/dm-mono-500.woff2
+          fi
+
+          # Updraft (desktop app window)
+          if [ -f examples/updraft/package.json ]; then
+            mkdir -p examples/updraft/fonts
+            cp examples/updraft/node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2 examples/updraft/fonts/barlow-condensed-600.woff2
+            cp examples/updraft/node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2 examples/updraft/fonts/barlow-condensed-700.woff2
+            cp examples/updraft/node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2 examples/updraft/fonts/ibm-plex-sans-400.woff2
+            cp examples/updraft/node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2 examples/updraft/fonts/ibm-plex-sans-600.woff2
+            cp examples/updraft/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2 examples/updraft/fonts/jetbrains-mono-500.woff2
+          fi
+
+          # Wren (mobile app screen)
+          if [ -f examples/wren/package.json ]; then
+            mkdir -p examples/wren/fonts
+            cp examples/wren/node_modules/@fontsource/gabarito/files/gabarito-latin-600-normal.woff2 examples/wren/fonts/gabarito-600.woff2
+            cp examples/wren/node_modules/@fontsource/gabarito/files/gabarito-latin-700-normal.woff2 examples/wren/fonts/gabarito-700.woff2
+            cp examples/wren/node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff2 examples/wren/fonts/atkinson-400.woff2
+            cp examples/wren/node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-normal.woff2 examples/wren/fonts/atkinson-700.woff2
+            cp examples/wren/node_modules/@fontsource/spline-sans-mono/files/spline-sans-mono-latin-500-normal.woff2 examples/wren/fonts/spline-mono-500.woff2
+          fi
+
+      - name: Measure Paper Spoon before and after
+        if: steps.changed.outputs.potluck == 'true'
         working-directory: examples/potluck
         run: |
           npm run verify:before
           npm run verify:after
 
+      - name: Measure round 3 examples
+        run: |
+          for dir in settle updraft wren; do
+            if [ -f "examples/$dir/package.json" ]; then
+              echo "::group::$dir"
+              (cd "examples/$dir" && npm run verify)
+              echo "::endgroup::"
+            fi
+          done
+
       - name: Commit fonts, screenshots and measurements
         run: |
           git config user.name "Teck"
           git config user.email "ftwenty903@gmail.com"
-          git add -A examples/potluck/before/fonts examples/potluck/after/fonts \
-                  examples/potluck/before/measurements.json \
-                  examples/potluck/before/screenshots \
-                  examples/potluck/after/measurements.json \
-                  examples/potluck/designs/001-potluck-landing/review-360.png \
-                  examples/potluck/designs/001-potluck-landing/review-1440.png
+          git add -A examples
+          git reset -q -- examples/potluck/package-lock.json examples/settle/package-lock.json examples/updraft/package-lock.json examples/wren/package-lock.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "test(demo): measure Paper Spoon in Chromium, save screenshots and self-hosted fonts"
+            git commit -m "test(demo): measure examples in Chromium, save screenshots and measurements"
             git push
           fi

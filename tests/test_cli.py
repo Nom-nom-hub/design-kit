@@ -16,9 +16,10 @@ if str(ROOT) not in sys.path:
 from designkit import __version__  # noqa: E402
 from designkit.init import ASSETS, COMMANDS, COMMAND_DESCRIPTIONS, TEMPLATE_FILES  # noqa: E402
 
-SLOP_IDS = [f"S-{n:02d}" for n in range(1, 19)]
+SLOP_IDS = [f"S-{n:02d}" for n in range(1, 25)]
 SECOND_FAMILY_IDS = [f"S-{n:02d}" for n in range(13, 19)]
-BAR_IDS = [f"B-{n:03d}" for n in range(1, 4)]
+THIRD_FAMILY_IDS = [f"S-{n:02d}" for n in range(19, 25)]
+BAR_IDS = [f"B-{n:03d}" for n in range(1, 6)]
 ACCESS_IDS = [f"A-{n:03d}" for n in range(1, 9)]
 
 
@@ -268,6 +269,19 @@ class InstalledAssetTests(unittest.TestCase):
             "what is the one thing you remember?",
             "where does the page show the product doing its job?",
             "what it looks like",
+            "app-screen defaults",
+            "fake or decorative chrome",
+            "dead controls",
+            "rows of big stat cards",
+            "bottom tab bar",
+            "static app mock",
+            "named real reference sites or products",
+            "what is specifically borrowed",
+            "why it fits this product",
+            "clean and modern",
+            "copy pass",
+            "lorem ipsum",
+            "invented number",
         ):
             self.assertIn(phrase, lowered, phrase)
 
@@ -278,7 +292,7 @@ class InstalledAssetTests(unittest.TestCase):
         for rule in SLOP_IDS:
             self.assertIn(f"| {rule} |", constitution)
             self.assertIn(rule, review_template)
-        self.assertIn("`S-01` to `S-18`", review)
+        self.assertIn("`S-01` to `S-24`", review)
         self.assertIn("cite the rule number", review)
         for rule in BAR_IDS:
             self.assertIn(rule, review_template)
@@ -314,11 +328,148 @@ class InstalledAssetTests(unittest.TestCase):
         for rule in ("S-13", "S-14", "S-15", "S-16", "S-17", "S-18"):
             self.assertNotIn("vibes", rows[rule][2].lower())
 
+    def test_third_slop_family_rows_are_checkable(self) -> None:
+        text = (ASSETS / "templates/constitution-template.md").read_text(encoding="utf-8")
+        rows = {}
+        for line in text.splitlines():
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) == 3 and cells[0] in THIRD_FAMILY_IDS:
+                rows[cells[0]] = cells
+        self.assertEqual(sorted(rows), THIRD_FAMILY_IDS)
+        # Each app-screen rule names a concrete signal, not a mood word.
+        signals = {
+            "S-19": ("fake", "[data-titlebar]", "status bar"),
+            "S-20": ("three", "24px", "equal cards"),
+            "S-21": ("dead", 'href="#"', "label"),
+            "S-22": ("empty state", "loading or error state", "n/a: <reason>"),
+            "S-23": ("title bar", "bottom tab bar", "13-16px"),
+            "S-24": ("working control in the first viewport", "changes visible data", "read-only"),
+        }
+        for rule in THIRD_FAMILY_IDS:
+            self.assertIn("MUST NOT", rows[rule][1], rule)
+            looks = rows[rule][2].lower()
+            self.assertGreater(len(looks), 100, rule)
+            for word in signals[rule]:
+                self.assertIn(word, looks, f"{rule} missing signal '{word}'")
+            self.assertNotIn("vibes", looks)
+
+    def test_reference_rule_b004_requires_named_references_with_borrowed_traits(self) -> None:
+        constitution = (ASSETS / "templates/constitution-template.md").read_text(encoding="utf-8")
+        design_cmd = (ASSETS / "commands/design.md").read_text(encoding="utf-8")
+        direction_cmd = (ASSETS / "commands/direction.md").read_text(encoding="utf-8")
+        review_cmd = (ASSETS / "commands/review.md").read_text(encoding="utf-8")
+        analyze_cmd = (ASSETS / "commands/analyze.md").read_text(encoding="utf-8")
+        direction_tpl = (ASSETS / "templates/direction-template.md").read_text(encoding="utf-8")
+        review_tpl = (ASSETS / "templates/review-template.md").read_text(encoding="utf-8")
+        checklist_cmd = (ASSETS / "commands/checklist.md").read_text(encoding="utf-8")
+
+        self.assertIn("`B-004`", constitution)
+        lowered = constitution.lower()
+        for phrase in (
+            "at least two named real reference sites or products",
+            "layout, type, color or motion",
+            "why it fits this product",
+            "clean and modern",
+            "critical fail in `direction` and `review`",
+        ):
+            self.assertIn(phrase, lowered, phrase)
+
+        for text in (design_cmd, direction_cmd, review_cmd, analyze_cmd):
+            self.assertIn("B-004", text)
+            self.assertIn("clean and modern", text.lower())
+        self.assertIn("STOP and send the work back to `design`", direction_cmd)
+        self.assertIn("fewer than TWO named real reference", direction_cmd)
+        self.assertIn("Why it fits this product", direction_cmd)
+        self.assertIn("What is borrowed (layout / type / color / motion)", design_cmd)
+        self.assertIn("Why it fits this product", design_cmd)
+        self.assertIn("Reference check (`B-004`)", review_cmd)
+        self.assertIn("References (`B-004`)", analyze_cmd)
+        self.assertIn("References (B-004)", direction_tpl)
+        self.assertIn("Where it shows (token / layout / selector)", direction_tpl)
+        self.assertIn("References (B-004)", review_tpl)
+        self.assertIn("named real references", checklist_cmd)
+
+    def test_copy_rule_b005_runs_a_copy_pass_in_design_and_review(self) -> None:
+        constitution = (ASSETS / "templates/constitution-template.md").read_text(encoding="utf-8")
+        design_cmd = (ASSETS / "commands/design.md").read_text(encoding="utf-8")
+        review_cmd = (ASSETS / "commands/review.md").read_text(encoding="utf-8")
+        review_tpl = (ASSETS / "templates/review-template.md").read_text(encoding="utf-8")
+        analyze_cmd = (ASSETS / "commands/analyze.md").read_text(encoding="utf-8")
+        design_tpl = (ASSETS / "templates/design-template.md").read_text(encoding="utf-8")
+
+        self.assertIn("`B-005`", constitution)
+        lowered = constitution.lower()
+        for phrase in (
+            "copy pass",
+            "no lorem ipsum",
+            "label names what happens when it is used",
+            "headline names one concrete thing",
+            "invented number",
+            "label that does not match the action",
+            "makes the verdict fail",
+        ):
+            self.assertIn(phrase, lowered, phrase)
+
+        for text in (design_cmd, review_cmd, analyze_cmd, design_tpl):
+            self.assertIn("B-005", text)
+        self.assertIn("Copy pass (`B-005`)", review_cmd)
+        self.assertIn("does the label match the action", review_cmd.lower())
+        self.assertIn("vague", review_cmd.lower())
+        self.assertIn("Copy pass (B-005)", review_tpl)
+        self.assertIn("Every button, tab and menu label names what really happens", review_tpl)
+        self.assertIn("invented numbers", design_cmd.lower())
+        self.assertIn("Copy pass (`B-005`)", analyze_cmd)
+
+    def test_app_screen_rules_cover_chrome_density_controls_and_states(self) -> None:
+        constitution = (ASSETS / "templates/constitution-template.md").read_text(encoding="utf-8")
+        design_cmd = (ASSETS / "commands/design.md").read_text(encoding="utf-8")
+        direction_cmd = (ASSETS / "commands/direction.md").read_text(encoding="utf-8")
+        review_cmd = (ASSETS / "commands/review.md").read_text(encoding="utf-8")
+        analyze_cmd = (ASSETS / "commands/analyze.md").read_text(encoding="utf-8")
+        review_tpl = (ASSETS / "templates/review-template.md").read_text(encoding="utf-8")
+        implement_cmd = (ASSETS / "commands/implement.md").read_text(encoding="utf-8")
+
+        for rule in THIRD_FAMILY_IDS:
+            self.assertIn(f"| {rule} |", constitution)
+            self.assertIn(rule, review_cmd)
+            self.assertIn(rule, review_tpl)
+            self.assertIn(rule, analyze_cmd)
+        for phrase in (
+            "App-screen checks",
+            "App type and chrome",
+            "Density (`S-23`)",
+            "First-viewport working control",
+            "Lists, tables and forms states",
+            "Dead controls",
+            "fake title bar",
+            "static mock",
+        ):
+            self.assertIn(phrase, review_cmd + review_tpl, phrase)
+        for surface in ("landing page", "web app screen", "desktop app window", "mobile app screen"):
+            self.assertIn(surface, design_cmd, surface)
+            self.assertIn(surface, review_cmd, surface)
+        self.assertIn("NO website marketing left rail", direction_cmd)
+        self.assertIn("no marketing left rail", implement_cmd)
+        for phrase in (
+            "workspace body 13-16px",
+            "workspace headings 18-28px",
+            "32-48px",
+            "bottom tab bar",
+            "working minimize/maximize/close",
+        ):
+            self.assertIn(phrase, direction_cmd, phrase)
+        self.assertIn("App screens (`S-19` to `S-24`)", analyze_cmd)
+        self.assertIn("no dead control", implement_cmd)
+
+    def test_cli_version_is_three_oh(self) -> None:
+        self.assertEqual(__version__, "0.3.0")
+
     def test_bar_to_clear_is_a_positive_gate_in_template_and_review(self) -> None:
         constitution = (ASSETS / "templates/constitution-template.md").read_text(encoding="utf-8")
         direction = (ASSETS / "templates/direction-template.md").read_text(encoding="utf-8")
         direction_cmd = (ASSETS / "commands/direction.md").read_text(encoding="utf-8")
         review_cmd = (ASSETS / "commands/review.md").read_text(encoding="utf-8")
+        review_template = (ASSETS / "templates/review-template.md").read_text(encoding="utf-8")
         checklist = (ASSETS / "templates/checklist-template.md").read_text(encoding="utf-8")
         checklist_cmd = (ASSETS / "commands/checklist.md").read_text(encoding="utf-8")
         self.assertIn("## 5. The bar to clear", constitution)
@@ -348,9 +499,19 @@ class InstalledAssetTests(unittest.TestCase):
         # checklist template and command carry the bar questions too.
         self.assertIn("B-001", checklist)
         self.assertIn("B-002", checklist)
+        self.assertIn("B-004", checklist)
+        self.assertIn("B-005", checklist)
         self.assertIn("S-13..S-18", checklist)
-        self.assertIn("repeat the page's one idea", checklist_cmd)
-        self.assertIn("both slop families", checklist_cmd.lower())
+        self.assertIn("S-19..S-24", checklist)
+        self.assertIn("repeat the screen's one idea", checklist_cmd)
+        self.assertIn("all slop families", checklist_cmd.lower())
+        for rule in ("B-004", "B-005"):
+            self.assertIn(rule, constitution)
+            self.assertIn(rule, direction)
+            self.assertIn(rule, direction_cmd)
+            self.assertIn(rule, review_cmd)
+            self.assertIn(rule, review_template)
+            self.assertIn(rule, checklist)
 
     def test_installed_constitution_and_commands_are_updated_together(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -361,12 +522,15 @@ class InstalledAssetTests(unittest.TestCase):
             review = (root / ".claude/commands/designkit.review.md").read_text(encoding="utf-8")
             codex = (root / ".agents/skills/designkit-review/SKILL.md").read_text(encoding="utf-8")
             template = (root / ".designkit/templates/review-template.md").read_text(encoding="utf-8")
-            self.assertIn("| S-18 |", installed)
-            self.assertIn("`B-003`", installed)
-            self.assertIn("`S-01` to `S-18`", review)
+            self.assertIn("| S-24 |", installed)
+            self.assertIn("`B-005`", installed)
+            self.assertIn("`S-01` to `S-24`", review)
+            self.assertIn("Copy pass (`B-005`)", review)
+            self.assertIn("Reference check (`B-004`)", review)
             self.assertIn("What is the one thing you remember?", review)
             self.assertIn("Where does the page show the product doing its job?", codex)
-            self.assertIn("S-18", template)
+            self.assertIn("S-24", template)
+            self.assertIn("B-004", template)
             self.assertIn("bar to clear", installed.lower())
 
     def test_design_and_direction_templates_have_required_parts(self) -> None:
@@ -385,6 +549,11 @@ class InstalledAssetTests(unittest.TestCase):
             "360px",
             "44x44px",
             "200% zoom",
+            "Surface:",
+            "Why it fits this product",
+            "What is borrowed (layout / type / color / motion)",
+            "B-004",
+            "B-005",
         ):
             self.assertIn(piece, design, piece)
 
@@ -395,10 +564,18 @@ class InstalledAssetTests(unittest.TestCase):
             "Named idea (B-001)",
             "The page that ...",
             "S-18",
+            "S-19",
+            "S-24",
+            "B-004",
+            "B-005",
             "focus-visible",
             "disabled",
             "loading",
             "Phone behavior (360px)",
+            "App chrome and working controls",
+            "References (B-004)",
+            "Why it fits this product",
+            "Where it shows (token / layout / selector)",
             "Token map",
         ):
             self.assertIn(piece, direction, piece)
