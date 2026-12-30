@@ -271,7 +271,7 @@ The v0.1 after page (last seen on `main` at commit `131c2e7`, replaced in PR #5)
 | `S-13` | Page `#F6F0E2` / surface `#FFFCF4` / `#EBE0C8` with rust accent `#B0331A` | **FAIL**: warm pair detected (cream surface + rust accent) |
 | `S-14` | Fraunces 700 h1 at 76px at 1440, 0 images, 0 illustrations and 0 UI controls in the first 800px | **FAIL** at 1440 (hit); the h1 was 44px at 360, so it slipped by on phone width only |
 | `S-15` | No product UI anywhere: the recipe box was described in copy only | **FAIL**: no selector where the product does its job |
-| `S-16` | 0 images, 0 illustrations, 0 textures, 0 animated elements, 1 rendered product UI | **FAIL**: words and rules only |
+| `S-16` | 0 images, 0 illustrations, 0 textures, 0 animated elements, 0 rendered product UI | **FAIL**: words and rules only |
 | `S-17` | `section#how.how`: "Three steps, no recipe-box guilt." | **FAIL**: numbered 3-step list as the main proof |
 | `S-18` | `div.plans`: two price cards, "The Box $0" and "Family Table $4/month" | **FAIL**: two plan cards side by side |
 | `B-001` to `B-003` | No named idea sentence; nothing memorable beyond the cream-and-serif mood; no product on screen | **FAIL** |
