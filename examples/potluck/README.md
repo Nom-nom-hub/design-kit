@@ -88,6 +88,19 @@ The workflow `.github/workflows/demo-verify.yml` runs the same two commands in G
 
 Open `before/index.html` or `after/index.html` directly in a browser; both are static and need no server. The after page imports `designs/001-potluck-landing/tokens.css` and its five font files from `after/fonts/`.
 
+## Round 3 regrade (Design Kit v0.3.0)
+
+The Paper Spoon after page stays unchanged as the round 3 **website / landing page** example. Re-graded against the v0.3.0 rules (`S-19` to `S-24`, `B-004`, `B-005`), it fails one new rule and passes the rest:
+
+| Rule | Result | Evidence |
+|------|--------|----------|
+| `B-004` named real references | **FAIL** | `design.md` section 4 lists three real sites with Take / Do not take, but no "Why it fits this product" sentence. `direction.md` section 5 gives "what was taken" with no borrowed-trait label (layout / type / color / motion), no fit reason and no "where it shows" column. Under v0.3.0 the review sends this back to `design` and `direction`. |
+| `B-005` copy pass | Pass | Running page at 360 and 1440, new verifier `copySignals`: lorem 0, placeholder names 0, filler 0, vague control labels 0. Labels match actions: "Start a box" / "Start a recipe box" jump to the box form, "Add to the box" adds a card, the fix chip names its change, cook steps toggle. Headlines name concrete things, and the price note says prices are sample content. |
+| `S-19` to `S-24` | n/a: landing page | No app screen in this example. |
+| `S-01` to `S-18`, `B-001` to `B-003`, measurable checks | Pass | Re-run with the v0.3.0 verifier: overflow none at 360 and 1440, lowest contrast 5.71:1 (0 of 73 fail), taps 0 of 19 (smallest 57x44), 200% zoom pass, console 0, reduced motion 0 elements with motion, `S-01` to `S-18` zero findings. |
+
+The round 2 review in `designs/001-potluck-landing/review.md` stays as the historical record. The v0.3.0 regrade is recorded in the root [CHANGELOG.md](../../CHANGELOG.md#round-2-output-under-the-new-direction-and-copy-rules).
+
 ## Honest notes
 
 - Paper Spoon is fictional and the box demo stores nothing: cards live in memory and reset on reload. Loading is n/a (no network), and the success line says so when the 3-card limit is reached.

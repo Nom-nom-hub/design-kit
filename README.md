@@ -1,8 +1,8 @@
 # Design Kit
 
-**A Spec Kit-style toolkit for frontend design that beats AI slop.** Write the design spec before the code, lock it into tokens, then build and grade the page against real browser measurements.
+**A Spec Kit-style toolkit for frontend design that beats AI slop.** Write the design spec before the code, lock it into tokens, then build and grade the page or app screen against real browser measurements.
 
-Design Kit copies the machine of [GitHub Spec Kit](https://github.com/github/spec-kit) and swaps the software spec for a design spec. One small CLI drops templates, a folder helper and nine agent commands into your repo. The commands walk one page at a time from a written brief to exact tokens to code, and end with a review that fails on two families of concrete slop rules and a positive bar to clear: one named idea, and the product shown doing its job.
+Design Kit copies the machine of [GitHub Spec Kit](https://github.com/github/spec-kit) and swaps the software spec for a design spec. One small CLI drops templates, a folder helper and nine agent commands into your repo. The commands walk one page or app screen at a time from a written brief to exact tokens to code, and end with a review that fails on **three families of concrete slop rules** (`S-01` to `S-24`) and a positive bar to clear: one named idea, the product shown doing its job, two named real references, and a real copy pass.
 
 Python standard library only. No runtime dependencies. MIT license. Works with Claude Code, Cursor and Codex.
 
@@ -16,7 +16,7 @@ Implementation never starts without `direction.md` and `tokens.css`. If the revi
 
 ## Install
 
-v0.2 is not on PyPI yet. Install from the repo:
+v0.3.0 is not on PyPI yet. Install from the repo:
 
 ```sh
 git clone https://github.com/Nom-nom-hub/design-kit.git
@@ -35,7 +35,7 @@ designkit init my-app --agent all     # Claude Code + Cursor + Codex
 
 `designkit init` creates:
 
-- `.designkit/memory/constitution.md` (a draft to fill in) and `.designkit/templates/` (constitution, design, direction, tasks, checklist, review, starter `tokens.css`).
+- `.designkit/memory/constitution.md` (a v0.3.0 draft to fill in) and `.designkit/templates/` (constitution, design, direction, tasks, checklist, review, starter `tokens.css`).
 - `.designkit/scripts/new_design.py`, which makes the next `designs/NNN-slug/` folder with `design.md` from the template and prints its path.
 - The nine command files for the chosen agent:
 
@@ -63,15 +63,15 @@ Every command file states what it reads, what it writes, hard rules and "Done Wh
 
 | Command | What it reads | What it writes |
 | --- | --- | --- |
-| `constitution` | `.designkit/memory/constitution.md`, the constitution template, real project facts, owner answers | `.designkit/memory/constitution.md` (versioned: semantic version, ratified date, last amended date) |
-| `design` | ratified constitution, design template, owner brief, 2-3 real reference sites | `designs/NNN-slug/design.md` (IDs `VR-###`, `CP-###`, `IX-###`, `ST-###`, priorities P1-P3, measurable checks) |
+| `constitution` | `.designkit/memory/constitution.md`, the constitution template, real project facts, owner answers | `.designkit/memory/constitution.md` (versioned: semantic version, ratified date, last amended date; floors `A-001` to `A-008`, bar `B-001` to `B-005`, slop list `S-01` to `S-24`) |
+| `design` | ratified constitution, design template, owner brief, 2-3 named real reference sites or products | `designs/NNN-slug/design.md` (surface, named references with borrowed trait and fit reason, real copy, IDs `VR-###`, `CP-###`, `IX-###`, `ST-###`, priorities P1-P3, measurable checks) |
 | `clarify` | `design.md`, constitution, earlier answers | `design.md` only: answers in place plus a Clarifications log (up to 5 questions, one at a time) |
-| `direction` | ratified constitution, clarified `design.md`, direction template and token starter | `designs/NNN-slug/direction.md` and `designs/NNN-slug/tokens.css` (named idea sentence, exact values, all component states, constitution check gate) |
-| `tasks` | `design.md`, `direction.md`, `tokens.css`, constitution, tasks template | `designs/NNN-slug/tasks.md` (priority order, `[P]` markers, requirement IDs, coverage table) |
-| `analyze` | constitution, `design.md`, `direction.md`, `tokens.css`, `tasks.md`, optional `checklist.md` | Nothing. Strictly read-only: prints a CRITICAL / HIGH / MEDIUM / LOW report |
-| `checklist` | `design.md`, `direction.md`, `tokens.css`, `tasks.md`, constitution, checklist template | `designs/NNN-slug/checklist.md` (yes/no owner questions, each traced to an ID) |
-| `implement` | constitution, `design.md`, `direction.md`, `tokens.css`, `tasks.md`, `checklist.md` | App files, built from `tokens.css` only; ticks `tasks.md` phase by phase |
-| `review` | constitution, the design folder files, review template, the running page | `review.md` (bar-to-clear answers, measured checks, slop table, findings) and `review-360.png` + `review-1440.png`; on FAIL, fixes and a full re-review |
+| `direction` | ratified constitution, clarified `design.md`, direction template and token starter, the named references | `designs/NNN-slug/direction.md` and `designs/NNN-slug/tokens.css` (named idea, B-004 reference table, app chrome and working controls, exact values, all component states, gate over every rule) |
+| `tasks` | `design.md`, `direction.md`, `tokens.css`, constitution, tasks template | `designs/NNN-slug/tasks.md` (priority order, `[P]` markers, requirement IDs, working-control and state tasks, coverage table) |
+| `analyze` | constitution, `design.md`, `direction.md`, `tokens.css`, `tasks.md`, optional `checklist.md` | Nothing. Strictly read-only: prints a CRITICAL / HIGH / MEDIUM / LOW report across eight areas: coverage, drift, constitution, references, copy pass, app screens, vague words, states and contrast |
+| `checklist` | `design.md`, `direction.md`, `tokens.css`, `tasks.md`, constitution, checklist template | `designs/NNN-slug/checklist.md` (25 yes/no owner questions, each traced to an ID, incl. references, copy pass and app controls) |
+| `implement` | constitution, `design.md`, `direction.md`, `tokens.css`, `tasks.md`, `checklist.md` | App files, built from `tokens.css` only; ticks `tasks.md` phase by phase; every control works, no dead controls, chrome fits the surface |
+| `review` | constitution, the design folder files, review template, the running page or app | `review.md` (bar answers, reference check, copy pass, measured checks, app checks, slop `S-01` to `S-24`, findings) and `review-360.png` + `review-1440.png`; on FAIL, fixes and a full re-review |
 
 ## What `init` puts in your repo
 
@@ -105,7 +105,7 @@ my-app/
 
 ## The slop list
 
-The slop rules live in the constitution template as `S-01` to `S-18`: concrete MUST NOT rules in two families, each with a short "What it looks like" line so an agent can spot it. The `review` command cites the rule numbers, and any hit is CRITICAL.
+The slop rules live in the constitution template as `S-01` to `S-24`: concrete MUST NOT rules in three families, each with a short "What it looks like" line so an agent can spot it. The `review` command cites the rule numbers, and any hit is CRITICAL.
 
 **Family 1, the loud AI defaults (`S-01` to `S-12`):**
 
@@ -124,7 +124,7 @@ The slop rules live in the constitution template as `S-01` to `S-18`: concrete M
 | `S-11` | The default Tailwind indigo/violet + slate palette, unchanged |
 | `S-12` | A pill badge eyebrow above the title |
 
-**Family 2, the "tasteful" defaults (`S-13` to `S-18`):** what a page lands on when it dodges family 1 and has no idea of its own. This is the family that the v0.1 Paper Spoon after page tripped: it passed `S-01` to `S-12` with 0 findings and still failed every rule below (see the [changelog](CHANGELOG.md)).
+**Family 2, the "tasteful" defaults (`S-13` to `S-18`):** what a page lands on when it dodges family 1 and has no idea of its own. This is the family that the v0.1 Paper Spoon after page tripped: it passed `S-01` to `S-12` with 0 findings and still failed every rule below (see the [changelog](CHANGELOG.md#v01-output-now-fails-under-the-expanded-slop-list)).
 
 | Rule | Must not ship | What it looks like |
 | --- | --- | --- |
@@ -135,21 +135,126 @@ The slop rules live in the constitution template as `S-01` to `S-18`: concrete M
 | `S-17` | A numbered 1-2-3 "how it works" list as the main proof | "How it works" / "Three steps" section with exactly 3 numbered plain items and no product UI inside |
 | `S-18` | Two pricing cards side by side as the pricing section | Exactly 2 plan cards in one row, each with a price, a short list and its own button |
 
+**Family 3, the app-screen defaults (`S-19` to `S-24`):** what an "app" looks like when it is a static mock, a landing page in a window frame, or a dashboard of number cards. New in v0.3.
+
+| Rule | Must not ship | What it looks like |
+| --- | --- | --- |
+| `S-19` | Fake or decorative chrome | A web page or mobile app with a fake browser bar, fake window title bar, fake traffic-light dots, fake address bar or fake device status bar. Only a desktop app gets window chrome, and it must be real |
+| `S-20` | Rows of big stat cards as the dashboard | 3 or more equal cards in one row, each with a big number (24px+) and a label, as the first or main content of an app screen |
+| `S-21` | Dead controls | Any visible button, link, tab, toggle, menu item or icon button that does nothing when used: `href="#"`, a click with no visible change, a "coming soon" control, a disabled primary button hiding a missing feature |
+| `S-22` | A list, table or form without its states | No designed empty state (one that teaches the first step), no loading or error state where a real wait or request can occur, or a form with no inline error, busy state or success outcome |
+| `S-23` | Marketing chrome or density inside an app screen | Hero, marketing footer, landing-page gaps, centered pitch or feature cards in the workspace; body outside 13-16px, workspace headings over 28px, h1 over 40px, desktop table rows outside 32-48px; chrome that does not fit the type (desktop needs a real title bar, working window controls and a menu bar; mobile needs a bottom tab bar with 44px+ targets; no website left rail in a desktop app) |
+| `S-24` | A static app mock | An app screen you can only look at, with no working control in the first viewport that changes visible data or state |
+
 ## The bar to clear
 
-The slop list says what a page must not look like. The constitution also carries a positive gate, `B-001` to `B-003`:
+The slop list says what a screen must not look like. The constitution also carries a positive gate, `B-001` to `B-005`:
 
-- `B-001`: every screen has ONE named idea, written in `direction.md` section 1 as one sentence a stranger could repeat: "The page that ...".
-- `B-002`: the screen shows the product doing its job, with a rendered UI, product output or live demo in the first viewport (or right after the copy on phone).
+- `B-001`: every screen has ONE named idea, written in `direction.md` section 1 as one sentence a stranger could repeat: "The page that ..." for a landing page, or "The app that ..." / "The screen that ..." for an app screen.
+- `B-002`: the screen shows the product doing its job, with a rendered UI, product output or live demo in the first viewport (or right after the copy on phone). On an app screen, the working app itself is the product; a picture of it is not.
 - `B-003`: `review.md` answers two questions with visible evidence: "What is the one thing you remember?" and "Where does the page show the product doing its job?". An empty answer, a restatement of the brief, or a mood word alone ("clean", "warm", "modern", "editorial", ...) is a CRITICAL fail.
+- `B-004`: **named real references.** `design.md` and `direction.md` cite at least TWO named real reference sites or products. Each one gives the name and a working URL or exact product, what is specifically borrowed (layout, type, color or motion, with the exact trait), and why it fits this product. Generic or unnamed references ("clean and modern", "SaaS dashboards", "Dribbble inspiration", "Apple-like"), a missing borrowed trait or a missing fit reason is a CRITICAL fail in `direction` and `review`. The review checks that each borrowed trait shows on the running screen.
+- `B-005`: **copy pass.** Every visible word is real copy: no lorem ipsum, no filler, no placeholder names ("Acme", "John Doe", "Item 1") unless the product sells templates, no "coming soon". Every button, tab and menu label names what happens when it is used ("Add invoice", "Move to airborne"), never a vague "Submit", "Continue", "Get started" or "Learn more". Every headline names one concrete thing. Every number, price, count and claim is true, computed from the data on screen, or marked sample. A copy finding is a review failure: CRITICAL for filler, a label that does not match the action, or an invented number; HIGH for a vague label.
 
 A page that is only safe, warm and well-spaced fails this gate even when it passes every slop rule.
 
-The constitution also sets accessibility floors (`A-001` to `A-008`): 4.5:1 body contrast, 3:1 large text, 44x44px tap targets, no sideways scroll at 360px, readable at 200% zoom, visible focus, no meaning by color alone.
+The constitution also sets accessibility floors (`A-001` to `A-008`): 4.5:1 body contrast, 3:1 large text, 44x44px tap targets, no sideways scroll at 360px, readable at 200% zoom, visible focus, no meaning by color alone, one `h1` and landmarks, reduced motion, and designed empty/error/loading/disabled states.
 
-## Demo: Paper Spoon, before and after
+## Examples: one for each app type
 
-[`examples/potluck`](examples/potluck/README.md) is one small static landing page (no build step) for **Paper Spoon**, a fictional family recipe box. The "before" page is a deliberately sloppy AI-style landing page. The "after" page is the same product built through the whole flow, now in its round 2 form: the **index-card workbench**.
+Four examples under [`examples/`](examples). Each one is a full run of the flow with its own folder: `design.md`, `direction.md` (with named references), `tokens.css`, `tasks.md`, `checklist.md`, `analyze-report.md`, `review.md`, a ratified constitution, and real Chromium measurements and screenshots at 360 and 1440. All four are fictional demo products; sample data lives in memory and resets on reload.
+
+| App type | Example | Page path to host | Named idea |
+| --- | --- | --- | --- |
+| Website / landing page | Paper Spoon (round 2) | `examples/potluck/after/index.html` | The page that puts the stained handwritten card next to the typewritten recipe and lets you tap the word the scan got wrong before you start cooking. |
+| Web app screen | [Settle](examples/settle/README.md) | `examples/settle/index.html` | The app that turns a studio's invoice inbox into one ledger line per bill, with a single Approve click that stamps it and moves the running total. |
+| Desktop app window | [Updraft](examples/updraft/README.md) | `examples/updraft/index.html` | The desktop app that puts the gliding club's launch queue on colour-coded paper flight strips and moves each strip across four bays with one click. |
+| Mobile app screen | [Wren](examples/wren/README.md) | `examples/wren/index.html` | The phone bird log that turns a sighting into three taps and stamps each species onto a hand-drawn life list. |
+
+To host one, copy its folder (the page needs `styles.css`, `app.js`, `fonts/` and `designs/001-.../tokens.css` beside it). Nothing loads from the network.
+
+### Web app screen: Settle (invoice approval desk)
+
+A working invoice desk for a fictional six-person design studio. Mint ledger palette (cool mint page, deep pine top bar, lime Approve action), Bricolage Grotesque + Archivo + DM Mono, 106 tokens, 47 requirement IDs, 0 slop findings.
+
+![Settle invoice desk at 1440px](examples/settle/designs/001-invoice-desk/review-1440.png)
+
+- **One ledger line per bill:** five sample invoices; status tag, supplier, invoice number, category, due date, amount, and the action buttons. The "4 to approve · £2,940.40 waiting" line is computed from the rows.
+- **Approve invoice** turns the row to Approved and stamps a rotated APPROVED mark over it while counts and total update; **Put on hold**, **Return to inbox** and **Reopen invoice** are real moves.
+- **States:** On hold filter starts empty (designed empty state + illustration), no-match search has its own empty state, **Sync inbox** shows 3 skeleton rows for 700ms then a status line, **Log an invoice** has inline errors, duplicate check, "Saving…" busy state and success line, and **Import a supplier list** adds valid rows while a bad line raises a list-level error banner naming the line.
+- **Working controls:** 19 of 19 swept controls change the screen; 0 dead.
+- **References (`B-004`):** Xero (one-line invoice ledger rows, right-aligned amounts, plain status labels, running total beside the list), Wise (deep forest + bright lime action on white), Things 3 for Mac (compact rows, one title, one clear action).
+
+Measured in real Chromium 161.0.8219.4 (`examples/settle/designs/001-invoice-desk/measurements.json`):
+
+| Check | 360px | 1440px |
+| --- | --- | --- |
+| Horizontal overflow | none (360 vs 360) | none (1440 vs 1440) |
+| Text contrast, lowest | 5.11:1, 0 of 69 fail (+4 placeholders) | 5.11:1, 0 of 69 fail |
+| Tap targets under 44x44 | 0 of 24, smallest 59x44 | 0 of 24, smallest 59x44 |
+| 200% zoom at 1440 | n/a | pass (layout 720, 0 clipped, 0 off-screen) |
+| Console errors / reduced motion | 0 / pass (0 moving) | 0 / pass |
+| Screenshots | 360x2278 | 1440x1010 |
+
+Review: **PASS**, 0 critical / high / medium / low. Full flow docs in [`examples/settle/designs/001-invoice-desk/`](examples/settle/designs/001-invoice-desk/).
+
+### Desktop app window: Updraft (gliding club launch queue)
+
+A real desktop window on a dark slate desk: title bar, working window controls, menu bar, toolbar, log-a-launch form, four strip bays and a status bar. There is no website left rail. Cool slate palette, colour-coded paper strips that change colour by bay (white Waiting, butter Grid, sky Airborne, mint Landed), Barlow Condensed + IBM Plex Sans + JetBrains Mono, 115 tokens, 61 requirement IDs, 0 slop findings.
+
+![Updraft launch queue desktop window at 1440px](examples/updraft/designs/001-launch-queue/review-1440.png)
+
+- **Real window chrome:** **Minimize window** collapses the window to a desk bar with **Restore window**; **Maximize window** fills the desk; **Close window** shows a "Window closed." panel with **Reopen Updraft**. The File / Edit / View / Help menus all do something (log a flight, sync, undo last move, clear search, view filters, About dialog with a self-made glider drawing).
+- **Flight strips:** Waiting → Grid → Airborne → Landed → filed, one button naming the next step ("Move to grid", "Launch", "Land", "File strip"). Each move changes the strip's paper colour, bay counts, status line and focus; **Undo last move** restores it.
+- **States:** Airborne starts empty with a self-made glider-and-tow-line illustration, Landed can be emptied by filing both strips, search no-match has a designed empty state, **Sync tower log** shows 12 skeleton strips for 720ms, the form has inline errors, "Adding…" busy state and success line.
+- **Working controls:** 33 of 33 enabled controls and menu items change the screen; 0 dead.
+- **References (`B-004`):** Transmit 5 for Mac (real title bar, toolbar and bottom status bar with compact rows), Flightradar24 (colour-coded flight tags over a dark slate surface, callsign and time on each tag), Things 3 for Mac (compact single-line rows and one clear action per row).
+
+Measured in real Chromium 161.0.8219.4 (`examples/updraft/designs/001-launch-queue/measurements.json`):
+
+| Check | 360px | 1440px |
+| --- | --- | --- |
+| Horizontal overflow | none (360 vs 360) | none (1440 vs 1440) |
+| Text contrast, lowest | 5.55:1, 0 of 78 fail (+4 placeholders) | 5.55:1, 0 of 79 fail |
+| Tap targets under 44x44 | 0 of 29, smallest 44x44 | 0 of 29, smallest 44x44 |
+| 200% zoom at 1440 | n/a | pass (layout 720, 0 clipped, 0 off-screen) |
+| Console errors / reduced motion | 0 / pass (0 moving) | 0 / pass |
+| Chrome signals | titlebar 1, window controls 3, menubar 1, fake chrome 0 | same |
+| Screenshots | 360x1932 | 1440x800 |
+
+Review: **PASS**, 0 critical / high / medium / low. Full flow docs in [`examples/updraft/designs/001-launch-queue/`](examples/updraft/designs/001-launch-queue/).
+
+### Mobile app screen: Wren (phone bird log)
+
+A phone-first bird log at 360px, shown as a centred 390px app column on a mist-teal stage at desktop. Pine ink, kingfisher teal, marigold action, Gabarito + Atkinson Hyperlegible + Spline Sans Mono, hand-drawn wren, habitat stamps, sketch map and feather-and-binoculars empty state (all self-made SVG), 104 tokens, 0 slop findings.
+
+![Wren phone bird log at 1440px](examples/wren/designs/001-bird-log/review-1440.png)
+
+- **Today:** computed count line ("3 sightings · 6 birds logged today"), a field memo with a hand-drawn wren, **Log a sighting**, and three field cards. Each card has a habitat stamp, a count tag and **Add one more**, which adds one bird, updates the counts and shows a toast.
+- **Three-tap log form:** Species, Count stepper (44x44 minus/plus, minus disabled at 1), Place; empty species shows "Name the bird you saw, for example “Wren”."; **Save sighting** shows "Saving…" for 500ms, then adds the card at the top or merges the same species and place today.
+- **Life list:** first open shows three skeleton cards for 650ms; filters All / Garden / Water / Wood / Rare; **Rare** shows the designed empty state with **Show all species**.
+- **Places:** a self-made sketch map and three place cards with computed totals; **Log from here** switches to Today with the form open and the place preset.
+- **Bottom tab bar:** Today / Life list / Places, 64px tall, 44px+ targets, marigold active rule, focus moved to the new panel heading.
+- **Working controls:** 21 of 21 controls change the screen; 0 dead.
+- **References (`B-004`):** eBird (species checklist rows pairing name, count, place and time), AllTrails (forest green + sunshine yellow on clean white, small stat tags), Things 3 for iPhone (bottom tab bar with a large primary add action and short press/stamp feedback).
+
+Measured in real Chromium 161.0.8219.4 (`examples/wren/designs/001-bird-log/measurements.json`):
+
+| Check | 360px | 1440px |
+| --- | --- | --- |
+| Horizontal overflow | none (360 vs 360) | none (1440 vs 1440) |
+| Text contrast, lowest | 5.71:1, 0 of 27 fail | 5.71:1, 0 of 27 fail |
+| Tap targets under 44x44 (visible on load) | 0 of 8, smallest 111x44 | 0 of 8, smallest 111x44 |
+| 200% zoom at 1440 | n/a | pass (layout 720, 0 clipped, 0 off-screen) |
+| Console errors / reduced motion | 0 / pass (0 moving) | 0 / pass |
+| Bottom nav | 1 (`nav.tabbar`, 3 items) | same |
+| Screenshots | 360x800 + 5 state shots at 360 | 1440x800 |
+
+Review: **PASS**, 0 critical / high / medium / low. Full flow docs in [`examples/wren/designs/001-bird-log/`](examples/wren/designs/001-bird-log/).
+
+### Website / landing page: Paper Spoon, before and after
+
+[`examples/potluck`](examples/potluck/README.md) is the round 2 website example: one static landing page (no build step) for **Paper Spoon**, a fictional family recipe box. The "before" page is a deliberately sloppy AI-style landing page. The "after" page is the same product built through the whole flow, in its round 2 form: the **index-card workbench**.
 
 | Before (sloppy) | After (Design Kit flow, round 2) |
 | --- | --- |
@@ -182,15 +287,17 @@ Measured in real Chromium 161.0.8219.4 (`examples/potluck/after/measurements.jso
 
 - Before review: **FAIL** (19 critical, 3 high), every finding citing a rule in [before/review.md](examples/potluck/before/review.md).
 - After review: **PASS** (0 critical, 0 high, 0 medium, 0 low, 0 slop findings under `S-01` to `S-18`, both bar questions answered) in [review.md](examples/potluck/designs/001-potluck-landing/review.md).
-- Honesty: the v0.1 after page (cream `#F6F0E2` + rust `#B0331A`, Fraunces hero, all text, 1-2-3 steps, two price cards) passed the old gate and now fails `S-13` to `S-18` and `B-001` to `B-003`. Its regrade table is in the [changelog](CHANGELOG.md#v01-output-now-fails-under-the-expanded-slop-list), and the page itself stays in git history at `131c2e7`.
+- **Under v0.3.0:** Paper Spoon stays unchanged as the website example. Re-graded with the new rules it **fails `B-004`** (its references have no fit-reason sentence and no borrowed-trait / where-it-shows columns) and passes the copy pass `B-005` and everything else; `S-19` to `S-24` are n/a for a landing page. The regrade table is in the [changelog](CHANGELOG.md#round-2-output-under-the-new-direction-and-copy-rules) and in the [potluck README](examples/potluck/README.md#round-3-regrade-design-kit-v030).
+- The v0.1 after page (cream `#F6F0E2` + rust `#B0331A`, Fraunces hero, all text, 1-2-3 steps, two price cards) passed the old gate and now fails `S-13` to `S-18` and `B-001` to `B-003`. Its regrade table is in the [changelog](CHANGELOG.md#v01-output-now-fails-under-the-expanded-slop-list), and the page itself stays in git history at `131c2e7`.
 
 ## Status
 
-v0.2.0. Honest notes:
+v0.3.0. Honest notes:
 
-- What is tested: the CLI and installed files (27 unit tests, `python3 -m unittest discover -s tests` from a clone: clean-folder init, every `--agent` value, `--all`, overwrite refusal, helper numbering, both slop families and the bar-to-clear rules in the templates and commands), and the demo (measured in real Chromium by `verify.mjs`, both locally and in GitHub Actions).
-- What is not tested: the nine commands have been run on the Paper Spoon demo only. They are untested in real third-party projects, and the demo's flow files and reviews were written in a walkthrough by the owner, not by an independent user.
-- Not in v0.2: a Design Kit website, editor extensions, a hook system, a web UI, and a PyPI release.
+- What is tested: the CLI and installed files (32 unit tests, `python3 -m unittest discover -s tests` from a clone: clean-folder init, every `--agent` value, `--all`, overwrite refusal, helper numbering, all three slop families `S-01` to `S-24`, the bar `B-001` to `B-005`, the `B-004` reference gate and the `B-005` copy pass in the templates and commands), and the four examples (measured in real Chromium by `verify.mjs` / `examples/verify-app.mjs`, locally and in GitHub Actions).
+- What is not tested: the nine commands have been run on the Paper Spoon demo and the three round 3 examples only. They are untested in real third-party projects, and the example flow files, checklist answers and reviews were written in a walkthrough by the owner, not by an independent user. The examples are fictional products: their sample data lives in memory, and the loading waits are local simulations (no network calls).
+- `gh-pages` was not touched in any round. Hosted copies are updated by the owner.
+- Not in v0.3: a Design Kit website, editor extensions, a hook system, a web UI, and a PyPI release.
 
 ## License
 

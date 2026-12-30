@@ -2,6 +2,134 @@
 
 All notable changes to Design Kit. Dates are 2026-12-29 unless noted.
 
+## v0.3.0 - Round 3: app-screen rules, named references, copy pass, and three new examples
+
+### Why
+
+Round 2 passed the owner's bar ("looks good now"), but the kit only knew landing pages. It had no rules for real app UI, let references stay vague, never checked the copy, and had no worked example of a web app, desktop app or mobile app. Round 3 adds those rules to the kit and one measured example for each app type.
+
+### Kit (PR #7)
+
+- Constitution template: new slop family 3, `S-19` to `S-24`, in the same format as the earlier families, each with a "What it looks like" line and checkable thresholds:
+  - `S-19` fake or decorative chrome (fake browser bar, fake window title bar or traffic lights, fake address bar, fake phone status bar); only a desktop app gets window chrome, and it must be real.
+  - `S-20` rows of big stat cards as the dashboard (3 or more equal cards in one row, each with a 24px+ number, first or main content).
+  - `S-21` dead controls (`href="#"`, a click with no visible change, "coming soon", a disabled primary button hiding a missing feature).
+  - `S-22` a list, table or form without its designed states (empty state that teaches the first step, loading, error, form inline error, busy state, success outcome).
+  - `S-23` marketing chrome or density inside an app screen, or chrome that does not fit the type (hero, marketing footer, landing gaps, centered pitch, feature cards; body outside 13-16px, workspace headings over 28px, h1 over 40px, desktop table rows outside 32-48px; desktop needs a real title bar, working window controls and a menu bar; mobile needs a bottom tab bar with 44px+ targets; no website left rail in a desktop app).
+  - `S-24` static app mock (no working control in the first viewport that changes visible data or state).
+- New bar rule `B-004` named real references: `design.md` and `direction.md` must cite at least two named real reference sites or products, each with a working URL or exact product, the borrowed trait (layout, type, color or motion) and why it fits this product. Generic or unnamed references ("clean and modern", "SaaS dashboards", "Dribbble"), a missing borrowed trait or a missing fit reason is a CRITICAL fail in `direction` and `review`; the review checks that each borrowed trait shows on the running screen.
+- New bar rule `B-005` copy pass: no lorem ipsum, filler, placeholder names or "coming soon"; every button, tab and menu label names what happens; every headline names one concrete thing; every number, price, count and claim is true, computed or marked sample. A copy finding is a review failure: CRITICAL for filler, a label that does not match its action, or an invented number; HIGH for a vague label.
+- Commands updated:
+  - `design`: records the surface, 2-3 named references with borrowed trait and fit reason, real copy, and copy, interaction and state IDs (`CP-###`, `IX-###`, `ST-###`).
+  - `direction`: B-004 reference table, app chrome that fits the type, working controls, all states, and the gate over `S-01` to `S-24` and `B-001` to `B-005`.
+  - `analyze`: new reference, copy pass and app-screen areas (eight areas total), still read-only.
+  - `checklist`: owner questions for references, copy and app controls.
+  - `review`: named-reference check, copy pass, app-screen checks; a copy finding fails the review.
+  - `constitution`, `implement`, `tasks`: v0.3.0 draft, app-screen defaults (12 app defaults in the template), working-control and state tasks, no dead controls, chrome fits the surface.
+- CLI version 0.3.0; 32 unit tests cover all three slop families, `B-004`, `B-005`, the app-screen rules in the templates and commands, and the installed files.
+
+### Shared app tooling
+
+- `examples/verify-app.mjs` extends the Potluck verifier: same measurable checks (overflow at 360 and 1440, contrast, tap targets, 200% zoom, console, reduced motion) plus app signals (`appType`, real chrome, `fakeChrome`, `missingWindowChrome`, `statCardRows`, `placeholderLinks`, `missingAnchorTargets`, bottom navs, density) and copy signals (`loremHits`, `placeholderNameHits`, `vagueControls`, control labels, headlines). It waits out infinite entrance animations before measuring, and `--interactions <module>` runs an example's own `checkInteractions(page)` at 360.
+- Each new example carries an identical copy as `verify.mjs` and its own `interactions.mjs` for its flows. Each run overwrites `designs/001-.../measurements.json` and `review-360.png` / `review-1440.png`.
+- `.github/workflows/demo-verify.yml` now triggers on `examples/**` and on the workflow file, guarded with existence checks so it still runs while the examples are on separate branches. It installs dependencies, copies the self-hosted Fontsource woff2 files, measures Potluck before and after plus each new example, and commits fonts, measurements and screenshots as Teck.
+
+### Web app screen: Settle (PR #8)
+
+- `examples/settle`: Settle, a fictional invoice desk for Fieldnote Studio, `designs/001-invoice-desk/`. Mint ledger palette (cool mint page, deep pine top bar, lime Approve action), Bricolage Grotesque + Archivo + DM Mono, 106 tokens all used, 0 raw hex, 47 requirement IDs, 18 tasks, 25 of 25 checklist answers Yes, analyze report with 0 findings.
+- Named idea: *the app that turns a studio's invoice inbox into one ledger line per bill, with a single Approve click that stamps it and moves the running total.*
+- References (`B-004`): Xero, Wise, Things 3 for Mac, each with borrowed trait, fit reason and where it shows.
+- Working product: five sample invoices in one ledger list with computed counts and total; Approve stamps the row, Hold / Return / Reopen move it; filters, search, Log an invoice form with inline errors, duplicate check and busy state, Import a supplier list with a list-level error for a bad line, Sync inbox skeletons, and designed empty states (On hold filter, no-match search).
+- Review: PASS, 0 critical / high / medium / low, all 24 slop rules pass, `B-001` to `B-005` pass, 25 of 25 checklist answers Yes.
+
+Measured in real Chromium 161.0.8219.4 (`examples/settle/designs/001-invoice-desk/measurements.json`):
+
+| Check | Result |
+|-------|--------|
+| Horizontal overflow at 360 / 1440 | none (360 vs 360, 1440 vs 1440) |
+| Text contrast | lowest 5.11:1; 0 failures of 69 text nodes at both widths, plus 4 placeholders |
+| Tap targets at 360 | 0 of 24 fail; smallest 59x44 |
+| 200% zoom at 1440 | pass: layout 720px, `scrollWidth` 1440, 0 clipped, 0 off-screen |
+| Console errors | 0 at both widths |
+| App signals | `web-app`, `fakeChrome` 0, `statCardRows` 0, dead links 0, missing anchors 0 |
+| Density | 1440: h1 30px, median body 13px, invoice rows 62px; 360: rows 164.2px stacked |
+| Copy signals | lorem 0, placeholder names 0, vague labels 0 |
+| Working controls | interactions: 12 of 12 checks pass, 19 swept controls all change the screen, 0 dead |
+| Reduced motion | pass (0 elements with motion) |
+| Slop findings, S-01 to S-24 | 0 |
+| Screenshots | 360x2278, 1440x1010 |
+
+### Desktop app window: Updraft (PR #9)
+
+- `examples/updraft`: Updraft, the fictional Kinross Gliding Club launch queue, `designs/001-launch-queue/`. Real desktop window on a dark slate desk: 48px title bar, three working window controls, menu bar, toolbar, log-a-launch form, four colour-coded strip bays and a status bar; no website left rail. Barlow Condensed + IBM Plex Sans + JetBrains Mono, 115 tokens all used, 61 requirement IDs, 20 tasks, 25 of 25 checklist answers Yes, analyze report with 0 findings.
+- Named idea: *the desktop app that puts the gliding club's launch queue on colour-coded paper flight strips and moves each strip across four bays with one click.*
+- References (`B-004`): Transmit 5 for Mac, Flightradar24, Things 3 for Mac, each with borrowed trait, fit reason and where it shows.
+- Working product: strips move Waiting -> Grid -> Airborne -> Landed -> filed by one button naming the next step ("Move to grid", "Launch", "Land", "File strip"); colour, counts, status line and focus follow. Minimize collapses to a desk bar, Maximize fills the desk, Close shows a "Window closed." panel with Reopen; all 10 enabled menu items work (log a flight, sync, undo last move, clear search, view filters, About dialog); Undo is disabled until the first move. Airborne starts empty with a self-made glider drawing; Landed can be emptied by filing; search no-match state; Sync tower log skeletons; form inline errors, busy state and success line.
+- Review: PASS, 0 critical / high / medium / low, all 24 slop rules pass, `B-001` to `B-005` pass, 25 of 25 checklist answers Yes.
+
+Measured in real Chromium 161.0.8219.4 (`examples/updraft/designs/001-launch-queue/measurements.json`):
+
+| Check | Result |
+|-------|--------|
+| Horizontal overflow at 360 / 1440 | none (360 vs 360, 1440 vs 1440) |
+| Text contrast | lowest 5.55:1; 0 failures of 78 (360) and 79 (1440), plus 4 placeholders |
+| Tap targets at 360 | 0 of 29 fail; smallest 44x44 |
+| 200% zoom at 1440 | pass: layout 720px, `scrollWidth` 1440, 0 clipped, 0 off-screen |
+| Console errors | 0 at both widths |
+| App and chrome signals | `desktop-app`: titlebar 1, window controls 3, menubar 1; `fakeChrome` 0, `missingWindowChrome` empty, `statCardRows` 0 |
+| Density | h1 24px at 360 / 30px at 1440, median body 13px, controls and menu rows 44px |
+| Copy signals | lorem 0, placeholder names 0, vague labels 0 |
+| Working controls | interactions: 14 of 14 checks pass, 33 of 33 enabled controls and menu items change the screen, 0 dead |
+| Reduced motion | pass (0 elements with motion) |
+| Slop findings, S-01 to S-24 | 0 |
+| Screenshots | 360x1932, 1440x800 |
+
+### Mobile app screen: Wren (PR #10)
+
+- `examples/wren`: Wren, a fictional phone bird log, `designs/001-bird-log/`. Phone-first layout at 360px, centred 390px app column on a mist-teal stage at desktop; pine ink, kingfisher teal, marigold action; Gabarito + Atkinson Hyperlegible + Spline Sans Mono; 104 tokens all used, 0 raw hex, 53 requirement IDs, 12 tasks, 25 of 25 checklist answers Yes, analyze report with 0 findings.
+- Named idea: *the phone bird log that turns a sighting into three taps and stamps each species onto a hand-drawn life list.*
+- References (`B-004`): eBird, AllTrails, Things 3 for iPhone, each with borrowed trait, fit reason and where it shows.
+- Working product: Today list with computed sighting and bird counts, field memo with a hand-drawn wren, and three field cards whose **Add one more** adds a bird, updates the counts and shows a toast. Three-tap log form (Species with inline error, Count stepper with 44x44 buttons, Place) with "Saving…" busy state, add-or-merge save, toast and focus move. Life list: skeleton cards on first open, habitat filters, Rare empty state with **Show all species**. Places: self-made sketch map and computed place totals; **Log from here** opens the form with the place preset. Bottom tab bar: Today / Life list / Places, 64px tall, 44px+ targets.
+- Review: PASS, 0 critical / high / medium / low, all 24 slop rules pass, `B-001` to `B-005` pass, 25 of 25 checklist answers Yes.
+
+Measured in real Chromium 161.0.8219.4 (`examples/wren/designs/001-bird-log/measurements.json`):
+
+| Check | Result |
+|-------|--------|
+| Horizontal overflow at 360 / 1440 | none (360 vs 360, 1440 vs 1440) |
+| Text contrast | lowest 5.71:1; 0 failures of 27 at both widths |
+| Tap targets at 360 (visible on load) | 0 of 8 fail; smallest 111x44 |
+| 200% zoom at 1440 | pass: layout 720px, `scrollWidth` 1440, 0 clipped, 0 off-screen |
+| Console errors | 0 at both widths |
+| App signals | `mobile-app`, bottom nav 1 (`nav.tabbar`, 3 items), `fakeChrome` 0, `statCardRows` 0 |
+| Density | h1 28px, median body 13px, field cards 121px |
+| Copy signals | lorem 0, placeholder names 0, vague labels 0 |
+| Working controls | interactions: 13 of 13 checks pass, 21 of 21 sweeps |
+| Reduced motion | pass (0 elements with motion) |
+| Slop findings, S-01 to S-24 | 0 |
+| Screenshots | 360x800, 1440x800, plus 5 state shots at 360 |
+
+### Round 2 output under the new direction and copy rules
+
+The Paper Spoon after page stays unchanged as the website / landing page example. Re-graded against v0.3.0 with the new verifier and the new bar rules:
+
+| Rule | Result | Evidence |
+|------|--------|----------|
+| `B-004` named real references | **FAIL** | `design.md` section 4 names three real sites (papier.com, teenage.engineering, kingarthurbaking.com) with Take / Do not take, but no "Why it fits this product" sentence. `direction.md` section 5 gives what was taken with no borrowed-trait label (layout / type / color / motion), no fit reason and no "where it shows" column. Under v0.3.0 the review sends this back to `design` and `direction`. |
+| `B-005` copy pass | Pass | New verifier `copySignals` on the running after page: lorem 0, placeholder names 0, filler 0, vague control labels 0 at 360 and 1440. Labels match actions ("Start a box", "Add to the box", the fix chip names its change, cook steps toggle); headlines name concrete things; the price note marks prices as sample content. |
+| `S-19` to `S-24` | n/a: landing page | No app screen in this example. |
+| `S-01` to `S-18`, `B-001` to `B-003` | Pass | Still 0 slop findings; both bar questions answered with selectors and measured states. |
+| Measurable checks (new verifier re-run) | Pass | Overflow none at 360 and 1440; contrast 5.71:1, 0 of 73 fail (+1 placeholder); taps 0 of 19 fail, smallest 57x44; 200% zoom pass; console 0; reduced motion 0 moving; `placeholderLinks` 0, `missingAnchorTargets` 0, `statCardRows` 0, `fakeChrome` 0. |
+
+So round 2 fails the new direction check (`B-004`), not the copy pass (`B-005`). Its round 2 review stays as the historical record; this regrade and the note in `examples/potluck/README.md` are the v0.3.0 record.
+
+### Docs (PR #11)
+
+- Root `README.md`: v0.3.0 overview, updated command table, slop family 3, `B-004` and `B-005`, examples for every app type with screenshots, page paths and measured tables, and the Paper Spoon regrade.
+- `examples/potluck/README.md`: "Round 3 regrade" section.
+- This changelog.
+- `gh-pages` was not touched.
+
 ## v0.2.0 - Round 2: the "tasteful" slop family, the bar to clear, and a rebuilt demo
 
 ### Why
