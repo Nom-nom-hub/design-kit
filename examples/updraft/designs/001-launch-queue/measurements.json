@@ -1,0 +1,1625 @@
+{
+  "label": "updraft",
+  "page": "index.html",
+  "measuredAt": "2026-12-30T01:07:55.840Z",
+  "chromium": "161.0.8219.4",
+  "url": "file:///workspace/chats/de9d34029cbe35481e8780ee/design-kit/examples/updraft/index.html",
+  "viewports": {
+    "360": {
+      "viewport": {
+        "width": 360,
+        "height": 800,
+        "deviceScaleFactor": 1
+      },
+      "screenshot": "designs/001-launch-queue/review-360.png",
+      "scroll": {
+        "innerWidth": 360,
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "bodyScrollWidth": 360,
+        "hasHorizontalScroll": false
+      },
+      "tapTargets": {
+        "total": 29,
+        "failureCount": 0,
+        "failures": [],
+        "min": {
+          "width": 44,
+          "height": 44,
+          "selector": "button#win-min.win-btn"
+        }
+      },
+      "contrast": {
+        "textNodesChecked": 78,
+        "placeholdersChecked": 4,
+        "failureCount": 0,
+        "failures": [],
+        "minRatio": 5.55,
+        "minRatioInfo": {
+          "source": "text",
+          "text": "ST-011",
+          "selector": "span.strip__id",
+          "ratio": 5.55,
+          "required": 4.5,
+          "fontSize": 13,
+          "fontWeight": 500,
+          "fg": "#47586A",
+          "bg": "#C4E9D2"
+        },
+        "minBodyRatio": 5.55,
+        "minBodyInfo": {
+          "source": "text",
+          "text": "ST-011",
+          "selector": "span.strip__id",
+          "ratio": 5.55,
+          "required": 4.5,
+          "fontSize": 13,
+          "fontWeight": 500,
+          "fg": "#47586A",
+          "bg": "#C4E9D2"
+        }
+      },
+      "zoom200": null,
+      "consoleErrors": [],
+      "fonts": {
+        "bodyFamily": "IBM Plex Sans",
+        "headingFamilies": [
+          "Barlow Condensed"
+        ],
+        "countsByPrimaryFamily": {
+          "IBM Plex Sans": 28,
+          "Barlow Condensed": 18,
+          "JetBrains Mono": 31
+        },
+        "loadedFaces": [
+          "Barlow Condensed 600",
+          "Barlow Condensed 700",
+          "IBM Plex Sans 400",
+          "IBM Plex Sans 600",
+          "JetBrains Mono 500"
+        ]
+      },
+      "slopSignals": {
+        "gradients": [],
+        "backdropBlur": [],
+        "gradientText": [],
+        "pills": [],
+        "pillCount": 0,
+        "emojiLeaves": [],
+        "emojiCount": 0,
+        "threeItemRows": [],
+        "bigNumbers": [],
+        "align": {
+          "total": 25,
+          "center": 2,
+          "start": 23,
+          "other": 0
+        },
+        "fillerHits": [],
+        "defaultPaletteHits": []
+      },
+      "productSignals": {
+        "warmDefault": {
+          "creamSurfaces": [],
+          "rustAccents": [],
+          "hit": false
+        },
+        "editorialHero": {
+          "h1FontSize": 24,
+          "h1Family": "\"Barlow Condensed\", \"Arial Narrow\", Arial, sans-serif",
+          "h1Serif": false,
+          "firstViewport": {
+            "images": 0,
+            "illustrations": 0,
+            "uiControls": 7
+          },
+          "hit": false
+        },
+        "productUi": {
+          "controlsInMain": 12,
+          "firstViewportControls": 7,
+          "labels": [
+            "input#pilot.field__input",
+            "input#reg.field__input",
+            "input#glider.field__input",
+            "select#launch-type.field__input.field__input--select",
+            "input#launch-time.field__input",
+            "button#launch-submit.btn.btn--primary",
+            "button.btn.strip__action",
+            "button.btn.strip__action",
+            "button.btn.strip__action",
+            "button.btn",
+            "button.btn.strip__action",
+            "button.btn.strip__action"
+          ]
+        },
+        "visualMix": {
+          "images": 0,
+          "imagesFirstViewport": 0,
+          "illustrations": 1,
+          "illustrationsFirstViewport": 0,
+          "textures": 0,
+          "keyframes": 2,
+          "animatedElements": 6
+        },
+        "images": [],
+        "illustrations": [
+          {
+            "label": "A glider climbing away on the tow line",
+            "width": 168,
+            "height": 105
+          }
+        ],
+        "numberedProof": [],
+        "twoPriceCards": [],
+        "motion": {
+          "keyframes": [
+            "window-enter",
+            "strip-enter"
+          ],
+          "animatedElements": [
+            {
+              "selector": "div#app-window.app-window",
+              "name": "window-enter",
+              "duration": "0.32s"
+            },
+            {
+              "selector": "article.strip.strip--waiting",
+              "name": "strip-enter",
+              "duration": "0.22s"
+            },
+            {
+              "selector": "article.strip.strip--waiting",
+              "name": "strip-enter",
+              "duration": "0.22s"
+            },
+            {
+              "selector": "article.strip.strip--grid",
+              "name": "strip-enter",
+              "duration": "0.22s"
+            },
+            {
+              "selector": "article.strip.strip--landed",
+              "name": "strip-enter",
+              "duration": "0.22s"
+            },
+            {
+              "selector": "article.strip.strip--landed",
+              "name": "strip-enter",
+              "duration": "0.22s"
+            }
+          ],
+          "textureElements": []
+        }
+      },
+      "appSignals": {
+        "appType": "desktop-app",
+        "isDesktop": true,
+        "chrome": {
+          "titlebars": 1,
+          "windowControls": [
+            "Minimize window",
+            "Maximize window",
+            "Close window"
+          ],
+          "menubars": 1,
+          "bottomNavs": []
+        },
+        "fakeChrome": [],
+        "missingWindowChrome": [],
+        "statCardRows": [],
+        "placeholderLinks": [],
+        "missingAnchorTargets": [],
+        "controlsCount": 23,
+        "density": {
+          "h1FontSizePx": 24,
+          "bodySizesPx": [
+            11,
+            12,
+            13
+          ],
+          "medianBodySizePx": 13,
+          "rowCount": 0,
+          "rowHeightsPx": {
+            "min": null,
+            "median": null,
+            "max": null
+          },
+          "workspaceHeadings": [
+            {
+              "selector": "h1#board-title",
+              "text": "Today's launch queue",
+              "fontSize": 24
+            },
+            {
+              "selector": "h2#launch-title",
+              "text": "Log a launch",
+              "fontSize": 18
+            },
+            {
+              "selector": "h2#bay-waiting-title.bay__title",
+              "text": "Waiting",
+              "fontSize": 20
+            },
+            {
+              "selector": "h3.strip__callsign",
+              "text": "G-CKZ · ASK 21",
+              "fontSize": 20
+            },
+            {
+              "selector": "h3.strip__callsign",
+              "text": "G-DHK · K21",
+              "fontSize": 20
+            },
+            {
+              "selector": "h2#bay-grid-title.bay__title",
+              "text": "Grid",
+              "fontSize": 20
+            },
+            {
+              "selector": "h3.strip__callsign",
+              "text": "G-BTX · Discus 2",
+              "fontSize": 20
+            },
+            {
+              "selector": "h2#bay-airborne-title.bay__title",
+              "text": "Airborne",
+              "fontSize": 20
+            },
+            {
+              "selector": "h3.bay-empty__title",
+              "text": "No gliders airborne.",
+              "fontSize": 18
+            },
+            {
+              "selector": "h2#bay-landed-title.bay__title",
+              "text": "Landed",
+              "fontSize": 20
+            },
+            {
+              "selector": "h3.strip__callsign",
+              "text": "G-LDN · Junior",
+              "fontSize": 20
+            },
+            {
+              "selector": "h3.strip__callsign",
+              "text": "G-WRP · LS4",
+              "fontSize": 20
+            }
+          ]
+        }
+      },
+      "copySignals": {
+        "loremHits": [],
+        "placeholderNameHits": [],
+        "vagueControls": [],
+        "controls": [
+          {
+            "selector": "a.skip-link",
+            "label": "Skip to the launch queue",
+            "disabled": false
+          },
+          {
+            "selector": "button#win-min.win-btn",
+            "label": "Minimize window",
+            "disabled": false
+          },
+          {
+            "selector": "button#win-max.win-btn",
+            "label": "Maximize window",
+            "disabled": false
+          },
+          {
+            "selector": "button#win-close.win-btn",
+            "label": "Close window",
+            "disabled": false
+          },
+          {
+            "selector": "button.menubar__btn",
+            "label": "File",
+            "disabled": false
+          },
+          {
+            "selector": "button.menubar__btn",
+            "label": "Edit",
+            "disabled": false
+          },
+          {
+            "selector": "button.menubar__btn",
+            "label": "View",
+            "disabled": false
+          },
+          {
+            "selector": "button.menubar__btn",
+            "label": "Help",
+            "disabled": false
+          },
+          {
+            "selector": "button.view-btn",
+            "label": "All bays",
+            "disabled": false
+          },
+          {
+            "selector": "button.view-btn",
+            "label": "Waiting",
+            "disabled": false
+          },
+          {
+            "selector": "button.view-btn",
+            "label": "Grid",
+            "disabled": false
+          },
+          {
+            "selector": "button.view-btn",
+            "label": "Airborne",
+            "disabled": false
+          },
+          {
+            "selector": "button.view-btn",
+            "label": "Landed",
+            "disabled": false
+          },
+          {
+            "selector": "button#log-flight-btn.btn.btn--primary",
+            "label": "Log a flight",
+            "disabled": false
+          },
+          {
+            "selector": "button#sync-btn.btn",
+            "label": "Sync tower log",
+            "disabled": false
+          },
+          {
+            "selector": "button#reset-btn.btn",
+            "label": "Reset demo",
+            "disabled": false
+          },
+          {
+            "selector": "button#launch-submit.btn.btn--primary",
+            "label": "Add to waiting",
+            "disabled": false
+          },
+          {
+            "selector": "button.btn.strip__action",
+            "label": "Move to grid",
+            "disabled": false
+          },
+          {
+            "selector": "button.btn.strip__action",
+            "label": "Move to grid",
+            "disabled": false
+          },
+          {
+            "selector": "button.btn.strip__action",
+            "label": "Launch",
+            "disabled": false
+          },
+          {
+            "selector": "button.btn",
+            "label": "Show Waiting bay",
+            "disabled": false
+          },
+          {
+            "selector": "button.btn.strip__action",
+            "label": "File strip",
+            "disabled": false
+          },
+          {
+            "selector": "button.btn.strip__action",
+            "label": "File strip",
+            "disabled": false
+          }
+        ],
+        "headlines": [
+          {
+            "selector": "h1#board-title",
+            "text": "Today's launch queue"
+          },
+          {
+            "selector": "h2#launch-title",
+            "text": "Log a launch"
+          },
+          {
+            "selector": "h2#bay-waiting-title.bay__title",
+            "text": "Waiting"
+          },
+          {
+            "selector": "h2#bay-grid-title.bay__title",
+            "text": "Grid"
+          },
+          {
+            "selector": "h2#bay-airborne-title.bay__title",
+            "text": "Airborne"
+          },
+          {
+            "selector": "h2#bay-landed-title.bay__title",
+            "text": "Landed"
+          }
+        ]
+      },
+      "structure": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Today's launch queue"
+          },
+          {
+            "level": 2,
+            "text": "Log a launch"
+          },
+          {
+            "level": 2,
+            "text": "Waiting"
+          },
+          {
+            "level": 3,
+            "text": "G-CKZ · ASK 21"
+          },
+          {
+            "level": 3,
+            "text": "G-DHK · K21"
+          },
+          {
+            "level": 2,
+            "text": "Grid"
+          },
+          {
+            "level": 3,
+            "text": "G-BTX · Discus 2"
+          },
+          {
+            "level": 2,
+            "text": "Airborne"
+          },
+          {
+            "level": 3,
+            "text": "No gliders airborne."
+          },
+          {
+            "level": 2,
+            "text": "Landed"
+          },
+          {
+            "level": 3,
+            "text": "G-LDN · Junior"
+          },
+          {
+            "level": 3,
+            "text": "G-WRP · LS4"
+          }
+        ],
+        "landmarks": {
+          "header": 1,
+          "nav": 0,
+          "main": 1,
+          "footer": 1
+        },
+        "images": [],
+        "svgs": [
+          {
+            "width": 26,
+            "height": 26,
+            "label": "",
+            "gradients": 0
+          },
+          {
+            "width": 16,
+            "height": 16,
+            "label": "",
+            "gradients": 0
+          },
+          {
+            "width": 168,
+            "height": 105,
+            "label": "",
+            "gradients": 0
+          }
+        ],
+        "unnamedControls": [],
+        "outline": [
+          {
+            "selector": "section#board.board",
+            "heading": "Waiting"
+          }
+        ]
+      }
+    },
+    "1440": {
+      "viewport": {
+        "width": 1440,
+        "height": 800,
+        "deviceScaleFactor": 1
+      },
+      "screenshot": "designs/001-launch-queue/review-1440.png",
+      "scroll": {
+        "innerWidth": 1440,
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "hasHorizontalScroll": false
+      },
+      "tapTargets": {
+        "total": 29,
+        "failureCount": 0,
+        "failures": [],
+        "min": {
+          "width": 44,
+          "height": 44,
+          "selector": "button#win-min.win-btn"
+        }
+      },
+      "contrast": {
+        "textNodesChecked": 79,
+        "placeholdersChecked": 4,
+        "failureCount": 0,
+        "failures": [],
+        "minRatio": 5.55,
+        "minRatioInfo": {
+          "source": "text",
+          "text": "ST-011",
+          "selector": "span.strip__id",
+          "ratio": 5.55,
+          "required": 4.5,
+          "fontSize": 13,
+          "fontWeight": 500,
+          "fg": "#47586A",
+          "bg": "#C4E9D2"
+        },
+        "minBodyRatio": 5.55,
+        "minBodyInfo": {
+          "source": "text",
+          "text": "ST-011",
+          "selector": "span.strip__id",
+          "ratio": 5.55,
+          "required": 4.5,
+          "fontSize": 13,
+          "fontWeight": 500,
+          "fg": "#47586A",
+          "bg": "#C4E9D2"
+        }
+      },
+      "zoom200": {
+        "viewportWidth": 1440,
+        "layoutWidth": 720,
+        "bodyScrollWidth": 1440,
+        "scrollWidth": 1440,
+        "hasHorizontalScroll": false,
+        "clippedTextCount": 0,
+        "clippedText": [],
+        "offscreenTextCount": 0,
+        "offscreenText": [],
+        "pass": true
+      },
+      "consoleErrors": [],
+      "fonts": {
+        "bodyFamily": "IBM Plex Sans",
+        "headingFamilies": [
+          "Barlow Condensed"
+        ],
+        "countsByPrimaryFamily": {
+          "IBM Plex Sans": 28,
+          "Barlow Condensed": 18,
+          "JetBrains Mono": 32
+        },
+        "loadedFaces": [
+          "Barlow Condensed 600",
+          "Barlow Condensed 700",
+          "IBM Plex Sans 400",
+          "IBM Plex Sans 600",
+          "JetBrains Mono 500"
+        ]
+      },
+      "slopSignals": {
+        "gradients": [],
+        "backdropBlur": [],
+        "gradientText": [],
+        "pills": [],
+        "pillCount": 0,
+        "emojiLeaves": [],
+        "emojiCount": 0,
+        "threeItemRows": [],
+        "bigNumbers": [],
+        "align": {
+          "total": 26,
+          "center": 2,
+          "start": 24,
+          "other": 0
+        },
+        "fillerHits": [],
+        "defaultPaletteHits": []
+      },
+      "productSignals": {
+        "warmDefault": {
+          "creamSurfaces": [],
+          "rustAccents": [],
+          "hit": false
+        },
+        "editorialHero": {
+          "h1FontSize": 30,
+          "h1Family": "\"Barlow Condensed\", \"Arial Narrow\", Arial, sans-serif",
+          "h1Serif": false,
+          "firstViewport": {
+            "images": 0,
+            "illustrations": 1,
+            "uiControls": 12
+          },
+          "hit": false
+        },
+        "productUi": {
+          "controlsInMain": 12,
+          "firstViewportControls": 12,
+          "labels": [
+            "input#pilot.field__input",
+            "input#reg.field__input",
+            "input#glider.field__input",
+            "select#launch-type.field__input.field__input--select",
+            "input#launch-time.field__input",
+            "button#launch-submit.btn.btn--primary",
+            "button.btn.strip__action",
+            "button.btn.strip__action",
+            "button.btn.strip__action",
+            "button.btn",
+            "button.btn.strip__action",
+            "button.btn.strip__action"
+          ]
+        },
+        "visualMix": {
+          "images": 0,
+          "imagesFirstViewport": 0,
+          "illustrations": 1,
+          "illustrationsFirstViewport": 1,
+          "textures": 0,
+          "keyframes": 2,
+          "animatedElements": 6
+        },
+        "images": [],
+        "illustrations": [
+          {
+            "label": "A glider climbing away on the tow line",
+            "width": 168,
+            "height": 105
+          }
+        ],
+        "numberedProof": [],
+        "twoPriceCards": [],
+        "motion": {
+          "keyframes": [
+            "window-enter",
+            "strip-enter"
+          ],
+          "animatedElements": [
+            {
+              "selector": "div#app-window.app-window",
+              "name": "window-enter",
+              "duration": "0.32s"
+            },
+            {
+              "selector": "article.strip.strip--waiting",
+              "name": "strip-enter",
+              "duration": "0.22s"
+            },
+            {
+              "selector": "article.strip.strip--waiting",
+              "name": "strip-enter",
+              "duration": "0.22s"
+            },
+            {
+              "selector": "article.strip.strip--grid",
+              "name": "strip-enter",
+              "duration": "0.22s"
+            },
+            {
+              "selector": "article.strip.strip--landed",
+              "name": "strip-enter",
+              "duration": "0.22s"
+            },
+            {
+              "selector": "article.strip.strip--landed",
+              "name": "strip-enter",
+              "duration": "0.22s"
+            }
+          ],
+          "textureElements": []
+        }
+      },
+      "appSignals": {
+        "appType": "desktop-app",
+        "isDesktop": true,
+        "chrome": {
+          "titlebars": 1,
+          "windowControls": [
+            "Minimize window",
+            "Maximize window",
+            "Close window"
+          ],
+          "menubars": 1,
+          "bottomNavs": []
+        },
+        "fakeChrome": [],
+        "missingWindowChrome": [],
+        "statCardRows": [],
+        "placeholderLinks": [],
+        "missingAnchorTargets": [],
+        "controlsCount": 23,
+        "density": {
+          "h1FontSizePx": 30,
+          "bodySizesPx": [
+            11,
+            12,
+            13
+          ],
+          "medianBodySizePx": 13,
+          "rowCount": 0,
+          "rowHeightsPx": {
+            "min": null,
+            "median": null,
+            "max": null
+          },
+          "workspaceHeadings": [
+            {
+              "selector": "h1#board-title",
+              "text": "Today's launch queue",
+              "fontSize": 30
+            },
+            {
+              "selector": "h2#launch-title",
+              "text": "Log a launch",
+              "fontSize": 18
+            },
+            {
+              "selector": "h2#bay-waiting-title.bay__title",
+              "text": "Waiting",
+              "fontSize": 20
+            },
+            {
+              "selector": "h3.strip__callsign",
+              "text": "G-CKZ · ASK 21",
+              "fontSize": 20
+            },
+            {
+              "selector": "h3.strip__callsign",
+              "text": "G-DHK · K21",
+              "fontSize": 20
+            },
+            {
+              "selector": "h2#bay-grid-title.bay__title",
+              "text": "Grid",
+              "fontSize": 20
+            },
+            {
+              "selector": "h3.strip__callsign",
+              "text": "G-BTX · Discus 2",
+              "fontSize": 20
+            },
+            {
+              "selector": "h2#bay-airborne-title.bay__title",
+              "text": "Airborne",
+              "fontSize": 20
+            },
+            {
+              "selector": "h3.bay-empty__title",
+              "text": "No gliders airborne.",
+              "fontSize": 18
+            },
+            {
+              "selector": "h2#bay-landed-title.bay__title",
+              "text": "Landed",
+              "fontSize": 20
+            },
+            {
+              "selector": "h3.strip__callsign",
+              "text": "G-LDN · Junior",
+              "fontSize": 20
+            },
+            {
+              "selector": "h3.strip__callsign",
+              "text": "G-WRP · LS4",
+              "fontSize": 20
+            }
+          ]
+        }
+      },
+      "copySignals": {
+        "loremHits": [],
+        "placeholderNameHits": [],
+        "vagueControls": [],
+        "controls": [
+          {
+            "selector": "a.skip-link",
+            "label": "Skip to the launch queue",
+            "disabled": false
+          },
+          {
+            "selector": "button#win-min.win-btn",
+            "label": "Minimize window",
+            "disabled": false
+          },
+          {
+            "selector": "button#win-max.win-btn",
+            "label": "Maximize window",
+            "disabled": false
+          },
+          {
+            "selector": "button#win-close.win-btn",
+            "label": "Close window",
+            "disabled": false
+          },
+          {
+            "selector": "button.menubar__btn",
+            "label": "File",
+            "disabled": false
+          },
+          {
+            "selector": "button.menubar__btn",
+            "label": "Edit",
+            "disabled": false
+          },
+          {
+            "selector": "button.menubar__btn",
+            "label": "View",
+            "disabled": false
+          },
+          {
+            "selector": "button.menubar__btn",
+            "label": "Help",
+            "disabled": false
+          },
+          {
+            "selector": "button.view-btn",
+            "label": "All bays",
+            "disabled": false
+          },
+          {
+            "selector": "button.view-btn",
+            "label": "Waiting",
+            "disabled": false
+          },
+          {
+            "selector": "button.view-btn",
+            "label": "Grid",
+            "disabled": false
+          },
+          {
+            "selector": "button.view-btn",
+            "label": "Airborne",
+            "disabled": false
+          },
+          {
+            "selector": "button.view-btn",
+            "label": "Landed",
+            "disabled": false
+          },
+          {
+            "selector": "button#log-flight-btn.btn.btn--primary",
+            "label": "Log a flight",
+            "disabled": false
+          },
+          {
+            "selector": "button#sync-btn.btn",
+            "label": "Sync tower log",
+            "disabled": false
+          },
+          {
+            "selector": "button#reset-btn.btn",
+            "label": "Reset demo",
+            "disabled": false
+          },
+          {
+            "selector": "button#launch-submit.btn.btn--primary",
+            "label": "Add to waiting",
+            "disabled": false
+          },
+          {
+            "selector": "button.btn.strip__action",
+            "label": "Move to grid",
+            "disabled": false
+          },
+          {
+            "selector": "button.btn.strip__action",
+            "label": "Move to grid",
+            "disabled": false
+          },
+          {
+            "selector": "button.btn.strip__action",
+            "label": "Launch",
+            "disabled": false
+          },
+          {
+            "selector": "button.btn",
+            "label": "Show Waiting bay",
+            "disabled": false
+          },
+          {
+            "selector": "button.btn.strip__action",
+            "label": "File strip",
+            "disabled": false
+          },
+          {
+            "selector": "button.btn.strip__action",
+            "label": "File strip",
+            "disabled": false
+          }
+        ],
+        "headlines": [
+          {
+            "selector": "h1#board-title",
+            "text": "Today's launch queue"
+          },
+          {
+            "selector": "h2#launch-title",
+            "text": "Log a launch"
+          },
+          {
+            "selector": "h2#bay-waiting-title.bay__title",
+            "text": "Waiting"
+          },
+          {
+            "selector": "h2#bay-grid-title.bay__title",
+            "text": "Grid"
+          },
+          {
+            "selector": "h2#bay-airborne-title.bay__title",
+            "text": "Airborne"
+          },
+          {
+            "selector": "h2#bay-landed-title.bay__title",
+            "text": "Landed"
+          }
+        ]
+      },
+      "structure": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Today's launch queue"
+          },
+          {
+            "level": 2,
+            "text": "Log a launch"
+          },
+          {
+            "level": 2,
+            "text": "Waiting"
+          },
+          {
+            "level": 3,
+            "text": "G-CKZ · ASK 21"
+          },
+          {
+            "level": 3,
+            "text": "G-DHK · K21"
+          },
+          {
+            "level": 2,
+            "text": "Grid"
+          },
+          {
+            "level": 3,
+            "text": "G-BTX · Discus 2"
+          },
+          {
+            "level": 2,
+            "text": "Airborne"
+          },
+          {
+            "level": 3,
+            "text": "No gliders airborne."
+          },
+          {
+            "level": 2,
+            "text": "Landed"
+          },
+          {
+            "level": 3,
+            "text": "G-LDN · Junior"
+          },
+          {
+            "level": 3,
+            "text": "G-WRP · LS4"
+          }
+        ],
+        "landmarks": {
+          "header": 1,
+          "nav": 0,
+          "main": 1,
+          "footer": 1
+        },
+        "images": [],
+        "svgs": [
+          {
+            "width": 26,
+            "height": 26,
+            "label": "",
+            "gradients": 0
+          },
+          {
+            "width": 16,
+            "height": 16,
+            "label": "",
+            "gradients": 0
+          },
+          {
+            "width": 168,
+            "height": 105,
+            "label": "",
+            "gradients": 0
+          }
+        ],
+        "unnamedControls": [],
+        "outline": [
+          {
+            "selector": "section#board.board",
+            "heading": "Waiting"
+          }
+        ]
+      }
+    }
+  },
+  "interactions": {
+    "windowControls": {
+      "pass": true,
+      "labels": [
+        "Minimize window",
+        "Maximize window",
+        "Close window"
+      ],
+      "minimized": {
+        "hidden": true,
+        "mini": "UPDRAFT — LAUNCH QUEUE (MINIMIZED) Restore window",
+        "focus": "restore-min-btn"
+      },
+      "maximize": {
+        "classOn": true,
+        "pressed": "true",
+        "label": "Restore window size",
+        "status": "Window maximized to the desk.",
+        "restoredClass": false,
+        "restoredLabel": "Maximize window"
+      },
+      "closed": {
+        "hidden": true,
+        "panel": "WINDOW CLOSED. The board stays in this tab for the demo. Reopen it to keep working. Reopen Updraft",
+        "focus": "reopen-btn"
+      },
+      "reopened": {
+        "hidden": false,
+        "focus": "win-close"
+      }
+    },
+    "menus": {
+      "pass": true,
+      "fileMenu": {
+        "open": {
+          "open": true,
+          "expanded": "true"
+        },
+        "escaped": {
+          "menusOpen": 0,
+          "focus": "File"
+        }
+      },
+      "viewFilter": {
+        "waiting": {
+          "bays": [
+            "waiting"
+          ],
+          "pressed": "true",
+          "status": "Showing Waiting bay only."
+        },
+        "all": {
+          "bays": 4,
+          "pressed": "true",
+          "status": "Showing all bays."
+        }
+      },
+      "about": {
+        "open": {
+          "dialog": true,
+          "title": "About Updraft",
+          "focus": "about-close"
+        },
+        "closed": {
+          "dialog": false,
+          "focus": "Help"
+        },
+        "escaped": {
+          "dialog": false
+        }
+      },
+      "closeFromMenu": {
+        "windowHidden": true,
+        "panel": "WINDOW CLOSED. The board stays in this tab for the demo. Reopen it to keep working. Reopen Updraft"
+      }
+    },
+    "firstViewportControl": {
+      "pass": true,
+      "label": "Move to grid",
+      "selector": "[data-strip][data-id=\"ST-014\"] [data-action]",
+      "inFirstViewport": true,
+      "boxY": 784,
+      "boxH": 44,
+      "before": {
+        "bay": "waiting",
+        "status": "Ready. Board shows 5 strips."
+      },
+      "after": {
+        "bay": "grid",
+        "status": "G-CKZ moved to Grid."
+      }
+    },
+    "stripFlow": {
+      "pass": true,
+      "grid": {
+        "bay": "grid",
+        "action": "Launch",
+        "bg": "rgb(255, 226, 140)",
+        "status": "G-CKZ moved to Grid.",
+        "counts": {
+          "waiting": "1",
+          "grid": "2",
+          "airborne": "0",
+          "landed": "2"
+        },
+        "focus": "Launch"
+      },
+      "airborne": {
+        "bay": "airborne",
+        "action": "Land",
+        "bg": "rgb(198, 230, 242)",
+        "status": "G-CKZ moved to Airborne.",
+        "counts": {
+          "waiting": "1",
+          "grid": "1",
+          "airborne": "1",
+          "landed": "2"
+        },
+        "focus": "Land"
+      },
+      "landed": {
+        "bay": "landed",
+        "action": "File strip",
+        "bg": "rgb(196, 233, 210)",
+        "status": "G-CKZ moved to Landed.",
+        "counts": {
+          "waiting": "1",
+          "grid": "1",
+          "airborne": "0",
+          "landed": "3"
+        },
+        "focus": "File strip"
+      },
+      "filed": {
+        "onBoard": 4,
+        "filedCount": "1",
+        "status": "G-CKZ filed. 4 strips on the board.",
+        "focus": "landed"
+      },
+      "undo": {
+        "bay": "landed",
+        "filedCount": "0",
+        "status": "Undid the last move: G-CKZ is back in Landed.",
+        "focus": "File strip"
+      }
+    },
+    "formAdd": {
+      "pass": true,
+      "errors": {
+        "summary": {
+          "hidden": false,
+          "text": "4 fields need a fix before this launch can be added."
+        },
+        "pilot": {
+          "hidden": false,
+          "text": "Enter the pilot's name."
+        },
+        "reg": {
+          "hidden": false,
+          "text": "Enter the glider registration, for example G-CKZ."
+        },
+        "glider": {
+          "hidden": false,
+          "text": "Enter the glider type, for example ASK 21."
+        },
+        "time": {
+          "hidden": false,
+          "text": "Enter a launch time, for example 10:45."
+        },
+        "invalid": {
+          "pilot": "true",
+          "reg": "true",
+          "glider": "true",
+          "time": "true"
+        },
+        "focus": "pilot",
+        "status": "Launch not added: 4 fields need a fix."
+      },
+      "saving": {
+        "disabled": true,
+        "label": "Adding…",
+        "status": "Adding launch to Waiting…"
+      },
+      "saved": {
+        "strip": "10:45 ST-016 WINCH G-NEW · ASK 21 Nell Grant · Logged at the desk Move to grid",
+        "id": "ST-016",
+        "status": "Added G-NEW · ASK 21 to Waiting.",
+        "counts": {
+          "waiting": "3",
+          "grid": "1",
+          "airborne": "0",
+          "landed": "2"
+        },
+        "stripCount": "6 strips",
+        "focus": "pilot",
+        "form": {
+          "pilot": "",
+          "reg": "",
+          "glider": "",
+          "launch": "Winch",
+          "time": "10:45"
+        }
+      },
+      "duplicate": {
+        "summaryHidden": false,
+        "summaryText": "One field needs a fix before this launch can be added.",
+        "regHidden": false,
+        "regText": "G-NEW is already on the board. File its strip or use another registration.",
+        "regInvalid": "true",
+        "focus": "reg"
+      }
+    },
+    "sync": {
+      "pass": true,
+      "syncing": {
+        "button": {
+          "disabled": true,
+          "label": "Syncing…",
+          "spinnerVisible": true
+        },
+        "ariaBusy": "true",
+        "skeletons": 12,
+        "stripsShown": 0,
+        "status": "Syncing tower log…"
+      },
+      "synced": {
+        "button": {
+          "disabled": false,
+          "label": "Sync tower log",
+          "spinnerVisible": false
+        },
+        "ariaBusy": "false",
+        "skeletons": 0,
+        "stripsShown": 5,
+        "status": "Tower log synced — no new flights. 5 strips on the board.",
+        "focus": "sync-btn"
+      }
+    },
+    "filtersSearch": {
+      "pass": true,
+      "viewWaiting": {
+        "bays": [
+          "waiting"
+        ],
+        "pressed": {
+          "all": "false",
+          "waiting": "true",
+          "grid": "false",
+          "airborne": "false",
+          "landed": "false"
+        },
+        "status": "Showing Waiting bay only."
+      },
+      "searchMia": {
+        "strips": [
+          "ST-014"
+        ],
+        "counts": {
+          "waiting": "1"
+        },
+        "status": "1 strip matches “mia”."
+      },
+      "searchNone": {
+        "boardEmptyHidden": false,
+        "heading": "No flights match “zzz”.",
+        "body": "Try a pilot, a registration like G-CKZ, or a strip number like ST-014.",
+        "cta": "Clear search",
+        "status": "No flights match “zzz”."
+      },
+      "cleared": {
+        "search": "",
+        "strips": 2,
+        "bays": [
+          "waiting"
+        ],
+        "status": "Search cleared."
+      },
+      "searchPriya": {
+        "strips": [
+          "ST-013"
+        ],
+        "emptyTitles": {
+          "waiting": "No match in Waiting.",
+          "grid": "",
+          "airborne": "No match in Airborne.",
+          "landed": "No match in Landed."
+        },
+        "counts": {
+          "waiting": "0",
+          "grid": "1",
+          "airborne": "0",
+          "landed": "0"
+        }
+      },
+      "typedClear": {
+        "strips": 5,
+        "airborneEmpty": "No gliders airborne."
+      }
+    },
+    "emptyStates": {
+      "pass": true,
+      "airborneOnLoad": {
+        "title": "No gliders airborne.",
+        "cta": "Show Waiting bay",
+        "art": {
+          "w": 168,
+          "h": 105,
+          "label": "air-art-title air-art-desc"
+        }
+      },
+      "airborneCta": {
+        "bays": [
+          "waiting"
+        ],
+        "status": "Showing Waiting bay only."
+      },
+      "landedAfterFiling": {
+        "title": "No flights landed yet.",
+        "cta": "Show Airborne bay",
+        "filed": "2",
+        "count": "0"
+      },
+      "landedCta": {
+        "bays": [
+          "airborne"
+        ],
+        "status": "Showing Airborne bay only."
+      }
+    },
+    "undoDisabled": {
+      "pass": true,
+      "before": {
+        "disabled": "true"
+      },
+      "afterMove": {
+        "disabled": "false"
+      }
+    },
+    "workingControls": {
+      "pass": true,
+      "total": 23,
+      "changed": 23,
+      "dead": [],
+      "controls": [
+        "Skip to the launch queue -> changed",
+        "Minimize window -> changed",
+        "Maximize window -> changed",
+        "Close window -> changed",
+        "File -> changed",
+        "Edit -> changed",
+        "View -> changed",
+        "Help -> changed",
+        "All bays -> changed",
+        "Waiting -> changed",
+        "Grid -> changed",
+        "Airborne -> changed",
+        "Landed -> changed",
+        "Log a flight -> changed",
+        "Sync tower log -> changed",
+        "Reset demo -> changed",
+        "Add to waiting -> changed",
+        "Move to grid -> changed",
+        "Move to grid -> changed",
+        "Launch -> changed",
+        "Show Waiting bay -> changed",
+        "File strip -> changed",
+        "File strip -> changed"
+      ]
+    },
+    "menuItems": {
+      "pass": true,
+      "total": 11,
+      "checked": 10,
+      "dead": [],
+      "intentionallyDisabled": [
+        "Undo last move"
+      ],
+      "items": [
+        "file: Log a flight -> changed",
+        "file: Sync tower log -> changed",
+        "file: Close window -> changed",
+        "edit: Clear search and filter -> changed",
+        "view: Show all bays -> changed",
+        "view: Waiting only -> changed",
+        "view: Grid only -> changed",
+        "view: Airborne only -> changed",
+        "view: Landed only -> changed",
+        "help: About Updraft -> changed"
+      ]
+    },
+    "deadControls": {
+      "pass": true,
+      "count": 0,
+      "controlsChecked": 33,
+      "disabledControls": [
+        "Undo last move"
+      ],
+      "dead": []
+    },
+    "copyLabels": {
+      "pass": true,
+      "controls": [
+        "Skip to the launch queue",
+        "Minimize window",
+        "Maximize window",
+        "Close window",
+        "File",
+        "Edit",
+        "View",
+        "Help",
+        "All bays",
+        "Waiting",
+        "Grid",
+        "Airborne",
+        "Landed",
+        "Log a flight",
+        "Sync tower log",
+        "Reset demo",
+        "Add to waiting",
+        "Move to grid",
+        "Move to grid",
+        "Launch",
+        "Show Waiting bay",
+        "File strip",
+        "File strip"
+      ],
+      "missingCopy": [],
+      "vagueLabels": [],
+      "lorem": false,
+      "placeholderNames": false,
+      "headlines": [
+        "Today's launch queue",
+        "Log a launch",
+        "Waiting",
+        "Grid",
+        "Airborne",
+        "Landed"
+      ],
+      "sampleLabels": [
+        "Sample data"
+      ],
+      "stripTexts": [
+        "10:20 ST-014 WINCH G-CKZ · ASK 21 Mia Fraser · Dual instruction Move to grid",
+        "10:35 ST-015 WINCH G-DHK · K21 Tom Reid · Solo Move to grid",
+        "10:10 ST-013 AERO TOW G-BTX · DISCUS 2 Priya Shah · Solo Launch",
+        "09:05 ST-011 WINCH G-LDN · JUNIOR Sam Okafor · Dual instruction File strip",
+        "09:20 ST-012 AERO TOW G-WRP · LS4 Jo Ellis · Solo File strip"
+      ]
+    },
+    "states": {
+      "pass": true,
+      "reached": {
+        "empty": true,
+        "loading": true,
+        "error": true,
+        "disabled": true,
+        "success": true
+      },
+      "empty": {
+        "airborneOnLoad": {
+          "title": "No gliders airborne.",
+          "cta": "Show Waiting bay",
+          "art": {
+            "w": 168,
+            "h": 105,
+            "label": "air-art-title air-art-desc"
+          }
+        },
+        "landedAfterFiling": {
+          "title": "No flights landed yet.",
+          "cta": "Show Airborne bay",
+          "filed": "2",
+          "count": "0"
+        },
+        "noSearchMatch": {
+          "boardEmptyHidden": false,
+          "heading": "No flights match “zzz”.",
+          "body": "Try a pilot, a registration like G-CKZ, or a strip number like ST-014.",
+          "cta": "Clear search",
+          "status": "No flights match “zzz”."
+        },
+        "perBaySearch": {
+          "waiting": "No match in Waiting.",
+          "grid": "",
+          "airborne": "No match in Airborne.",
+          "landed": "No match in Landed."
+        }
+      },
+      "loading": {
+        "sync": {
+          "button": {
+            "disabled": true,
+            "label": "Syncing…",
+            "spinnerVisible": true
+          },
+          "ariaBusy": "true",
+          "skeletons": 12,
+          "stripsShown": 0,
+          "status": "Syncing tower log…"
+        },
+        "formSave": {
+          "disabled": true,
+          "label": "Adding…",
+          "status": "Adding launch to Waiting…"
+        }
+      },
+      "error": {
+        "formSummary": {
+          "hidden": false,
+          "text": "4 fields need a fix before this launch can be added."
+        },
+        "fields": {
+          "pilot": {
+            "hidden": false,
+            "text": "Enter the pilot's name."
+          },
+          "reg": {
+            "hidden": false,
+            "text": "Enter the glider registration, for example G-CKZ."
+          },
+          "glider": {
+            "hidden": false,
+            "text": "Enter the glider type, for example ASK 21."
+          },
+          "time": {
+            "hidden": false,
+            "text": "Enter a launch time, for example 10:45."
+          }
+        },
+        "duplicate": {
+          "summaryHidden": false,
+          "summaryText": "One field needs a fix before this launch can be added.",
+          "regHidden": false,
+          "regText": "G-NEW is already on the board. File its strip or use another registration.",
+          "regInvalid": "true",
+          "focus": "reg"
+        }
+      },
+      "disabled": {
+        "syncButton": {
+          "disabled": true,
+          "label": "Syncing…",
+          "spinnerVisible": true
+        },
+        "submitButton": {
+          "disabled": true,
+          "label": "Adding…",
+          "status": "Adding launch to Waiting…"
+        },
+        "undoBeforeMove": {
+          "disabled": "true"
+        }
+      },
+      "success": {
+        "movedStrip": "G-CKZ moved to Grid.",
+        "filedStrip": "G-CKZ filed. 4 strips on the board.",
+        "addedFlight": "Added G-NEW · ASK 21 to Waiting.",
+        "syncedLog": "Tower log synced — no new flights. 5 strips on the board.",
+        "undoneMove": "Undid the last move: G-CKZ is back in Landed."
+      }
+    }
+  },
+  "reducedMotion": {
+    "elementsWithMotion": 0,
+    "examples": [],
+    "pass": true
+  }
+}

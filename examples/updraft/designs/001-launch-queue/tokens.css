@@ -1,0 +1,141 @@
+/* Updraft — gliding club launch queue desktop app
+   Design tokens for designs/001-launch-queue. Every color, font, size, space,
+   radius, border, shadow, duration, easing and layout value in styles.css comes
+   from this file. No component CSS lives here. */
+
+:root {
+  /* Color */
+  --color-desk: #1B2632;
+  --color-window: #F5F7F9;
+  --color-window-edge: #0D151D;
+  --color-chrome: #E2E8EE;
+  --color-chrome-deep: #D3DCE5;
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #EEF2F5;
+  --color-ink: #111A22;
+  --color-ink-soft: #2C3D4D;
+  --color-ink-muted: #47586A;
+  --color-navy: #173D5F;
+  --color-navy-hover: #102C46;
+  --color-navy-active: #0B2135;
+  --color-on-navy: #FFFFFF;
+  --color-on-navy-soft: #D6E2EE;
+  --color-line: #C3CED8;
+  --color-line-strong: #647687;
+  --color-butter: #FFE28C;
+  --color-butter-deep: #F2CE6E;
+  --color-sky: #C6E6F2;
+  --color-mint: #C4E9D2;
+  --color-strip-waiting: #FFFFFF;
+  --color-strip-edge: #7C8D9C;
+  --color-rail-waiting: #8FA3B5;
+  --color-rail-grid: #C58B00;
+  --color-rail-airborne: #2D7F9C;
+  --color-rail-landed: #2E7D5B;
+  --color-crimson: #A3123A;
+  --color-crimson-tint: #FBECEF;
+  --color-skeleton: #DCE3EA;
+  --color-skeleton-deep: #CBD5DE;
+  --color-dot-min: #2F8A6B;
+  --color-dot-max: #C58B00;
+  --color-dot-close: #B3203F;
+  --color-focus: #173D5F;
+  --color-focus-on-desk: #FFE28C;
+  --color-backdrop: rgba(10, 16, 22, 0.62);
+
+  /* Desk pattern: self-made 28px dot grid, drawn only with an SVG data URI. */
+  --desk-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='2' cy='2' r='1.1' fill='%23FFFFFF' fill-opacity='0.07'/%3E%3C/svg%3E");
+  --desk-pattern-size: 28px;
+
+  /* Type families */
+  --font-display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+
+  /* Type scale */
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.875rem;
+  --text-xl: 1.125rem;
+  --text-2xl: 1.25rem;
+  --text-3xl: 1.5rem;
+  --text-4xl: 1.875rem;
+
+  /* Weights, leading, tracking */
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --leading-none: 1;
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-normal: 1.4;
+  --leading-relaxed: 1.5;
+  --tracking-wide: 0.04em;
+  --tracking-wider: 0.08em;
+
+  /* Spacing (4px base) */
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  /* Radii, borders, focus */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-window: 10px;
+  --radius-round: 50%;
+  --border-hair: 1px;
+  --border-2: 2px;
+  --focus-width: 3px;
+  --focus-offset: 2px;
+
+  /* Shadows */
+  --shadow-window: 0 28px 70px rgba(6, 11, 17, 0.55);
+  --shadow-strip: 0 1px 0 rgba(17, 26, 34, 0.18), 0 4px 10px rgba(17, 26, 34, 0.10);
+  --shadow-panel: 0 1px 2px rgba(17, 26, 34, 0.06);
+  --shadow-menu: 0 10px 24px rgba(6, 11, 17, 0.28);
+  --shadow-dialog: 0 24px 60px rgba(6, 11, 17, 0.45);
+  --shadow-desk-note: 0 18px 44px rgba(6, 11, 17, 0.45);
+
+  /* Motion */
+  --duration-fast: 140ms;
+  --duration-mid: 220ms;
+  --duration-slow: 320ms;
+  --duration-sync: 700ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --ease-stamp: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Layout */
+  --window-max: 1180px;
+  --desk-pad: 24px;
+  --desk-pad-phone: 8px;
+  --content-pad: 16px;
+  --tap-min: 44px;
+  --titlebar-h: 48px;
+  --bar-h: 44px;
+  --menu-min-w: 208px;
+  --field-min: 130px;
+  --time-width: 112px;
+  --submit-min: 150px;
+  --bay-min: 228px;
+  --search-indent: 34px;
+  --dialog-max: 448px;
+  --art-window: 26px;
+  --empty-art-w: 168px;
+  --dot-size: 13px;
+  --spinner-size: 14px;
+  --skel-h: 150px;
+  --skip-offset: -72px;
+  --rail-height: 4px;
+  --icon-16: 16px;
+  --z-desk-note: 10;
+  --z-skip: 20;
+  --z-menu: 30;
+}
