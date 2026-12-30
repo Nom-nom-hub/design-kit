@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settle — Invoice inbox</title>
+  <meta name="description" content="Settle is a sample invoice approval desk for Fieldnote Studio. Approve, hold or reopen a bill on one ledger line per invoice.">
+  <link rel="stylesheet" href="designs/001-invoice-desk/tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-app-type="web-app">
+  <a class="skip-link" href="#main">Skip to the invoice desk</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="topbar__brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path class="brand-mark__handle" d="M11 7c0-4 10-4 10 0v6H11z"/>
+          <rect class="brand-mark__neck" x="9" y="13" width="14" height="4" rx="2"/>
+          <rect class="brand-mark__base" x="5" y="19" width="22" height="8" rx="3"/>
+          <path class="brand-mark__check" d="M12.5 23l3 3 5.5-5.5"/>
+        </svg>
+        <span class="wordmark">Settle</span>
+        <span class="topbar__divider" aria-hidden="true"></span>
+      </div>
+      <p class="topbar__org">Fieldnote Studio · December 2026</p>
+      <div class="topbar__actions">
+        <button class="btn btn--topbar" id="sync-btn" type="button">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="sync-label">Sync inbox</span>
+        </button>
+        <span class="avatar" title="Mara Tan, studio manager">MT</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace" id="main" tabindex="-1">
+    <section class="desk-head" aria-labelledby="desk-title">
+      <div class="desk-head__text">
+        <h1 id="desk-title">Invoice inbox</h1>
+        <p class="desk-head__total" id="desk-total">4 to approve · £2,940.40 waiting</p>
+      </div>
+      <p class="tag tag--plain">Sample data</p>
+    </section>
+
+    <div class="desk-grid">
+      <section class="ledger" aria-label="Invoices">
+
+        <div class="ledger__bar">
+          <div class="filters" role="group" aria-label="Filter invoices by status">
+            <button class="filter" type="button" data-filter="all" aria-pressed="true">All <span class="filter__count" data-count="all">5</span></button>
+            <button class="filter" type="button" data-filter="to-approve" aria-pressed="false">To approve <span class="filter__count" data-count="to-approve">4</span></button>
+            <button class="filter" type="button" data-filter="on-hold" aria-pressed="false">On hold <span class="filter__count" data-count="on-hold">0</span></button>
+            <button class="filter" type="button" data-filter="approved" aria-pressed="false">Approved <span class="filter__count" data-count="approved">1</span></button>
+          </div>
+          <div class="search">
+            <input class="search__input" id="search" type="search" autocomplete="off" aria-label="Search supplier or invoice number" placeholder="Search supplier or invoice number">
+          </div>
+        </div>
+
+        <p class="desk-status" id="desk-status" role="status" aria-live="polite" tabindex="-1">5 invoices in the desk · 4 waiting for approval.</p>
+
+        <div class="list-error" id="import-error" role="alert" tabindex="-1" hidden></div>
+
+        <div class="list-wrap" id="list-wrap">
+          <ul class="invoice-list" id="invoice-list" aria-label="Invoices"></ul>
+
+          <div class="skeleton" id="list-loading" aria-hidden="true" hidden>
+            <div class="skeleton__row"></div>
+            <div class="skeleton__row"></div>
+            <div class="skeleton__row"></div>
+          </div>
+
+          <div class="empty" id="list-empty" hidden>
+            <svg class="empty__art" viewBox="0 0 168 112" role="img" aria-labelledby="empty-art-title empty-art-desc">
+              <title id="empty-art-title">An open ledger tray with a paperclip and no bills</title>
+              <desc id="empty-art-desc">A hand-drawn white ledger sheet leaning in a pine-green tray, with a paperclip and a small empty tag.</desc>
+              <ellipse class="art-shadow" cx="86" cy="102" rx="64" ry="6"/>
+              <g transform="rotate(-5 84 52)">
+                <rect class="art-paper" x="42" y="10" width="88" height="68" rx="6"/>
+                <path class="art-line" d="M56 28h44"/>
+                <path class="art-line" d="M56 42h58"/>
+                <path class="art-line" d="M56 54h34"/>
+                <path class="art-line art-line--short" d="M56 66h22"/>
+                <path class="art-clip" d="M98 12v24a7 7 0 0 0 14 0V16a5 5 0 0 0 -10 0v22"/>
+              </g>
+              <path class="art-tray" d="M22 76h124l12 24H10z"/>
+              <path class="art-tray-line" d="M36 86h96"/>
+              <rect class="art-tag" x="104" y="84" width="40" height="14" rx="3"/>
+            </svg>
+            <h3 class="empty__title" id="empty-title">No invoices on hold.</h3>
+            <p class="empty__body" id="empty-body">Every logged invoice is in the inbox or approved. Pick a filter to see them.</p>
+            <button class="btn btn--outline" id="empty-action" type="button">Show all invoices</button>
+          </div>
+        </div>
+
+        <p class="ledger__foot" id="ledger-foot">Showing 5 of 5 invoices</p>
+      </section>
+
+      <aside class="side" aria-label="Invoice tools">
+        <section class="panel panel--intro" aria-labelledby="intro-title">
+          <svg class="intro-art" viewBox="0 0 220 132" role="img" aria-labelledby="intro-art-title intro-art-desc">
+            <title id="intro-art-title">An invoice tray with a stamped ledger sheet</title>
+            <desc id="intro-art-desc">A hand-drawn white ledger sheet with ruled lines and a stamped tick stands in a pine-green inbox tray, held by a paperclip, with a lime approval tag.</desc>
+            <ellipse class="art-shadow" cx="112" cy="122" rx="82" ry="6"/>
+            <g transform="rotate(-4 110 64)">
+              <rect class="art-paper" x="56" y="12" width="108" height="86" rx="7"/>
+              <path class="art-line" d="M72 32h44"/>
+              <path class="art-line" d="M72 48h72"/>
+              <path class="art-line" d="M72 62h58"/>
+              <path class="art-line art-line--short" d="M72 76h34"/>
+              <circle class="art-stamp" cx="146" cy="34" r="15"/>
+              <path class="art-tick" d="M139 34l5 5 9-10"/>
+              <path class="art-clip" d="M66 14v30a8 8 0 0 0 16 0V18a6 6 0 0 0 -12 0v28"/>
+            </g>
+            <rect class="art-ribbon" x="150" y="70" width="46" height="20" rx="4" transform="rotate(6 173 80)"/>
+            <path class="art-tray" d="M26 94h164l16 26H12z"/>
+            <path class="art-tray-line" d="M46 107h124"/>
+          </svg>
+          <div class="intro__copy">
+            <h2 id="intro-title">One ledger line per bill</h2>
+            <p>Approve, hold or reopen a bill. The total beside the list follows every row marked To approve.</p>
+            <p class="credit">Illustration: self-made SVG.</p>
+          </div>
+        </section>
+
+        <section class="panel panel--form" aria-labelledby="form-title">
+          <h2 id="form-title">Log an invoice</h2>
+          <p class="panel__hint">Adds a bill to the top of the inbox as To approve.</p>
+          <form id="invoice-form" novalidate>
+            <div class="field">
+              <label class="field__label" for="f-supplier">Supplier</label>
+              <input class="field__input" id="f-supplier" name="supplier" type="text" autocomplete="off" placeholder="Ravenswood Paper" aria-describedby="e-supplier">
+              <p class="field__error" id="e-supplier" hidden></p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label class="field__label" for="f-number">Invoice number</label>
+                <input class="field__input" id="f-number" name="number" type="text" autocomplete="off" placeholder="INV-2041" aria-describedby="e-number">
+                <p class="field__error" id="e-number" hidden></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="f-amount">Amount (£)</label>
+                <input class="field__input" id="f-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="412.00" aria-describedby="e-amount">
+                <p class="field__error" id="e-amount" hidden></p>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-due">Due date</label>
+              <input class="field__input" id="f-due" name="due" type="date" aria-describedby="e-due">
+              <p class="field__error" id="e-due" hidden></p>
+            </div>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <button class="btn btn--primary btn--full" id="add-submit" type="submit">Add to inbox</button>
+            <p class="form-success" id="form-success" role="status" tabindex="-1" hidden></p>
+          </form>
+        </section>
+
+        <details class="panel panel--import" id="import-panel">
+          <summary class="import__summary">Import a supplier list</summary>
+          <div class="import__body">
+            <label class="field__label" for="import-text">Invoice rows</label>
+            <p class="panel__hint" id="import-hint">One invoice per line: Supplier, Invoice number, Amount, Due date (YYYY-MM-DD).</p>
+            <textarea class="field__input import__text" id="import-text" rows="3" aria-describedby="import-hint" spellcheck="false">Larkspur Framing, LF-330, 96.00, 2027-01-19
+Northlight Photographic, NL-508, 240.00, 2027-01-22</textarea>
+            <button class="btn btn--outline btn--full" id="import-submit" type="button" aria-label="Import rows">Import rows</button>
+            <p class="form-success" id="import-success" role="status" hidden></p>
+          </div>
+        </details>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="app-foot">
+    <p>Settle demo · sample data, resets on reload · Illustration and stamp mark: self-made SVG.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
