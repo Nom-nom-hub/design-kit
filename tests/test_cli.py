@@ -14,7 +14,20 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from designkit import __version__  # noqa: E402
-from designkit.init import ASSETS, COMMANDS, COMMAND_DESCRIPTIONS, TEMPLATE_FILES  # noqa: E402
+from designkit.init import (  # noqa: E402
+    AGENTS,
+    ASSETS,
+    COMMANDS,
+    COMMAND_DESCRIPTIONS,
+    TEMPLATE_FILES,
+    planned_files,
+)
+from designkit.integrations import BY_KEY, INTEGRATIONS  # noqa: E402
+
+try:
+    import tomllib
+except ImportError:  # Python 3.9 and 3.10
+    tomllib = None
 
 SLOP_IDS = [f"S-{n:02d}" for n in range(1, 25)]
 SECOND_FAMILY_IDS = [f"S-{n:02d}" for n in range(13, 19)]
@@ -128,17 +141,24 @@ class InitTests(unittest.TestCase):
         self.assertFalse((self.tmp / ".cursor").exists())
         self.assertFalse((self.tmp / ".agents").exists())
 
-    def test_agent_all_writes_all_three(self) -> None:
+    def test_agent_all_writes_every_integration(self) -> None:
         result = run_cli(self.tmp, "init", "--here", "--agent", "all")
         self.assertEqual(result.returncode, 0, result.stderr)
+        expected = planned_files("all")
+        # 9 base files + 325 unique command files across 40 agents and generic.
+        self.assertEqual(len(expected), 334)
+        # The three original agents still get their files.
         self.assertEqual(len(list((self.tmp / ".claude/commands").glob("designkit.*.md"))), 9)
         self.assertEqual(len(list((self.tmp / ".cursor/commands").glob("designkit.*.md"))), 9)
         self.assertEqual(len(list((self.tmp / ".agents/skills").glob("designkit-*/SKILL.md"))), 9)
-        # 9 base files + 27 command files
-        self.assertIn("36 file(s) created, 0 skipped.", result.stdout)
-        self.assertIn("Agent: claude", result.stdout)
-        self.assertIn("Agent: codex", result.stdout)
-        self.assertIn("Agent: cursor", result.stdout)
+        actual = sorted(
+            str(p.relative_to(self.tmp)) for p in self.tmp.rglob("*") if p.is_file()
+        )
+        self.assertEqual(actual, sorted(rel for rel, _, _ in expected))
+        self.assertIn("334 file(s) created, 0 skipped.", result.stdout)
+        for key in AGENTS:
+            self.assertIn(f"Agent: {key} -> ", result.stdout)
+        self.assertIn("Agent: generic -> .designkit/COMMANDS.md (1 file for 9 commands)", result.stdout)
 
     def test_second_run_skips_everything_and_changes_nothing(self) -> None:
         self.assertEqual(run_cli(self.tmp, "init", "--here").returncode, 0)
@@ -219,6 +239,198 @@ class InitTests(unittest.TestCase):
         result = run_cli(self.tmp, "--version")
         self.assertEqual(result.returncode, 0)
         self.assertEqual(result.stdout.strip(), f"designkit {__version__}")
+
+
+class AgentIntegrationTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmp = Path(self._tmp.name).resolve()
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def assert_command_shape(self, key: str, name: str, text: str) -> None:
+        integration = BY_KEY[key]
+        description = COMMAND_DESCRIPTIONS[name]
+        body = (ASSETS / "commands" / f"{name}.md").read_text(encoding="utf-8")
+        self.assertIn(f"# /designkit.{name}", text, f"{key}/{name}")
+        for heading in ("## What it reads", "## What it writes", "## Hard rules", "## Done When"):
+            self.assertIn(heading, text, f"{key}/{name}")
+        if integration.fmt in ("markdown", "prompt"):
+            self.assertTrue(text.startswith(f"---\ndescription: {description}\n---\n\n"), f"{key}/{name}")
+            self.assertTrue(text.endswith(body), f"{key}/{name}")
+        elif integration.fmt == "plain":
+            self.assertEqual(text, body, f"{key}/{name}")
+        elif integration.fmt in ("skill", "markdown-name"):
+            self.assertTrue(
+                text.startswith(
+                    f"---\nname: designkit-{name}\ndescription: {description}\n---\n\n"
+                ),
+                f"{key}/{name}",
+            )
+            self.assertTrue(text.endswith(body), f"{key}/{name}")
+        elif integration.fmt == "toml":
+            if tomllib is not None:
+                parsed = tomllib.loads(text)
+                self.assertEqual(parsed["description"], description, f"{key}/{name}")
+                self.assertEqual(parsed["prompt"], body.rstrip("\n"), f"{key}/{name}")
+            else:  # pragma: no cover
+                self.assertTrue(text.startswith(f'description = "{description}"'), key)
+        elif integration.fmt == "yaml":
+            self.assertTrue(text.startswith("version: 1.0.0\ntitle: "), f"{key}/{name}")
+            self.assertIn(f'title: "Design Kit {name}"\n', text)
+            self.assertIn(f'description: "{description}"\n', text)
+            self.assertIn("prompt: |2\n", text)
+            indented = "\n".join(
+                f"  {line}" if line else "" for line in body.rstrip("\n").split("\n")
+            )
+            self.assertIn(indented, text, f"{key}/{name}")
+
+    def test_integration_table_is_complete_and_well_formed(self) -> None:
+        self.assertEqual(len(INTEGRATIONS), 41)
+        self.assertEqual(len(AGENTS), 41)
+        self.assertEqual(len(set(AGENTS)), 41, "keys must be unique")
+        self.assertEqual(AGENTS[-1], "generic")
+        self.assertEqual(AGENTS[:3], ("claude", "codex", "cursor"))
+        for key in ("windsurf", "hermes", "none"):
+            self.assertNotIn(key, AGENTS)
+        for item in INTEGRATIONS:
+            self.assertRegex(item.key, r"^[a-z][a-z0-9-]*$")
+            self.assertTrue(item.name, item.key)
+            self.assertTrue(item.spec_kit, item.key)
+            self.assertTrue(item.folder and not item.folder.startswith(("/", "~")))
+            self.assertIn("{name}", item.invocation, item.key)
+            self.assertTrue(item.format_label)
+            if item.fmt != "one-file":
+                paths = [item.path(name) for name in COMMANDS]
+                self.assertEqual(len(set(paths)), 9, item.key)
+        # The original three agents keep their folders and file names.
+        self.assertEqual(BY_KEY["claude"].path("design"), ".claude/commands/designkit.design.md")
+        self.assertEqual(BY_KEY["codex"].path("design"), ".agents/skills/designkit-design/SKILL.md")
+        self.assertEqual(BY_KEY["cursor"].path("design"), ".cursor/commands/designkit.design.md")
+        # Tricky Spec Kit folders and extensions, checked against its source.
+        expected = {
+            "copilot": ".github/prompts/designkit.design.prompt.md",
+            "gemini": ".gemini/commands/designkit.design.toml",
+            "tabnine": ".tabnine/agent/commands/designkit.design.toml",
+            "goose": ".goose/recipes/designkit.design.yaml",
+            "cline": ".clinerules/workflows/designkit-design.md",
+            "forge": ".forge/commands/designkit.design.md",
+            "junie": ".junie/commands/designkit-design.md",
+            "firebender": ".firebender/commands/designkit.design.mdc",
+            "kiro": ".kiro/prompts/designkit.design.md",
+            "kimi": ".kimi-code/skills/designkit-design/SKILL.md",
+            "goose_invoke": "goose run --recipe .goose/recipes/designkit.design.yaml",
+            "generic": ".designkit/COMMANDS.md",
+        }
+        self.assertEqual(BY_KEY["copilot"].path("design"), expected["copilot"])
+        self.assertEqual(BY_KEY["gemini"].path("design"), expected["gemini"])
+        self.assertEqual(BY_KEY["tabnine"].path("design"), expected["tabnine"])
+        self.assertEqual(BY_KEY["goose"].path("design"), expected["goose"])
+        self.assertEqual(BY_KEY["goose"].invoke("design"), expected["goose_invoke"])
+        self.assertEqual(BY_KEY["cline"].path("design"), expected["cline"])
+        self.assertEqual(BY_KEY["forge"].path("design"), expected["forge"])
+        self.assertEqual(BY_KEY["forge"].invoke("design"), "/designkit-design")
+        self.assertEqual(BY_KEY["forge"].fmt, "markdown-name")
+        self.assertEqual(BY_KEY["junie"].path("design"), expected["junie"])
+        self.assertEqual(BY_KEY["firebender"].path("design"), expected["firebender"])
+        self.assertEqual(BY_KEY["kiro"].path("design"), expected["kiro"])
+        self.assertEqual(BY_KEY["kimi"].path("design"), expected["kimi"])
+        self.assertEqual(BY_KEY["kimi"].invoke("design"), "/skill:designkit-design")
+        self.assertEqual(BY_KEY["codex"].invoke("design"), "$designkit-design")
+        self.assertEqual(BY_KEY["copilot"].invoke("design"), "/designkit.design")
+        self.assertEqual(BY_KEY["generic"].path("anything"), expected["generic"])
+        # Shared skills folder: five agents read .agents/skills.
+        shared = [i.key for i in INTEGRATIONS if i.folder == ".agents/skills" and i.fmt == "skill"]
+        self.assertEqual(sorted(shared), ["antigravity", "codex", "docker-agent", "muse", "zed"])
+
+    def test_every_key_is_accepted_and_files_land_in_the_right_place(self) -> None:
+        base = {".designkit/memory/constitution.md"} | {
+            f".designkit/templates/{name}" for name in TEMPLATE_FILES
+        } | {".designkit/scripts/new_design.py"}
+        for item in INTEGRATIONS:
+            with self.subTest(agent=item.key):
+                project = self.tmp / item.key
+                project.mkdir()
+                result = run_cli(project, "init", "--here", "--agent", item.key)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                expected = {item.path(name) for name in COMMANDS}
+                if item.fmt == "one-file":
+                    expected = {item.path("all")}
+                    self.assertEqual(expected, {".designkit/COMMANDS.md"})
+                actual = {
+                    str(p.relative_to(project))
+                    for p in project.rglob("*")
+                    if p.is_file()
+                }
+                self.assertEqual(actual, base | expected, item.key)
+                if item.fmt == "one-file":
+                    text = (project / ".designkit/COMMANDS.md").read_text(encoding="utf-8")
+                    self.assertTrue(text.startswith("# Design Kit commands\n"), item.key)
+                    self.assertIn("## The nine commands", text)
+                    self.assertIn(".designkit/COMMANDS.md", text)
+                    for name in COMMANDS:
+                        self.assertIn(f"# /designkit.{name}", text)
+                        self.assertIn(COMMAND_DESCRIPTIONS[name], text)
+                        self.assertIn(f"| `{name}` | ask your agent to run {name} from .designkit/COMMANDS.md |", text)
+                    table_rows = [line for line in text.splitlines() if line.startswith("| `")]
+                    self.assertEqual(len(table_rows), 9)
+                    self.assertIn("10 file(s) created, 0 skipped.", result.stdout)
+                    self.assertIn(
+                        "Agent: generic -> .designkit/COMMANDS.md (1 file for 9 commands)",
+                        result.stdout,
+                    )
+                else:
+                    for name in COMMANDS:
+                        rel = item.path(name)
+                        text = (project / rel).read_text(encoding="utf-8")
+                        self.assert_command_shape(item.key, name, text)
+                    self.assertIn("18 file(s) created, 0 skipped.", result.stdout)
+
+    def test_agent_all_skips_existing_files_and_keeps_edits(self) -> None:
+        first = run_cli(self.tmp, "init", "--here", "--agent", "all")
+        self.assertEqual(first.returncode, 0, first.stderr)
+        edited = {
+            ".claude/commands/designkit.tasks.md": "my tasks command\n",
+            ".agents/skills/designkit-design/SKILL.md": "my shared skill\n",
+            ".gemini/commands/designkit.review.toml": "my toml\n",
+            ".designkit/COMMANDS.md": "my plain file\n",
+        }
+        for rel, content in edited.items():
+            (self.tmp / rel).write_text(content, encoding="utf-8")
+        second = run_cli(self.tmp, "init", "--here", "--agent", "all")
+        self.assertEqual(second.returncode, 0, second.stderr)
+        self.assertIn("0 file(s) created, 334 skipped.", second.stdout)
+        for rel, content in edited.items():
+            self.assertEqual((self.tmp / rel).read_text(encoding="utf-8"), content, rel)
+            self.assertIn(f"skip     {rel} (already exists, not changed)", second.stdout)
+
+    def test_generic_writes_no_agent_folders(self) -> None:
+        result = run_cli(self.tmp, "init", "--here", "--agent", "generic")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue((self.tmp / ".designkit/COMMANDS.md").is_file())
+        for folder in (".claude", ".cursor", ".agents", ".github", ".gemini"):
+            self.assertFalse((self.tmp / folder).exists(), folder)
+
+    def test_agents_command_lists_every_key_folder_and_invocation(self) -> None:
+        result = run_cli(self.tmp, "agents")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("supports 40 agents plus generic (41 keys)", result.stdout)
+        lines = [line for line in result.stdout.splitlines() if line.strip()]
+        data = lines[1:]
+        self.assertEqual(len(data), len(INTEGRATIONS))
+        for item, line in zip(INTEGRATIONS, data):
+            self.assertTrue(line.startswith(item.key + " "), line)
+            self.assertIn(item.path("<name>"), line)
+            self.assertIn(item.invoke("<name>"), line)
+        self.assertTrue(data[0].startswith("claude"))
+        self.assertTrue(data[-1].startswith("generic"))
+
+    def test_designkit_agents_works_without_a_project_folder(self) -> None:
+        with tempfile.TemporaryDirectory() as empty:
+            result = run_cli(Path(empty), "agents")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("claude", result.stdout)
 
 
 class InstalledAssetTests(unittest.TestCase):
@@ -461,8 +673,8 @@ class InstalledAssetTests(unittest.TestCase):
         self.assertIn("App screens (`S-19` to `S-24`)", analyze_cmd)
         self.assertIn("no dead control", implement_cmd)
 
-    def test_cli_version_is_three_oh(self) -> None:
-        self.assertEqual(__version__, "0.3.0")
+    def test_cli_version_is_four_oh(self) -> None:
+        self.assertEqual(__version__, "0.4.0")
 
     def test_bar_to_clear_is_a_positive_gate_in_template_and_review(self) -> None:
         constitution = (ASSETS / "templates/constitution-template.md").read_text(encoding="utf-8")
