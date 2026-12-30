@@ -1,7 +1,7 @@
 # Direction: Potluck landing page
 
-> Design folder: designs/001-potluck-landing | Status: PASS | Date: 2026-12-29 | Round 2 rewrite
-> Inputs: design.md, constitution.md (v2.0.0), reference screenshots. Output: this file + `tokens.css`.
+> Design folder: designs/001-potluck-landing | Status: PASS | Date: 2026-12-30 | Round 4 B-004 pass
+> Inputs: design.md, constitution.md (v3.0.0), reference screenshots. Output: this file + `tokens.css`. The page, tokens and styles are unchanged from round 2.
 > The app must take every color, font, size, space, radius, shadow and duration from `tokens.css`. No raw hex or px font sizes in `after/styles.css`.
 
 ## 1. The one idea (B-001)
@@ -57,23 +57,23 @@ Scale: 12 / 14 / 17 / 18 / 24 / 30 / 40 / 48 / 68 px. No Inter, no serif, no edi
 - Alignment: every heading, paragraph and list item is left-aligned (39 of 39 nodes measured start-aligned, 0 centered).
 - Motion: entrance 420ms ease-out (typed card +80ms), stamp 240ms `cubic-bezier(0.34, 1.56, 0.64, 1)`, hover/press 140ms; reduced motion removes all transitions and animations.
 
-## 5. References (from design.md)
+## 5. References (B-004)
 
-| # | Site | What was taken |
-|---|------|----------------|
-| 1 | https://www.papier.com | Physical paper objects: card edges, tape, printed rules. |
-| 2 | https://teenage.engineering | Product UI large and upfront, hard offset blocks, mono labels. |
-| 3 | https://www.kingarthurbaking.com | Index-card recipe layout: red rules, ingredient list, handwritten margin notes. |
+| # | Reference (name + URL or exact product) | Borrowed trait (layout / type / color / motion) | Why it fits this product | Where it shows (token / layout / selector) |
+|---|------------------------------------------|--------------------------------------------------|--------------------------|--------------------------------------------|
+| 1 | Papier (https://www.papier.com) | Layout: stationery cards shown as physical paper objects: rounded card edges, ink outline and printed rules. | Paper Spoon sells a box of paper recipe cards, so the cards must read as handled paper on a table, not as UI tiles. | `.scan-card` and `.typed-card` (`--radius-lg` 16px, `--border-strong` 2px `--color-ink` outline), `.scan-card__top` 3px `--color-red` printed top rule, `.scan-card::after` blue stain ring; card shapes with red top rules in the box SVG. |
+| 2 | Teenage Engineering (https://teenage.engineering) | Layout and type: the product shown large and up front on a flat full-bleed colour field, with small technical labels that name its parts. | A recipe box is a small physical tool; one object per flat band with tab-like labels shows the card pair, the phone and the box as objects, not a feature list. | Flat bands `.band--cobalt`, `.band--yellow`, `.band--ink`; hero `.split__stage` card pair and `.phone` in the cook band; small labels `.kicker`, `.scan-card__label`, `.typed-card__label`, `.fix-chip__tag`, `.phone__bar`, `.cook-step__num` (`--font-label` IBM Plex Mono 500, 12px, uppercase, `--tracking-wide` 0.08em). |
+| 3 | King Arthur Baking (https://www.kingarthurbaking.com) | Layout and color: recipe page order (title, ingredient list, then notes) with red as a separate accent for labels and rules, never body text. | Cooks already read a recipe as title, ingredients, then note; the product is a recipe card, so the page follows that order and red marks only where the cook must look. | `.scan-card__title`/`.typed-card__title` then `.scan-card__list`/`.typed-card__list` then `.scan-card__note` (`border-left: 3px solid var(--color-red)`); red only on marks: `.scan-card__top` 3px rule, `.scan-card__word` dashed crimson box, `.typed-amount` underline, `#fix-status` text, `.box__item` top rule, form error text (`--color-red`). |
 
-Not copied: no reference's colors, fonts, copy or screenshots are reused. The self-made SVG illustration is original.
+All three borrowed traits are visible on the after page; none was dropped. Not copied: no reference's colors, fonts, copy or screenshots are reused. The self-made SVG illustration is original. This pass changed only the documentation: the page, tokens and styles are unchanged from round 2.
 
 ## 6. Token map
 
 75 tokens in `tokens.css`: 21 colors, 4 font families, 9 type sizes, 4 line heights, 1 tracking, 4 weights, 9 spaces, 4 radii, 3 borders, 6 shadows, 4 durations, 2 easings, 5 layout (`--container-max`, `--gutter`, `--measure`, `--tap-min`, `--focus-offset`). All 75 are used in `after/styles.css`; 0 unused, 0 undefined, 0 raw hex, 0 raw px font sizes.
 
-## 7. Gate table: the 33-rule review gate
+## 7. Gate table: the 41-rule review gate
 
-Each rule is checked on the built page; evidence is in `review.md` and `analyze-report.md`.
+Rules: `C-001` to `C-004`, `B-001` to `B-005`, `A-001` to `A-008` and `S-01` to `S-24`. Each rule is checked on the built page; evidence is in `review.md` (round 4) and `analyze-report.md` (round 2 numbers). `S-19` to `S-24` are app-screen rules and are n/a on this landing page.
 
 | Rule | Name | Result |
 |------|------|--------|
@@ -98,12 +98,21 @@ Each rule is checked on the built page; evidence is in `review.md` and `analyze-
 | B-001 | Named idea sentence | Pass: section 1 above; repeated in `review.md` and hero headline. |
 | B-002 | "What is the one thing you remember?" | Pass: the yellow fix chip on the typed card beside the stained scan; answered in `review.md`. |
 | B-003 | "Where does the page show the product doing its job?" | Pass: hero `figure#try` (scan/typed pair, fix chip), `#cook` phone (4 tappable steps), `#box` form (empty/error/success/disabled). |
+| B-004 | Named real references: borrowed trait, fit reason, where it shows | Pass: section 5 names Papier, Teenage Engineering and King Arthur Baking, each with URL, borrowed trait, fit reason and selectors; all three traits are visible on the page. |
+| B-005 | Copy pass: real words, labels match actions, no invented numbers | Pass: real Paper Spoon copy; `review.md` copy table; verifier `copySignals`: lorem 0, placeholder names 0, vague labels 0, filler 0; sample content marked. |
+| S-19 | Fake or decorative chrome | n/a: landing page. No app screen; `fakeChrome: []`; no browser bar, title bar or device status bar. |
+| S-20 | Rows of big stat cards as the dashboard | n/a: landing page. No app screen; `statCardRows: []`. |
+| S-21 | Dead controls | n/a: landing page (app-screen rule). Page-level check passes: 18 controls, 0 dead, 0 placeholder links, 0 missing anchors. |
+| S-22 | List, table or form without its states | n/a: landing page (app-screen rule). The box form has empty, error, success and disabled states; loading n/a: no network request. |
+| S-23 | Marketing chrome or density inside an app screen | n/a: landing page. No app screen; hero and bands are the landing page itself. |
+| S-24 | Static app mock | n/a: landing page. No app screen; `#fix-chip`, `.cook-step` and `#recipe-form` show the product working. |
 
 ## 8. Direction approval
 
 - [x] One named idea in one sentence (B-001)
 - [x] Palette chosen for this product, with contrast ratios
 - [x] Type roles with families, weights and sizes
-- [x] References listed with what was taken
-- [x] Gate table checked against the expanded 33-rule list
-- Cleared for `tasks`: yes (owner, 2026-12-29)
+- [x] References listed with borrowed trait, fit reason and where it shows (B-004)
+- [x] Gate table checked against the 41-rule list (S-01 to S-24, B-001 to B-005; S-19 to S-24 n/a: landing page)
+- [x] Copy pass checked against B-005
+- Cleared for `tasks`: yes (owner, 2026-12-29); B-004 and the v0.3.0 gate re-checked in round 4 (2026-12-30)

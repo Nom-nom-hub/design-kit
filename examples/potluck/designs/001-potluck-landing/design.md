@@ -1,6 +1,6 @@
 # Design: Potluck landing page
 
-> Design ID: 001 | Slug: potluck-landing | Status: clarified | Date: 2026-12-29 | Round 2 rewrite
+> Design ID: 001 | Slug: potluck-landing | Status: clarified | Date: 2026-12-29 | Round 2 rewrite; round 4 reference pass 2026-12-30
 > Flow: `design.md` -> `clarify` -> `direction.md` + `tokens.css` -> `tasks.md` -> `checklist.md` -> implement -> `review.md`
 > This file says WHAT and WHY. No tech choices: no hex colors, no font names, no frameworks, no CSS libraries.
 
@@ -24,13 +24,15 @@ A one-page site for Paper Spoon, a family recipe box: a visitor must SEE the pro
 - The product is on the table, not described in a list: a real scan card, a real typed card with a tap-to-fix chip, a real phone running cook mode.
 - Dry, specific, kitchen-table humor ("No pinching with floury fingers."), never a platform promise.
 
-## 4. Real references (3, never invented)
+## 4. Real references (3, never invented) — B-004
 
-| # | Site (real URL) | Take | Do not take |
-|---|-----------------|------|-------------|
-| 1 | https://www.papier.com | Stationery shown as physical paper objects with visible card edges, tape and printed rules. | Carousel-led hero, promotional badge rows, urgency messaging. |
-| 2 | https://teenage.engineering | Product UI shown large and upfront, hard offset blocks, mono labels, single-purpose fields. | Near-black minimalism, cryptic product names, tiny text. |
-| 3 | https://www.kingarthurbaking.com | Index-card recipe layout: red rules, ingredient lists, handwritten margin notes. | Dense mega-nav, ads, long editorial articles. |
+| # | Reference (name + URL or exact product) | What is borrowed (layout / type / color / motion) | Why it fits this product | Do not take |
+|---|------------------------------------------|---------------------------------------------------|--------------------------|-------------|
+| 1 | Papier (https://www.papier.com) | Layout: stationery cards shown as physical paper objects: rounded card edges, ink outline and printed rules. | Paper Spoon sells a box of paper recipe cards, so the cards on the page must read as handled paper on a table, not as UI tiles. | Carousel-led hero, promotional badge rows, urgency messaging. |
+| 2 | Teenage Engineering (https://teenage.engineering) | Layout and type: the product shown large and up front on a flat full-bleed colour field, with small technical labels that name its parts. | A recipe box is a small physical tool; giving the card pair, phone and box one flat band each with tab-like labels shows the objects themselves, not a feature list. | Near-black minimalism, cryptic product names, tiny text. |
+| 3 | King Arthur Baking (https://www.kingarthurbaking.com) | Layout and color: recipe page order (title, ingredient list, then notes) with red as a separate accent for labels and rules, never for body text. | Cooks already read a recipe as title, ingredients, then note, and red should mark only the place to look (the wrong word, the note, an error). | Dense mega-nav, ads, long editorial articles. |
+
+All three borrowed traits are visible on the after page; `direction.md` section 5 gives the exact selector or token for each. Nothing is copied: no reference's colors, fonts, copy or screenshots are reused.
 
 ## 5. Content
 
@@ -162,7 +164,7 @@ If only P1 ships, the page still tells the whole story: promise, scanned vs type
 - [ ] Two cook steps tapped move the progress to "2 of 4 steps done" and the bar to 50%.
 - [ ] At 360px wide the header links and form wrap inside the viewport (scrollWidth equals 360).
 - [ ] At 1440px wide the scan card and typed card sit side by side without clipping words.
-- [ ] Zero slop findings under S-01 to S-18 and both bar questions answered with evidence.
+- [ ] Zero slop findings under S-01 to S-24 (S-19 to S-24 n/a: landing page) and all bar rules B-001 to B-005 answered with evidence.
 - [ ] Console errors and failed requests are 0 at both widths.
 - [ ] The lowest text contrast ratio on the page is at least 4.5:1 and zero text nodes fail.
 

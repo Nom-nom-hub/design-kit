@@ -121,13 +121,29 @@ The Paper Spoon after page stays unchanged as the website / landing page example
 | `S-01` to `S-18`, `B-001` to `B-003` | Pass | Still 0 slop findings; both bar questions answered with selectors and measured states. |
 | Measurable checks (new verifier re-run) | Pass | Overflow none at 360 and 1440; contrast 5.71:1, 0 of 73 fail (+1 placeholder); taps 0 of 19 fail, smallest 57x44; 200% zoom pass; console 0; reduced motion 0 moving; `placeholderLinks` 0, `missingAnchorTargets` 0, `statCardRows` 0, `fakeChrome` 0. |
 
-So round 2 fails the new direction check (`B-004`), not the copy pass (`B-005`). Its round 2 review stays as the historical record; this regrade and the note in `examples/potluck/README.md` are the v0.3.0 record.
+So round 2 fails the new direction check (`B-004`), not the copy pass (`B-005`). This subsection is the round 3 regrade record. Round 4 below fixes the documentation gap, and Paper Spoon now passes v0.3.0 with no page change.
 
 ### Docs (PR #11)
 
 - Root `README.md`: v0.3.0 overview, updated command table, slop family 3, `B-004` and `B-005`, examples for every app type with screenshots, page paths and measured tables, and the Paper Spoon regrade.
 - `examples/potluck/README.md`: "Round 3 regrade" section.
 - This changelog.
+- `gh-pages` was not touched.
+
+### Round 4: Paper Spoon passes B-004
+
+Round 4 closes the one gap left by the round 3 regrade: Paper Spoon is the kit's flagship landing page, and under v0.3.0 it failed `B-004`. A real B-004 pass on the page as built found three named real references whose borrowed traits were already visible on the page. No page file, token or style changed; the gap was documentation only.
+
+- References (`B-004`), now in `design.md` section 4 and `direction.md` section 5 with borrowed trait, fit reason and where it shows:
+  - Papier (https://www.papier.com): layout, stationery cards as physical paper objects (rounded card edges, ink outline, printed rules) -> `.scan-card`, `.typed-card`, `.scan-card__top`, `.scan-card::after`.
+  - Teenage Engineering (https://teenage.engineering): layout and type, the product shown large and up front on a flat full-bleed colour field with small technical labels naming its parts -> `.band--cobalt` / `.band--yellow` / `.band--ink`, `.split__stage`, `.phone`, `.kicker`, `.scan-card__label`, `.typed-card__label`, `.phone__bar`, `.cook-step__num`.
+  - King Arthur Baking (https://www.kingarthurbaking.com): layout and color, recipe page order (title, ingredient list, notes) with red as a separate accent for labels and rules only -> card title/list/note blocks, `--color-red` marks (`.scan-card__top`, `.scan-card__word`, `.typed-amount`, `#fix-status`, `.box__item`).
+- Paper Spoon constitution: v2.0.0 to v3.0.0, adding slop family 3 (`S-19` to `S-24`, n/a on a landing page), `B-004` and `B-005`.
+- `direction.md`: section 5 replaced with the B-004 reference table; gate table now 41 rules (`S-01` to `S-24`, `B-001` to `B-005`; `S-19` to `S-24` n/a: landing page).
+- Review re-run under v0.3.0 (`designs/001-potluck-landing/review.md`): **PASS**, 0 critical / high / medium / low, 0 slop findings, `B-001` to `B-005` pass, `S-19` to `S-24` n/a: landing page.
+- Re-measured with the v0.3.0 verifier in real Chromium 161.0.8219.4; numbers unchanged: overflow none at 360 and 1440, contrast 5.71:1 (0 of 73 fail, +1 placeholder passes), taps 0 of 19 (smallest 57x44), 200% zoom pass, console 0, reduced motion 0 moving, copy signals lorem 0 / placeholder names 0 / vague labels 0 / filler 0, fix chip and cook mode work, all box states reached.
+- Other examples: Settle, Updraft and Wren already have B-004 tables with borrowed trait, fit reason and where it shows, and every trait shows on their running screens; their designs were not changed.
+- Docs: `examples/potluck/README.md` (round 4 regrade), root `README.md` (example table and Paper Spoon section), this changelog. Kit version stays 0.3.0; no kit rule, template or command changed.
 - `gh-pages` was not touched.
 
 ## v0.2.0 - Round 2: the "tasteful" slop family, the bar to clear, and a rebuilt demo

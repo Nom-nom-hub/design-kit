@@ -1,7 +1,7 @@
 # Design Constitution
 
-> Version: 2.0.0 | Ratified: 2026-12-29 | Last amended: 2026-12-29
-> Status: Ratified. This is the Paper Spoon project constitution for the Design Kit demo.
+> Version: 3.0.0 | Ratified: 2026-12-29 | Last amended: 2026-12-30
+> Status: Ratified for Paper Spoon, the family recipe box landing page (website / landing page). Baseline rules A-001 to A-008, B-001 to B-005 and S-01 to S-24 are kept unchanged; S-19 to S-24 are app-screen rules and are n/a on this landing page.
 > This file holds the project's look rules. `design`, `direction`, `analyze`, `implement` and `review` read it. `review` grades every page against it.
 
 ## How this file changes
@@ -11,8 +11,8 @@
 - Version uses semantic versioning: MAJOR = a rule is removed or reversed; MINOR = a rule is added; PATCH = wording only.
 - First ratification is 1.0.0. Every change updates **Last amended**, bumps **Version**, and adds a row to the Amendment log.
 - Rules must be checkable. No "modern", "clean", "sleek" or "beautiful" without a number or a test.
-- The baseline slop rules `S-01` to `S-18` must stay. Add project-specific rules as `S-19`, `S-20`, ...
-- The bar rules `B-001` to `B-003` must stay.
+- The baseline slop rules `S-01` to `S-24` must stay. Add project-specific rules as `S-25`, `S-26`, ...
+- The bar rules `B-001` to `B-005` must stay.
 
 ## 1. Core principles
 
@@ -47,6 +47,9 @@ These are fixed minimums. `direction.md` and `review.md` must not go below them 
 
 These patterns make a site look like generic AI output. `review` checks every rule and cites the rule number. A FAIL here is CRITICAL unless it appears in the approved violations table of direction.md.
 
+<!-- Three families: S-01 to S-12 are the loud AI defaults; S-13 to S-18 are the "tasteful" defaults;
+     S-19 to S-24 are the app-screen defaults (n/a on this landing page, which has no app screen). -->
+
 | ID | Rule | What it looks like (so an agent can spot it) |
 |----|------|----------------------------------------------|
 | S-01 | MUST NOT use a purple or blue gradient hero. | The first screen has `linear-gradient(...)` in indigo, violet, purple or blue (for example `#667eea -> #764ba2` or `#6366f1 -> #2563eb`), often with white centered text. Check computed `background-image` on the hero. |
@@ -67,8 +70,14 @@ These patterns make a site look like generic AI output. `review` checks every ru
 | S-16 | MUST NOT make the entire look out of words and rules. | Only type, borders, hairlines and flat color fills: 0 images, 0 drawn illustrations (SVG with role `img` or 96px+), 0 rendered product UI, 0 texture or pattern layers, and 0 keyframe animations (color-only hover transitions do not count). If removing the words leaves an empty page, it is slop. |
 | S-17 | MUST NOT use a numbered 1-2-3 "how it works" list as the main proof. | A section headed "How it works" or "Three steps" that is an ordered list or row of exactly 3 numbered items, each a short title and a line of copy, with no product UI, image or demo inside it. Steps that only explain the product in words are not proof. |
 | S-18 | MUST NOT use two pricing cards side by side as the pricing section. | Exactly 2 equal plan cards in one row at desktop width (stacked on phone), each with a price, a short feature list and its own button, usually "Free" next to "Pro" or "Family" with one card highlighted. Count the cards that contain a price and a button. |
+| S-19 | MUST NOT put fake or decorative chrome on a screen. | A web page or mobile app with a fake browser bar, fake window title bar, fake traffic-light dots, fake address bar or fake device status bar that does nothing. Only a desktop app gets window chrome, and it must be real (`S-23`). Check the DOM: `[data-titlebar]`, `[data-window-controls]` or a traffic-light dot cluster outside a desktop app window is a hit. |
+| S-20 | MUST NOT use rows of big stat cards as the dashboard. | Three or more equal cards in one row, each with a large number (24px+) and a label, as the first or main content of an app screen. A total or count as one line of text beside the list is fine. Check the first two viewports for a row of 3+ equal cards with big numbers. |
+| S-21 | MUST NOT ship dead controls. | A dead control: any visible button, link, tab, toggle, menu item or icon button that does nothing when used: `href="#"`, a click that changes nothing visible, a menu item with no effect, a "coming soon" control, or a disabled primary button hiding a missing feature. Every control does what its label says and shows a visible result. If it cannot work, remove it. |
+| S-22 | MUST NOT ship a list, table or form without its states. | A list or table with no designed empty state (one that teaches the first step), or no loading or error state where a real wait or request can occur; a form with no inline error, no busy or disabled state while it works, or no success outcome. States must be reachable on the running screen, not commented out. Write "n/a: <reason>" only when a state cannot occur, for example a list with no wait and no request. |
+| S-23 | MUST NOT use marketing-site chrome or density inside an app screen. | Hero headline, marketing footer, landing-page section gaps (64px+), centered pitch columns, or marketing feature cards inside the workspace; workspace body text outside 13-16px, workspace headings over 28px, h1 over 40px, or table rows outside 32-48px in a desktop app. Chrome must fit the app type: a desktop app has a real title bar, working window controls and a menu bar; a web app has a workspace top bar; a mobile app has a bottom tab bar (or equivalent thumb bar) with 44px+ targets at 360px. Never copy a website's marketing left rail into a desktop app. |
+| S-24 | MUST NOT ship a static app mock. | An app screen you can only look at: every control is decorative, or the list, form or settings cannot change. Every app screen has a real task and at least one working control in the first viewport whose action changes visible data or state (filter, add, edit, toggle, move, save). Read-only is fine for a report screen only when the task itself is reading the report. |
 
-S-01 to S-12 are the loud AI defaults; S-13 to S-18 are the "tasteful" defaults that slip past a list that only bans the loud ones. A page can pass S-01 to S-12 and still be taste-free: that is what happened to the v0.1 after page.
+S-01 to S-12 are the loud AI defaults; S-13 to S-18 are the "tasteful" defaults that slip past a list that only bans the loud ones. A page can pass S-01 to S-12 and still be taste-free: that is what happened to the v0.1 after page. S-19 to S-24 are the app-screen defaults; on this landing page they are n/a: there is no app screen, only the landing page and its in-page product demos.
 
 ## 5. The bar to clear
 
@@ -77,10 +86,13 @@ A page is not done when the slop list is clean. It must also clear this positive
 - `B-001` MUST: Every screen has ONE named idea that its direction was built around, written in `direction.md` section 1 as one sentence a stranger could repeat: "The page that ...". One idea, not a list of qualities. It names something a person can see on the screen (a visual, a working control, a layout), never a mood.
 - `B-002` MUST: The screen shows the product doing its job: a rendered UI, product output or live demo with real sample content, visible in the first viewport (or immediately after the copy at phone width). Text that describes the product is not the product.
 - `B-003` MUST: `review.md` answers both questions with visible evidence: "What is the one thing you remember?" and "Where does the page show the product doing its job?" Each answer names a concrete element, state or interaction on the running page, with a selector or measured value. An empty answer, a restatement of the brief, or a mood word alone ("clean", "warm", "modern", "editorial", "minimal", "bold", "beautiful", "sleek", "polished", "elegant", "tasteful", "premium", "cozy", "refined", "calm") is a CRITICAL FAIL.
+- `B-004` MUST: `design.md` and `direction.md` cite at least TWO named real reference sites or products. Each reference gives the name and a working URL (or the exact product and platform, for example "Things 3 for Mac"), what is specifically borrowed (at least one of layout, type, color or motion, with the exact trait), and one sentence on why it fits this product. Generic or unnamed references ("clean and modern", "SaaS dashboards", "Dribbble inspiration", "Apple-like", "minimal"), a reference with no borrowed trait, or a reference with no fit reason is a CRITICAL FAIL in `direction` and `review`. The review checks that each borrowed trait is visible on the running screen, or notes why it was dropped.
+- `B-005` MUST: Copy pass. Every visible word is real copy for this product: no lorem ipsum, no filler ("unlock the power of", "take it to the next level", "seamlessly", "elevate"), no placeholder names ("Acme", "John Doe", "Item 1", "Company Name") unless the product sells templates, and no "coming soon" filler. Every button, tab, menu item and control label names what happens when it is used ("Add invoice", "Move to airborne", "Save note"), never a vague "Submit", "Continue", "Get started", "Learn more", "Click here" or "OK" where a real verb exists. Every headline names one concrete thing. Every number, price, count and claim is true, computed from the data on the screen, or marked as sample content. A copy finding (filler text, a vague label, a label that does not match the action, an invented number) is a review failure: CRITICAL for filler, a label that does not match the action, or an invented number; HIGH for a vague label. Either one makes the verdict FAIL.
 
 ## 6. Amendment log
 
 | Version | Date | Change | By |
 |---------|------|--------|----|
 | 1.0.0 | 2026-12-29 | Ratified for the Paper Spoon demo. Core principles and design defaults filled; accessibility floors A-001 to A-008 and slop list S-01 to S-12 kept as written. | Teck |
+| 3.0.0 | 2026-12-30 | Added slop family 3 (S-19 to S-24, n/a on this landing page), named references B-004 and copy pass B-005. Paper Spoon's page, palette and type are unchanged. | Teck |
 | 2.0.0 | 2026-12-29 | Round 2 after a taste-free v0.1 pass. Added slop family 2 (S-13 to S-18) and the positive gate B-001 to B-003. Reversed the palette and type defaults (C-002, C-004) from cream + brick red + Fraunces to cobalt + butter yellow + Anton/Space Grotesk/Caveat/IBM Plex Mono, and anchored C-001 on the working scan/type/fix demo. | Teck |
