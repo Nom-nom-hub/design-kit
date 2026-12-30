@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Wren is a phone bird log: log a sighting in three taps and stamp each species onto a hand-drawn life list.">
+  <title>Wren — phone bird log (mobile app demo)</title>
+  <link rel="stylesheet" href="designs/001-bird-log/tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-app-type="mobile-app">
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="glyph-wren" viewBox="0 0 120 84">
+      <path d="M9 71 C 34 64, 76 66, 112 58" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <path d="M94 62 C 102 54, 108 56, 111 50" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M46 40 L16 20 L20 44 L40 52 Z" fill="currentColor"/>
+      <ellipse cx="58" cy="44" rx="25" ry="19" fill="var(--color-art-teal)"/>
+      <path d="M50 52 C 62 60, 78 56, 83 42 C 78 48, 62 50, 50 52 Z" fill="var(--color-art-marigold)"/>
+      <circle cx="80" cy="31" r="13" fill="var(--color-art-teal)"/>
+      <path d="M92 30 L106 33 L92 37 Z" fill="var(--color-art-marigold)"/>
+      <circle cx="84" cy="28" r="2.2" fill="var(--color-art-paper)"/>
+      <circle cx="84.6" cy="28" r="1.1" fill="currentColor"/>
+      <path d="M44 36 C 56 30, 68 34, 72 43 C 63 48, 52 50, 43 46 Z" fill="currentColor"/>
+      <path d="M58 60 L56 70 M67 60 L69 70" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M60 32 l4 2 M62 37 l4 2 M64 42 l4 1" fill="none" stroke="var(--color-art-ink)" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/>
+    </symbol>
+    <symbol id="glyph-leaf" viewBox="0 0 24 24">
+      <path d="M5 19 C 5 10, 11 5, 20 4 C 19 13, 14 19, 5 19 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M5 19 C 9 14, 13 10, 18 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="glyph-wave" viewBox="0 0 24 24">
+      <path d="M3 9 C 6 5, 9 5, 12 9 S 18 13, 21 9 M3 15 C 6 11, 9 11, 12 15 S 18 19, 21 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="glyph-tree" viewBox="0 0 24 24">
+      <path d="M12 3 L17 10 H14 L19 16 H5 L10 10 H7 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M12 16 V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="glyph-today" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="glyph-list" viewBox="0 0 24 24">
+      <path d="M5 7h14M5 12h14M5 17h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="18.5" cy="17" r="1.6" fill="currentColor"/>
+    </symbol>
+    <symbol id="glyph-pin" viewBox="0 0 24 24">
+      <path d="M12 21 C 12 21, 5 14.5, 5 9.5 A 7 7 0 0 1 19 9.5 C 19 14.5, 12 21, 12 21 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="12" cy="9.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to sightings</a>
+
+  <div class="stage">
+    <div class="app" id="app">
+      <header class="app-header">
+        <div class="brand">
+          <svg class="brand__mark" viewBox="0 0 120 84" role="img" aria-label="Wren field mark: a small wren on a twig">
+            <use href="#glyph-wren"></use>
+          </svg>
+          <span class="brand__text">
+            <span class="brand__name">Wren</span>
+            <span class="brand__date">Saturday 29 December</span>
+          </span>
+        </div>
+        <span class="tag tag--sample">Sample field notes</span>
+      </header>
+
+      <main class="app-main" id="main" tabindex="-1">
+        <!-- TODAY -->
+        <section class="panel" id="panel-today" data-panel="today" aria-labelledby="today-title">
+          <div class="panel__head">
+            <p class="eyebrow">Field log · Mill pond walk</p>
+            <h1 id="today-title" tabindex="-1">Today's sightings</h1>
+            <p class="count-line" id="today-count">3 sightings · 6 birds logged today</p>
+          </div>
+
+          <figure class="memo">
+            <svg class="memo__art" viewBox="0 0 120 84" role="img" aria-label="Hand-drawn wren perched on a twig">
+              <use href="#glyph-wren"></use>
+            </svg>
+            <figcaption class="memo__copy">
+              <span class="memo__label">Field memo</span>
+              <p>Still and cold at the feeders. Wrens moving at 09:40.</p>
+            </figcaption>
+          </figure>
+
+          <button class="btn btn--primary btn--wide" id="log-open" type="button" aria-expanded="false" aria-controls="log-form">Log a sighting</button>
+
+          <form class="log-form" id="log-form" novalidate hidden aria-labelledby="log-form-title">
+            <h2 class="log-form__title" id="log-form-title">Log a sighting</h2>
+            <p class="form-hint">Three taps: name the bird, set the count, pick the place.</p>
+
+            <div class="field">
+              <label class="field__label" for="species">Species</label>
+              <input class="field__input" id="species" name="species" type="text" placeholder="Wren" autocomplete="off" spellcheck="false" aria-describedby="species-error">
+              <p class="field__error" id="species-error" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <span class="field__label" id="count-label">Count</span>
+              <div class="stepper" role="group" aria-labelledby="count-label">
+                <button class="stepper__btn" id="count-minus" type="button" aria-label="Decrease count" disabled>−</button>
+                <output class="stepper__value" id="count-value" for="count-minus count-plus" aria-live="polite">1</output>
+                <button class="stepper__btn" id="count-plus" type="button" aria-label="Increase count">+</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="place">Place</label>
+              <select class="field__input field__select" id="place" name="place">
+                <option value="garden">Garden feeders</option>
+                <option value="pond">Mill pond</option>
+                <option value="copse">Oak copse</option>
+              </select>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn--teal" id="log-save" type="submit">Save sighting</button>
+              <button class="btn btn--ghost" id="log-cancel" type="button">Cancel</button>
+            </div>
+          </form>
+
+          <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+          <h2 class="list-title" id="today-list-title">Logged today</h2>
+          <ul class="sightings" id="today-list" aria-labelledby="today-list-title"></ul>
+        </section>
+
+        <!-- LIFE LIST -->
+        <section class="panel" id="panel-life" data-panel="life" aria-labelledby="life-title" hidden>
+          <div class="panel__head">
+            <p class="eyebrow">Field notebook</p>
+            <h1 id="life-title" tabindex="-1">Life list</h1>
+            <p class="count-line" id="life-count">6 species · 6 sightings · 12 birds logged</p>
+          </div>
+
+          <div class="filters" role="group" aria-label="Filter the life list by habitat">
+            <button class="filter" type="button" data-habitat="all" aria-pressed="true">All 6</button>
+            <button class="filter" type="button" data-habitat="garden" aria-pressed="false">Garden 3</button>
+            <button class="filter" type="button" data-habitat="water" aria-pressed="false">Water 2</button>
+            <button class="filter" type="button" data-habitat="wood" aria-pressed="false">Wood 1</button>
+            <button class="filter" type="button" data-habitat="rare" aria-pressed="false">Rare 0</button>
+          </div>
+
+          <div id="life-body" aria-live="polite">
+            <div class="life-loading" id="life-loading" hidden aria-busy="true" aria-label="Loading the life list">
+              <div class="skeleton" aria-hidden="true">
+                <span class="skeleton__stamp"></span>
+                <span class="skeleton__lines">
+                  <span class="skeleton__line skeleton__line--title"></span>
+                  <span class="skeleton__line skeleton__line--meta"></span>
+                </span>
+                <span class="skeleton__tag"></span>
+              </div>
+              <div class="skeleton" aria-hidden="true">
+                <span class="skeleton__stamp"></span>
+                <span class="skeleton__lines">
+                  <span class="skeleton__line skeleton__line--title"></span>
+                  <span class="skeleton__line skeleton__line--meta"></span>
+                </span>
+                <span class="skeleton__tag"></span>
+              </div>
+              <div class="skeleton" aria-hidden="true">
+                <span class="skeleton__stamp"></span>
+                <span class="skeleton__lines">
+                  <span class="skeleton__line skeleton__line--title"></span>
+                  <span class="skeleton__line skeleton__line--meta"></span>
+                </span>
+                <span class="skeleton__tag"></span>
+              </div>
+              <p class="loading-note">Opening the field notebook…</p>
+            </div>
+
+            <ul class="life-list" id="life-list" aria-label="Species on the life list" hidden></ul>
+
+            <div class="empty" id="life-empty" hidden>
+              <svg class="empty__art" viewBox="0 0 160 110" role="img" aria-label="Hand-drawn feather beside a pair of binoculars">
+                <path class="art-stroke-ink" d="M28 96 C 34 70, 44 40, 66 14" fill="none" stroke-width="3" stroke-linecap="round"/>
+                <path class="art-fill-sky art-stroke-ink" d="M66 14 C 86 30, 84 58, 58 78 C 48 62, 50 36, 66 14 Z" stroke-width="2.5" stroke-linejoin="round"/>
+                <path class="art-stroke-ink" d="M62 30 L74 34 M58 44 L72 48 M54 58 L66 62" fill="none" stroke-width="2" stroke-linecap="round"/>
+                <path class="art-fill-soft art-stroke-ink" d="M104 44 L140 44 L140 52 C 136 58, 134 66, 134 76 L122 76 C 122 66, 120 58, 116 52 Z" fill-opacity="1" stroke-width="2.5" stroke-linejoin="round"/>
+                <circle class="art-fill-paper art-stroke-ink" cx="103" cy="82" r="16" stroke-width="2.5"/>
+                <circle class="art-fill-paper art-stroke-ink" cx="139" cy="82" r="16" stroke-width="2.5"/>
+                <circle class="art-fill-marigold" cx="103" cy="82" r="6"/>
+                <circle class="art-fill-marigold" cx="139" cy="82" r="6"/>
+                <path class="art-stroke-ink" d="M118 84 C 114 78, 110 72, 106 68 M124 84 C 128 78, 132 72, 136 68" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+              <h2 class="empty__title" id="life-empty-title">No rare birds on your list yet.</h2>
+              <p class="empty__body" id="life-empty-body">Rare visitors land here when you log one. Try the pond at first light.</p>
+              <button class="btn btn--ghost" id="life-empty-action" type="button">Show all species</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PLACES -->
+        <section class="panel" id="panel-places" data-panel="places" aria-labelledby="places-title" hidden>
+          <div class="panel__head">
+            <p class="eyebrow">Three stops on the walk</p>
+            <h1 id="places-title" tabindex="-1">Places</h1>
+            <p class="count-line" id="places-count">3 places · 12 birds logged</p>
+          </div>
+
+          <figure class="map-figure">
+            <svg class="map" viewBox="0 0 320 170" role="img" aria-label="Hand-drawn map of the walk: Garden feeders at the top right, Mill pond at the centre left, Oak copse at the bottom right">
+              <rect class="art-fill-soft" x="2" y="2" width="316" height="166" rx="14"></rect>
+              <path class="art-stroke-line" d="M20 38 C 62 18, 96 44, 138 28 S 214 12, 262 30" fill="none" stroke-width="2" stroke-linecap="round"></path>
+              <path class="art-stroke-line" d="M26 128 C 70 112, 108 138, 154 122 S 226 106, 276 128" fill="none" stroke-width="2" stroke-linecap="round"></path>
+              <path class="art-stroke-line" d="M34 150 C 82 138, 126 158, 176 146 S 240 136, 286 150" fill="none" stroke-width="2" stroke-linecap="round"></path>
+              <path class="art-fill-sky art-stroke-ink" d="M54 70 C 62 44, 96 36, 120 46 C 146 54, 150 84, 130 100 C 108 116, 70 112, 58 96 C 50 84, 50 78, 54 70 Z" stroke-width="2.5"></path>
+              <path class="art-stroke-teal" d="M72 78 C 82 72, 92 80, 102 74 M82 92 C 92 86, 102 94, 114 88" fill="none" stroke-width="2" stroke-linecap="round"></path>
+              <path class="art-fill-teal" d="M236 106 L250 78 L264 106 Z M226 122 L240 100 L254 122 Z"></path>
+              <path class="art-stroke-ink" d="M250 122 V140 M238 128 V138" fill="none" stroke-width="2" stroke-linecap="round"></path>
+              <path class="art-stroke-ink" d="M124 70 C 164 54, 200 48, 248 52 M120 86 C 166 108, 210 126, 246 132" fill="none" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"></path>
+              <g>
+                <circle class="art-fill-marigold art-stroke-ink" cx="106" cy="76" r="17" stroke-width="2.5"></circle>
+                <use href="#glyph-wave" x="96" y="66" width="20" height="20" class="art-ink"></use>
+              </g>
+              <g>
+                <circle class="art-fill-marigold art-stroke-ink" cx="276" cy="52" r="17" stroke-width="2.5"></circle>
+                <use href="#glyph-leaf" x="266" y="42" width="20" height="20" class="art-ink"></use>
+              </g>
+              <g>
+                <circle class="art-fill-marigold art-stroke-ink" cx="272" cy="134" r="17" stroke-width="2.5"></circle>
+                <use href="#glyph-tree" x="262" y="124" width="20" height="20" class="art-ink"></use>
+              </g>
+              <path class="art-fill-marigold art-stroke-ink" d="M44 26 l4 -8 l4 8 l8 4 l-8 4 l-4 8 l-4 -8 l-8 -4 Z" stroke-width="1.8" stroke-linejoin="round"></path>
+            </svg>
+            <figcaption class="map-figure__caption">Walk route · Mill pond loop · map: self-made SVG</figcaption>
+          </figure>
+
+          <ul class="places" id="places-list" aria-label="Places on the walk"></ul>
+
+          <p class="sample-note">Sample field notes · demo resets on reload.</p>
+        </section>
+        <footer class="app-footer">Wren demo · sample field notes, resets on reload · Illustrations: self-made SVG.</footer>
+      </main>
+
+      <nav class="tabbar" data-bottom-nav aria-label="Main">
+        <button class="tab is-active" type="button" data-tab="today" aria-current="page">
+          <svg class="tab__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-today"></use></svg>
+          <span>Today</span>
+        </button>
+        <button class="tab" type="button" data-tab="life">
+          <svg class="tab__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-list"></use></svg>
+          <span>Life list</span>
+        </button>
+        <button class="tab" type="button" data-tab="places">
+          <svg class="tab__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-pin"></use></svg>
+          <span>Places</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
