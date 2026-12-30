@@ -1,0 +1,1473 @@
+{
+  "label": "wren",
+  "page": "index.html",
+  "measuredAt": "2026-12-30T01:46:21.629Z",
+  "chromium": "161.0.8219.4",
+  "url": "file:///home/runner/work/design-kit/design-kit/examples/wren/index.html",
+  "viewports": {
+    "360": {
+      "viewport": {
+        "width": 360,
+        "height": 800,
+        "deviceScaleFactor": 1
+      },
+      "screenshot": "designs/001-bird-log/review-360.png",
+      "scroll": {
+        "innerWidth": 360,
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "bodyScrollWidth": 360,
+        "hasHorizontalScroll": false
+      },
+      "tapTargets": {
+        "total": 8,
+        "failureCount": 0,
+        "failures": [],
+        "min": {
+          "width": 111,
+          "height": 44,
+          "selector": "button.btn.btn--small"
+        }
+      },
+      "contrast": {
+        "textNodesChecked": 27,
+        "placeholdersChecked": 0,
+        "failureCount": 0,
+        "failures": [],
+        "minRatio": 5.71,
+        "minRatioInfo": {
+          "source": "text",
+          "text": "Field memo",
+          "selector": "span.memo__label",
+          "ratio": 5.71,
+          "required": 4.5,
+          "fontSize": 12,
+          "fontWeight": 500,
+          "fg": "#0B6B66",
+          "bg": "#EFF4F2"
+        },
+        "minBodyRatio": 5.71,
+        "minBodyInfo": {
+          "source": "text",
+          "text": "Field memo",
+          "selector": "span.memo__label",
+          "ratio": 5.71,
+          "required": 4.5,
+          "fontSize": 12,
+          "fontWeight": 500,
+          "fg": "#0B6B66",
+          "bg": "#EFF4F2"
+        }
+      },
+      "zoom200": null,
+      "consoleErrors": [],
+      "fonts": {
+        "bodyFamily": "Atkinson Hyperlegible",
+        "headingFamilies": [
+          "Gabarito"
+        ],
+        "countsByPrimaryFamily": {
+          "Atkinson Hyperlegible": 11,
+          "Gabarito": 6,
+          "Spline Sans Mono": 10
+        },
+        "loadedFaces": [
+          "Gabarito 600",
+          "Gabarito 700",
+          "Atkinson Hyperlegible 400",
+          "Atkinson Hyperlegible 700",
+          "Spline Sans Mono 500"
+        ]
+      },
+      "slopSignals": {
+        "gradients": [],
+        "backdropBlur": [],
+        "gradientText": [],
+        "pills": [],
+        "pillCount": 0,
+        "emojiLeaves": [],
+        "emojiCount": 0,
+        "threeItemRows": [],
+        "bigNumbers": [],
+        "align": {
+          "total": 11,
+          "center": 0,
+          "start": 11,
+          "other": 0
+        },
+        "fillerHits": [],
+        "defaultPaletteHits": []
+      },
+      "productSignals": {
+        "warmDefault": {
+          "creamSurfaces": [],
+          "rustAccents": [],
+          "hit": false
+        },
+        "editorialHero": {
+          "h1FontSize": 28,
+          "h1Family": "Gabarito, \"Trebuchet MS\", sans-serif",
+          "h1Serif": false,
+          "firstViewport": {
+            "images": 0,
+            "illustrations": 1,
+            "uiControls": 4
+          },
+          "hit": false
+        },
+        "productUi": {
+          "controlsInMain": 4,
+          "firstViewportControls": 4,
+          "labels": [
+            "button#log-open.btn.btn--primary",
+            "button.btn.btn--small",
+            "button.btn.btn--small",
+            "button.btn.btn--small"
+          ]
+        },
+        "visualMix": {
+          "images": 0,
+          "imagesFirstViewport": 0,
+          "illustrations": 1,
+          "illustrationsFirstViewport": 1,
+          "textures": 0,
+          "keyframes": 1,
+          "animatedElements": 3
+        },
+        "images": [],
+        "illustrations": [
+          {
+            "label": "Hand-drawn wren perched on a twig",
+            "width": 104,
+            "height": 76
+          }
+        ],
+        "numberedProof": [],
+        "twoPriceCards": [],
+        "motion": {
+          "keyframes": [
+            "rise"
+          ],
+          "animatedElements": [
+            {
+              "selector": "li.sighting",
+              "name": "rise",
+              "duration": "0.2s"
+            },
+            {
+              "selector": "li.sighting",
+              "name": "rise",
+              "duration": "0.2s"
+            },
+            {
+              "selector": "li.sighting",
+              "name": "rise",
+              "duration": "0.2s"
+            }
+          ],
+          "textureElements": []
+        }
+      },
+      "appSignals": {
+        "appType": "mobile-app",
+        "isDesktop": false,
+        "chrome": {
+          "titlebars": 0,
+          "windowControls": [],
+          "menubars": 0,
+          "bottomNavs": [
+            {
+              "selector": "nav.tabbar",
+              "items": 3
+            }
+          ]
+        },
+        "fakeChrome": [],
+        "missingWindowChrome": [],
+        "statCardRows": [],
+        "placeholderLinks": [],
+        "missingAnchorTargets": [],
+        "controlsCount": 8,
+        "density": {
+          "h1FontSizePx": 28,
+          "bodySizesPx": [
+            11,
+            12,
+            13
+          ],
+          "medianBodySizePx": 13,
+          "rowCount": 3,
+          "rowHeightsPx": {
+            "min": 121,
+            "median": 121,
+            "max": 121
+          },
+          "workspaceHeadings": [
+            {
+              "selector": "h1#today-title",
+              "text": "Today's sightings",
+              "fontSize": 28
+            },
+            {
+              "selector": "h2#today-list-title.list-title",
+              "text": "Logged today",
+              "fontSize": 17
+            },
+            {
+              "selector": "h3.sighting__name",
+              "text": "Wren",
+              "fontSize": 17
+            },
+            {
+              "selector": "h3.sighting__name",
+              "text": "Robin",
+              "fontSize": 17
+            },
+            {
+              "selector": "h3.sighting__name",
+              "text": "Blue tit",
+              "fontSize": 17
+            }
+          ]
+        }
+      },
+      "copySignals": {
+        "loremHits": [],
+        "placeholderNameHits": [],
+        "vagueControls": [],
+        "controls": [
+          {
+            "selector": "a.skip-link",
+            "label": "Skip to sightings",
+            "disabled": false
+          },
+          {
+            "selector": "button#log-open.btn.btn--primary",
+            "label": "Log a sighting",
+            "disabled": false
+          },
+          {
+            "selector": "button.btn.btn--small",
+            "label": "Add one more",
+            "disabled": false
+          },
+          {
+            "selector": "button.btn.btn--small",
+            "label": "Add one more",
+            "disabled": false
+          },
+          {
+            "selector": "button.btn.btn--small",
+            "label": "Add one more",
+            "disabled": false
+          },
+          {
+            "selector": "button.tab.is-active",
+            "label": "Today",
+            "disabled": false
+          },
+          {
+            "selector": "button.tab",
+            "label": "Life list",
+            "disabled": false
+          },
+          {
+            "selector": "button.tab",
+            "label": "Places",
+            "disabled": false
+          }
+        ],
+        "headlines": [
+          {
+            "selector": "h1#today-title",
+            "text": "Today's sightings"
+          },
+          {
+            "selector": "h2#today-list-title.list-title",
+            "text": "Logged today"
+          }
+        ]
+      },
+      "structure": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Today's sightings"
+          },
+          {
+            "level": 2,
+            "text": "Logged today"
+          },
+          {
+            "level": 3,
+            "text": "Wren"
+          },
+          {
+            "level": 3,
+            "text": "Robin"
+          },
+          {
+            "level": 3,
+            "text": "Blue tit"
+          }
+        ],
+        "landmarks": {
+          "header": 1,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "images": [],
+        "svgs": [
+          {
+            "width": 36,
+            "height": 36,
+            "label": "Wren field mark: a small wren on a twig",
+            "gradients": 0
+          },
+          {
+            "width": 104,
+            "height": 76,
+            "label": "Hand-drawn wren perched on a twig",
+            "gradients": 0
+          },
+          {
+            "width": 18,
+            "height": 18,
+            "label": "",
+            "gradients": 0
+          },
+          {
+            "width": 18,
+            "height": 18,
+            "label": "",
+            "gradients": 0
+          },
+          {
+            "width": 18,
+            "height": 18,
+            "label": "",
+            "gradients": 0
+          },
+          {
+            "width": 22,
+            "height": 22,
+            "label": "",
+            "gradients": 0
+          },
+          {
+            "width": 22,
+            "height": 22,
+            "label": "",
+            "gradients": 0
+          },
+          {
+            "width": 22,
+            "height": 22,
+            "label": "",
+            "gradients": 0
+          }
+        ],
+        "unnamedControls": [],
+        "outline": [
+          {
+            "selector": "section#panel-today.panel",
+            "heading": "Today's sightings"
+          }
+        ]
+      }
+    },
+    "1440": {
+      "viewport": {
+        "width": 1440,
+        "height": 800,
+        "deviceScaleFactor": 1
+      },
+      "screenshot": "designs/001-bird-log/review-1440.png",
+      "scroll": {
+        "innerWidth": 1440,
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "hasHorizontalScroll": false
+      },
+      "tapTargets": {
+        "total": 8,
+        "failureCount": 0,
+        "failures": [],
+        "min": {
+          "width": 111,
+          "height": 44,
+          "selector": "button.btn.btn--small"
+        }
+      },
+      "contrast": {
+        "textNodesChecked": 27,
+        "placeholdersChecked": 0,
+        "failureCount": 0,
+        "failures": [],
+        "minRatio": 5.71,
+        "minRatioInfo": {
+          "source": "text",
+          "text": "Field memo",
+          "selector": "span.memo__label",
+          "ratio": 5.71,
+          "required": 4.5,
+          "fontSize": 12,
+          "fontWeight": 500,
+          "fg": "#0B6B66",
+          "bg": "#EFF4F2"
+        },
+        "minBodyRatio": 5.71,
+        "minBodyInfo": {
+          "source": "text",
+          "text": "Field memo",
+          "selector": "span.memo__label",
+          "ratio": 5.71,
+          "required": 4.5,
+          "fontSize": 12,
+          "fontWeight": 500,
+          "fg": "#0B6B66",
+          "bg": "#EFF4F2"
+        }
+      },
+      "zoom200": {
+        "viewportWidth": 1440,
+        "layoutWidth": 720,
+        "bodyScrollWidth": 1440,
+        "scrollWidth": 1440,
+        "hasHorizontalScroll": false,
+        "clippedTextCount": 0,
+        "clippedText": [],
+        "offscreenTextCount": 0,
+        "offscreenText": [],
+        "pass": true
+      },
+      "consoleErrors": [],
+      "fonts": {
+        "bodyFamily": "Atkinson Hyperlegible",
+        "headingFamilies": [
+          "Gabarito"
+        ],
+        "countsByPrimaryFamily": {
+          "Atkinson Hyperlegible": 11,
+          "Gabarito": 6,
+          "Spline Sans Mono": 10
+        },
+        "loadedFaces": [
+          "Gabarito 600",
+          "Gabarito 700",
+          "Atkinson Hyperlegible 400",
+          "Atkinson Hyperlegible 700",
+          "Spline Sans Mono 500"
+        ]
+      },
+      "slopSignals": {
+        "gradients": [],
+        "backdropBlur": [],
+        "gradientText": [],
+        "pills": [],
+        "pillCount": 0,
+        "emojiLeaves": [],
+        "emojiCount": 0,
+        "threeItemRows": [],
+        "bigNumbers": [],
+        "align": {
+          "total": 11,
+          "center": 0,
+          "start": 11,
+          "other": 0
+        },
+        "fillerHits": [],
+        "defaultPaletteHits": []
+      },
+      "productSignals": {
+        "warmDefault": {
+          "creamSurfaces": [],
+          "rustAccents": [],
+          "hit": false
+        },
+        "editorialHero": {
+          "h1FontSize": 28,
+          "h1Family": "Gabarito, \"Trebuchet MS\", sans-serif",
+          "h1Serif": false,
+          "firstViewport": {
+            "images": 0,
+            "illustrations": 1,
+            "uiControls": 4
+          },
+          "hit": false
+        },
+        "productUi": {
+          "controlsInMain": 4,
+          "firstViewportControls": 4,
+          "labels": [
+            "button#log-open.btn.btn--primary",
+            "button.btn.btn--small",
+            "button.btn.btn--small",
+            "button.btn.btn--small"
+          ]
+        },
+        "visualMix": {
+          "images": 0,
+          "imagesFirstViewport": 0,
+          "illustrations": 1,
+          "illustrationsFirstViewport": 1,
+          "textures": 1,
+          "keyframes": 1,
+          "animatedElements": 3
+        },
+        "images": [],
+        "illustrations": [
+          {
+            "label": "Hand-drawn wren perched on a twig",
+            "width": 104,
+            "height": 76
+          }
+        ],
+        "numberedProof": [],
+        "twoPriceCards": [],
+        "motion": {
+          "keyframes": [
+            "rise"
+          ],
+          "animatedElements": [
+            {
+              "selector": "li.sighting",
+              "name": "rise",
+              "duration": "0.2s"
+            },
+            {
+              "selector": "li.sighting",
+              "name": "rise",
+              "duration": "0.2s"
+            },
+            {
+              "selector": "li.sighting",
+              "name": "rise",
+              "duration": "0.2s"
+            }
+          ],
+          "textureElements": [
+            {
+              "selector": "div.stage",
+              "image": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20widt"
+            }
+          ]
+        }
+      },
+      "appSignals": {
+        "appType": "mobile-app",
+        "isDesktop": false,
+        "chrome": {
+          "titlebars": 0,
+          "windowControls": [],
+          "menubars": 0,
+          "bottomNavs": [
+            {
+              "selector": "nav.tabbar",
+              "items": 3
+            }
+          ]
+        },
+        "fakeChrome": [],
+        "missingWindowChrome": [],
+        "statCardRows": [],
+        "placeholderLinks": [],
+        "missingAnchorTargets": [],
+        "controlsCount": 8,
+        "density": {
+          "h1FontSizePx": 28,
+          "bodySizesPx": [
+            11,
+            12,
+            13
+          ],
+          "medianBodySizePx": 13,
+          "rowCount": 3,
+          "rowHeightsPx": {
+            "min": 121,
+            "median": 121,
+            "max": 121
+          },
+          "workspaceHeadings": [
+            {
+              "selector": "h1#today-title",
+              "text": "Today's sightings",
+              "fontSize": 28
+            },
+            {
+              "selector": "h2#today-list-title.list-title",
+              "text": "Logged today",
+              "fontSize": 17
+            },
+            {
+              "selector": "h3.sighting__name",
+              "text": "Wren",
+              "fontSize": 17
+            },
+            {
+              "selector": "h3.sighting__name",
+              "text": "Robin",
+              "fontSize": 17
+            },
+            {
+              "selector": "h3.sighting__name",
+              "text": "Blue tit",
+              "fontSize": 17
+            }
+          ]
+        }
+      },
+      "copySignals": {
+        "loremHits": [],
+        "placeholderNameHits": [],
+        "vagueControls": [],
+        "controls": [
+          {
+            "selector": "a.skip-link",
+            "label": "Skip to sightings",
+            "disabled": false
+          },
+          {
+            "selector": "button#log-open.btn.btn--primary",
+            "label": "Log a sighting",
+            "disabled": false
+          },
+          {
+            "selector": "button.btn.btn--small",
+            "label": "Add one more",
+            "disabled": false
+          },
+          {
+            "selector": "button.btn.btn--small",
+            "label": "Add one more",
+            "disabled": false
+          },
+          {
+            "selector": "button.btn.btn--small",
+            "label": "Add one more",
+            "disabled": false
+          },
+          {
+            "selector": "button.tab.is-active",
+            "label": "Today",
+            "disabled": false
+          },
+          {
+            "selector": "button.tab",
+            "label": "Life list",
+            "disabled": false
+          },
+          {
+            "selector": "button.tab",
+            "label": "Places",
+            "disabled": false
+          }
+        ],
+        "headlines": [
+          {
+            "selector": "h1#today-title",
+            "text": "Today's sightings"
+          },
+          {
+            "selector": "h2#today-list-title.list-title",
+            "text": "Logged today"
+          }
+        ]
+      },
+      "structure": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Today's sightings"
+          },
+          {
+            "level": 2,
+            "text": "Logged today"
+          },
+          {
+            "level": 3,
+            "text": "Wren"
+          },
+          {
+            "level": 3,
+            "text": "Robin"
+          },
+          {
+            "level": 3,
+            "text": "Blue tit"
+          }
+        ],
+        "landmarks": {
+          "header": 1,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "images": [],
+        "svgs": [
+          {
+            "width": 36,
+            "height": 36,
+            "label": "Wren field mark: a small wren on a twig",
+            "gradients": 0
+          },
+          {
+            "width": 104,
+            "height": 76,
+            "label": "Hand-drawn wren perched on a twig",
+            "gradients": 0
+          },
+          {
+            "width": 18,
+            "height": 18,
+            "label": "",
+            "gradients": 0
+          },
+          {
+            "width": 18,
+            "height": 18,
+            "label": "",
+            "gradients": 0
+          },
+          {
+            "width": 18,
+            "height": 18,
+            "label": "",
+            "gradients": 0
+          },
+          {
+            "width": 22,
+            "height": 22,
+            "label": "",
+            "gradients": 0
+          },
+          {
+            "width": 22,
+            "height": 22,
+            "label": "",
+            "gradients": 0
+          },
+          {
+            "width": 22,
+            "height": 22,
+            "label": "",
+            "gradients": 0
+          }
+        ],
+        "unnamedControls": [],
+        "outline": [
+          {
+            "selector": "section#panel-today.panel",
+            "heading": "Today's sightings"
+          }
+        ]
+      }
+    }
+  },
+  "interactions": {
+    "firstViewportControl": {
+      "pass": true,
+      "label": "Add one more",
+      "selector": "#today-list [data-action=\"more\"] (Wren row)",
+      "boxY": 457,
+      "before": {
+        "count": "3 sightings · 6 birds logged today",
+        "firstRow": {
+          "id": "s4",
+          "species": "Wren",
+          "place": "garden",
+          "tag": "×2",
+          "tagLabel": "2 birds",
+          "meta": "Garden feeders · 09:42"
+        }
+      },
+      "after": {
+        "count": "3 sightings · 7 birds logged today",
+        "firstRow": {
+          "id": "s4",
+          "species": "Wren",
+          "place": "garden",
+          "tag": "×3",
+          "tagLabel": "3 birds",
+          "meta": "Garden feeders · 09:42"
+        },
+        "toast": "Wren ×3 at Garden feeders."
+      },
+      "focusKept": {
+        "tag": "BUTTON",
+        "action": "more",
+        "id": "s4"
+      }
+    },
+    "increment": {
+      "pass": true,
+      "label": "Add one more (Blue tit row)",
+      "before": {
+        "tag": "×3",
+        "count": "3 sightings · 7 birds logged today"
+      },
+      "after": {
+        "tag": "×4",
+        "count": "3 sightings · 8 birds logged today",
+        "toast": "Blue tit ×4 at Garden feeders."
+      }
+    },
+    "tabs": {
+      "pass": true,
+      "labels": [
+        "Today",
+        "Life list",
+        "Places"
+      ],
+      "before": {
+        "visible": [
+          "today"
+        ],
+        "current": [
+          {
+            "tab": "today",
+            "current": "page"
+          },
+          {
+            "tab": "life",
+            "current": null
+          },
+          {
+            "tab": "places",
+            "current": null
+          }
+        ]
+      },
+      "lifeLoading": {
+        "todayHidden": true,
+        "lifeHidden": false,
+        "loadingHidden": false,
+        "listHidden": true,
+        "busy": "true",
+        "skeletons": 3,
+        "focused": "life-title",
+        "lifeCurrent": "page",
+        "todayCurrent": null
+      },
+      "lifeReady": {
+        "rows": 6,
+        "loadingHidden": true
+      },
+      "places": {
+        "todayHidden": true,
+        "placesHidden": false,
+        "lifeHidden": true,
+        "rows": 3,
+        "focused": "places-title",
+        "placesCurrent": "page"
+      },
+      "todayBack": {
+        "todayHidden": false,
+        "placesHidden": true,
+        "focused": "today-title",
+        "todayCurrent": "page"
+      }
+    },
+    "lifeList": {
+      "pass": true,
+      "loading": {
+        "loadingHidden": false,
+        "loadingNote": "Opening the field notebook…",
+        "skeletonCount": 3,
+        "busy": "true",
+        "listHidden": true,
+        "emptyHidden": true
+      },
+      "count": "6 species · 6 sightings · 12 birds logged",
+      "rows": [
+        {
+          "species": "Wren",
+          "habitat": "garden",
+          "meta": "First seen 29 Dec 2026",
+          "where": "Garden feeders · 1 sighting",
+          "tag": "×2"
+        },
+        {
+          "species": "Robin",
+          "habitat": "water",
+          "meta": "First seen 29 Dec 2026",
+          "where": "Mill pond · 1 sighting",
+          "tag": "×1"
+        },
+        {
+          "species": "Blue tit",
+          "habitat": "garden",
+          "meta": "First seen 29 Dec 2026",
+          "where": "Garden feeders · 1 sighting",
+          "tag": "×3"
+        },
+        {
+          "species": "Goldfinch",
+          "habitat": "garden",
+          "meta": "First seen 14 Dec 2026",
+          "where": "Garden feeders · 1 sighting",
+          "tag": "×4"
+        },
+        {
+          "species": "Great tit",
+          "habitat": "wood",
+          "meta": "First seen 14 Dec 2026",
+          "where": "Oak copse · 1 sighting",
+          "tag": "×1"
+        },
+        {
+          "species": "Heron",
+          "habitat": "water",
+          "meta": "First seen 14 Dec 2026",
+          "where": "Mill pond · 1 sighting",
+          "tag": "×1"
+        }
+      ],
+      "filters": {
+        "all": "All 6",
+        "garden": "Garden 3",
+        "water": "Water 2",
+        "wood": "Wood 1",
+        "rare": "Rare 0"
+      }
+    },
+    "lifeFilters": {
+      "pass": true,
+      "labels": [
+        "Garden 3",
+        "Water 2",
+        "Wood 1",
+        "Rare 0",
+        "Show all species"
+      ],
+      "counts": {
+        "garden": 3,
+        "water": 2,
+        "wood": 1,
+        "rare": 0,
+        "allBack": 6
+      },
+      "empty": {
+        "title": "No rare birds on your list yet.",
+        "body": "Rare visitors land here when you log one. Try the pond at first light.",
+        "action": "Show all species"
+      },
+      "afterReset": {
+        "rows": 6,
+        "focused": {
+          "habitat": "all"
+        }
+      }
+    },
+    "logForm": {
+      "pass": true,
+      "labels": {
+        "open": "Log a sighting",
+        "submit": "Save sighting",
+        "busy": "Saving…",
+        "cancel": "Cancel"
+      },
+      "open": {
+        "hidden": false,
+        "expanded": "true",
+        "focused": "species",
+        "count": "1",
+        "minusDisabled": true,
+        "plusDisabled": false,
+        "saveText": "Save sighting",
+        "place": "garden"
+      },
+      "error": {
+        "errorHidden": false,
+        "errorText": "Name the bird you saw, for example “Wren”.",
+        "invalid": "true",
+        "focused": "species",
+        "value": ""
+      },
+      "stepper": {
+        "afterPlusTwice": {
+          "count": "3",
+          "minusDisabled": false
+        },
+        "afterMinus": "2"
+      },
+      "busy": {
+        "saveDisabled": true,
+        "saveText": "Saving…",
+        "formBusy": "true",
+        "cancelDisabled": true,
+        "formHidden": false
+      },
+      "saved": {
+        "count": "4 sightings · 9 birds logged today",
+        "rows": [
+          {
+            "id": "s7",
+            "species": "Pied wagtail",
+            "place": "pond",
+            "tag": "×3",
+            "tagLabel": "3 birds",
+            "meta": "Mill pond · 10:05"
+          },
+          {
+            "id": "s4",
+            "species": "Wren",
+            "place": "garden",
+            "tag": "×2",
+            "tagLabel": "2 birds",
+            "meta": "Garden feeders · 09:42"
+          },
+          {
+            "id": "s5",
+            "species": "Robin",
+            "place": "pond",
+            "tag": "×1",
+            "tagLabel": "1 birds",
+            "meta": "Mill pond · 08:55"
+          },
+          {
+            "id": "s6",
+            "species": "Blue tit",
+            "place": "garden",
+            "tag": "×3",
+            "tagLabel": "3 birds",
+            "meta": "Garden feeders · 08:31"
+          }
+        ],
+        "toast": "Saved Pied wagtail ×3 at Mill pond.",
+        "focus": {
+          "action": "more",
+          "id": "s7"
+        }
+      },
+      "lifeAfterAdd": {
+        "count": "7 species · 7 sightings · 15 birds logged",
+        "firstRow": {
+          "species": "Pied wagtail",
+          "habitat": "water",
+          "meta": "First seen 29 Dec 2026",
+          "where": "Mill pond · 1 sighting",
+          "tag": "×3"
+        },
+        "rows": 7
+      }
+    },
+    "logMerge": {
+      "pass": true,
+      "cancelled": {
+        "formHidden": true,
+        "expanded": "false",
+        "focused": "log-open"
+      },
+      "merged": {
+        "count": "3 sightings · 8 birds logged today",
+        "firstRow": {
+          "id": "s4",
+          "species": "Wren",
+          "place": "garden",
+          "tag": "×4",
+          "tagLabel": "4 birds",
+          "meta": "Garden feeders · 09:42"
+        },
+        "rows": 3,
+        "toast": "Saved Wren ×2 more at Garden feeders."
+      }
+    },
+    "places": {
+      "pass": true,
+      "labels": [
+        "Log from here"
+      ],
+      "before": {
+        "count": "3 places · 12 birds logged",
+        "rows": [
+          {
+            "place": "garden",
+            "name": "Garden feeders",
+            "meta": "Garden · 3 sightings",
+            "tag": "×9",
+            "action": "Log from here"
+          },
+          {
+            "place": "pond",
+            "name": "Mill pond",
+            "meta": "Water · 2 sightings",
+            "tag": "×2",
+            "action": "Log from here"
+          },
+          {
+            "place": "copse",
+            "name": "Oak copse",
+            "meta": "Wood · 1 sighting",
+            "tag": "×1",
+            "action": "Log from here"
+          }
+        ]
+      },
+      "fromHere": {
+        "todayHidden": false,
+        "placesHidden": true,
+        "formHidden": false,
+        "expanded": "true",
+        "place": "pond",
+        "focused": "species",
+        "toast": "Logging at Mill pond.",
+        "todayCurrent": "page",
+        "placesCurrent": null
+      },
+      "afterIncrement": {
+        "gardenTag": "×10",
+        "count": "3 places · 13 birds logged"
+      }
+    },
+    "contrastByTab": {
+      "pass": true,
+      "today": {
+        "checked": 27,
+        "failures": [],
+        "failureCount": 0,
+        "minRatio": 5.71,
+        "minInfo": {
+          "text": "Field memo",
+          "selector": "span.memo__label",
+          "ratio": 5.71,
+          "required": 4.5,
+          "fontSize": 12
+        }
+      },
+      "lifeList": {
+        "checked": 40,
+        "failures": [],
+        "failureCount": 0,
+        "minRatio": 6.21,
+        "minInfo": {
+          "text": "Field notebook",
+          "selector": "p.eyebrow",
+          "ratio": 6.21,
+          "required": 4.5,
+          "fontSize": 11
+        }
+      },
+      "lifeEmpty": {
+        "checked": 19,
+        "failures": [],
+        "failureCount": 0,
+        "minRatio": 6.06,
+        "minInfo": {
+          "text": "Rare visitors land here when you log one. Try th",
+          "selector": "p#life-empty-body.empty__body",
+          "ratio": 6.06,
+          "required": 4.5,
+          "fontSize": 13
+        }
+      },
+      "places": {
+        "checked": 25,
+        "failures": [],
+        "failureCount": 0,
+        "minRatio": 6.21,
+        "minInfo": {
+          "text": "Three stops on the walk",
+          "selector": "p.eyebrow",
+          "ratio": 6.21,
+          "required": 4.5,
+          "fontSize": 11
+        }
+      }
+    },
+    "deadControls": {
+      "pass": true,
+      "count": 21,
+      "dead": [],
+      "controls": [
+        {
+          "label": "Skip to sightings",
+          "selector": "a",
+          "changed": true
+        },
+        {
+          "label": "Log a sighting",
+          "selector": "button#log-open",
+          "changed": true
+        },
+        {
+          "label": "Add one more",
+          "selector": "button[data-action=\"more\"]",
+          "changed": true
+        },
+        {
+          "label": "Add one more",
+          "selector": "button[data-action=\"more\"]",
+          "changed": true
+        },
+        {
+          "label": "Add one more",
+          "selector": "button[data-action=\"more\"]",
+          "changed": true
+        },
+        {
+          "label": "Today",
+          "selector": "button[data-tab=\"today\"]",
+          "changed": true
+        },
+        {
+          "label": "Life list",
+          "selector": "button[data-tab=\"life\"]",
+          "changed": true
+        },
+        {
+          "label": "Places",
+          "selector": "button[data-tab=\"places\"]",
+          "changed": true
+        },
+        {
+          "label": "Increase count",
+          "selector": "#count-plus",
+          "changed": true
+        },
+        {
+          "label": "Decrease count",
+          "selector": "#count-minus",
+          "changed": true
+        },
+        {
+          "label": "Save sighting",
+          "selector": "#log-save",
+          "changed": true
+        },
+        {
+          "label": "Cancel",
+          "selector": "#log-cancel",
+          "changed": true
+        },
+        {
+          "label": "All 6",
+          "selector": "button[data-habitat=\"all\"]",
+          "changed": true
+        },
+        {
+          "label": "Garden 3",
+          "selector": "button[data-habitat=\"garden\"]",
+          "changed": true
+        },
+        {
+          "label": "Water 2",
+          "selector": "button[data-habitat=\"water\"]",
+          "changed": true
+        },
+        {
+          "label": "Wood 1",
+          "selector": "button[data-habitat=\"wood\"]",
+          "changed": true
+        },
+        {
+          "label": "Rare 0",
+          "selector": "button[data-habitat=\"rare\"]",
+          "changed": true
+        },
+        {
+          "label": "Show all species",
+          "selector": "#life-empty-action",
+          "changed": true
+        },
+        {
+          "label": "Log from here (Garden feeders)",
+          "selector": "[data-log-place=\"garden\"]",
+          "changed": true
+        },
+        {
+          "label": "Log from here (Mill pond)",
+          "selector": "[data-log-place=\"pond\"]",
+          "changed": true
+        },
+        {
+          "label": "Log from here (Oak copse)",
+          "selector": "[data-log-place=\"copse\"]",
+          "changed": true
+        }
+      ]
+    },
+    "workingControls": {
+      "pass": true,
+      "count": 21,
+      "groups": [
+        "firstViewportControl",
+        "increment",
+        "tabs",
+        "lifeFilters",
+        "logForm",
+        "logMerge",
+        "places"
+      ]
+    },
+    "copyLabels": {
+      "pass": true,
+      "labels": [
+        "Log a sighting",
+        "Add one more",
+        "Add one more",
+        "Add one more",
+        "Today",
+        "Life list",
+        "Places",
+        "All 6",
+        "Garden 3",
+        "Water 2",
+        "Wood 1",
+        "Rare 0",
+        "Show all species",
+        "Log from here",
+        "Log from here",
+        "Log from here"
+      ],
+      "vagueLabels": [],
+      "lorem": false,
+      "placeholderNames": false,
+      "headlines": {
+        "today": [
+          "Today's sightings",
+          "Logged today",
+          "Wren",
+          "Robin",
+          "Blue tit"
+        ],
+        "life": [
+          "Life list",
+          "No rare birds on your list yet."
+        ],
+        "places": [
+          "Places",
+          "Garden feeders",
+          "Mill pond",
+          "Oak copse"
+        ]
+      },
+      "sampleTag": [
+        "Sample field notes"
+      ]
+    },
+    "states": {
+      "pass": true,
+      "reached": {
+        "empty": true,
+        "loading": true,
+        "error": true,
+        "disabled": true,
+        "success": true
+      },
+      "empty": {
+        "selector": "#life-empty (Rare filter)",
+        "title": "No rare birds on your list yet.",
+        "body": "Rare visitors land here when you log one. Try the pond at first light.",
+        "action": "Show all species",
+        "note": "Today list empty n/a: it starts with 3 sample sightings and only grows. Places empty n/a: fixed list of 3 demo places."
+      },
+      "loading": {
+        "selector": "#life-loading .skeleton x3",
+        "during": {
+          "loadingHidden": false,
+          "loadingNote": "Opening the field notebook…",
+          "skeletonCount": 3,
+          "busy": "true",
+          "listHidden": true,
+          "emptyHidden": true
+        },
+        "after": "6 species · 6 sightings · 12 birds logged",
+        "note": "Form busy state is covered under disabled and success."
+      },
+      "error": {
+        "selector": "#species-error",
+        "text": "Name the bird you saw, for example “Wren”.",
+        "invalid": "true",
+        "focused": "species"
+      },
+      "disabled": {
+        "stepperMinusAtOne": true,
+        "savingButton": {
+          "saveDisabled": true,
+          "saveText": "Saving…",
+          "formBusy": "true",
+          "cancelDisabled": true,
+          "formHidden": false
+        },
+        "cancelWhileSaving": true
+      },
+      "success": {
+        "addOneMore": {
+          "count": "3 sightings · 7 birds logged today",
+          "firstRow": {
+            "id": "s4",
+            "species": "Wren",
+            "place": "garden",
+            "tag": "×3",
+            "tagLabel": "3 birds",
+            "meta": "Garden feeders · 09:42"
+          },
+          "toast": "Wren ×3 at Garden feeders."
+        },
+        "savedSighting": {
+          "count": "4 sightings · 9 birds logged today",
+          "rows": [
+            {
+              "id": "s7",
+              "species": "Pied wagtail",
+              "place": "pond",
+              "tag": "×3",
+              "tagLabel": "3 birds",
+              "meta": "Mill pond · 10:05"
+            },
+            {
+              "id": "s4",
+              "species": "Wren",
+              "place": "garden",
+              "tag": "×2",
+              "tagLabel": "2 birds",
+              "meta": "Garden feeders · 09:42"
+            },
+            {
+              "id": "s5",
+              "species": "Robin",
+              "place": "pond",
+              "tag": "×1",
+              "tagLabel": "1 birds",
+              "meta": "Mill pond · 08:55"
+            },
+            {
+              "id": "s6",
+              "species": "Blue tit",
+              "place": "garden",
+              "tag": "×3",
+              "tagLabel": "3 birds",
+              "meta": "Garden feeders · 08:31"
+            }
+          ],
+          "toast": "Saved Pied wagtail ×3 at Mill pond.",
+          "focus": {
+            "action": "more",
+            "id": "s7"
+          }
+        },
+        "mergedSighting": {
+          "count": "3 sightings · 8 birds logged today",
+          "firstRow": {
+            "id": "s4",
+            "species": "Wren",
+            "place": "garden",
+            "tag": "×4",
+            "tagLabel": "4 birds",
+            "meta": "Garden feeders · 09:42"
+          },
+          "rows": 3,
+          "toast": "Saved Wren ×2 more at Garden feeders."
+        }
+      }
+    }
+  },
+  "reducedMotion": {
+    "elementsWithMotion": 0,
+    "examples": [],
+    "pass": true
+  }
+}

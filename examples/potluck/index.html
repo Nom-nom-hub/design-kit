@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper Spoon: your family recipe box, readable at arm's length</title>
+  <meta name="description" content="Paper Spoon keeps Grandma Rose's handwritten recipe card next to a typed recipe, holds up the word the scan got wrong for one tap, and turns the card into cook mode.">
+  <link rel="stylesheet" href="designs/001-potluck-landing/tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header band--cobalt">
+    <div class="wrap site-header__inner">
+      <a class="wordmark" href="#top">
+        <svg class="wordmark__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <ellipse cx="12" cy="7" rx="5" ry="6" fill="currentColor"/>
+          <rect x="10.5" y="11" width="3" height="11" rx="1.5" fill="currentColor"/>
+        </svg>
+        Paper Spoon
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#try">See it work</a>
+        <a href="#cook">Cook mode</a>
+        <a href="#box">Try the box</a>
+      </nav>
+      <a class="button button--small" href="#box">Start a box</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero band--cobalt" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="kicker">Paper Spoon · family recipe box</p>
+          <h1 id="hero-title">Sunday sauce, saved from a smudged index card.</h1>
+          <p class="lede">Paper Spoon keeps Grandma Rose’s handwriting next to a typed recipe you can read at arm’s length. The one word the scan got wrong is held up for a tap.</p>
+          <div class="hero__actions">
+            <a class="button" href="#box">Start a recipe box — free</a>
+            <a class="text-link" href="#try">See the fix in action</a>
+          </div>
+          <p class="fineprint">Free for 25 cards. No card needed.</p>
+        </div>
+
+        <figure class="split" id="try" aria-labelledby="split-caption">
+          <div class="split__stage">
+            <article class="scan-card" aria-label="Scanned handwritten recipe card from Grandma Rose">
+              <span class="scan-card__tape" aria-hidden="true"></span>
+              <div class="scan-card__top">
+                <span class="scan-card__label">Scanned card</span>
+                <span class="scan-card__meta">Card 014</span>
+              </div>
+              <p class="scan-card__title">Sunday Sauce</p>
+              <p class="scan-card__from">Grandma Rose · serves 6</p>
+              <ul class="scan-card__list" aria-label="Handwritten ingredients">
+                <li>2 cans whole tomatoes</li>
+                <li>1 onion, halved</li>
+                <li>5 cloves garlic, smashed</li>
+                <li><span class="scan-card__word">1 tbsp</span> olive oil</li>
+                <li>a little sugar, trust me</li>
+              </ul>
+              <p class="scan-card__note">“Don’t rush it. Let it sit until the oil floats.”</p>
+            </article>
+
+            <article class="typed-card" id="typed-card" aria-label="Typed recipe with one word to check">
+              <div class="typed-card__top">
+                <span class="typed-card__label">Typed copy</span>
+                <span class="typed-card__status" id="fix-status" role="status">1 word to check</span>
+              </div>
+              <p class="typed-card__title">Sunday Sauce</p>
+              <p class="typed-card__meta">Serves 6 · 3 hours on low</p>
+              <ul class="typed-card__list">
+                <li>2 cans whole tomatoes</li>
+                <li>1 onion, halved</li>
+                <li>5 cloves garlic, smashed</li>
+                <li><span class="typed-amount" id="typed-amount">1 tbs</span> olive oil</li>
+                <li>a little sugar, trust me</li>
+              </ul>
+              <div class="typed-card__fix">
+                <button class="fix-chip" id="fix-chip" type="button" aria-pressed="false">
+                  <span class="fix-chip__tag">Scan read</span>
+                  <span class="fix-chip__text" id="fix-chip-text">Tap to fix “1 tbs” → “1 tbsp”</span>
+                </button>
+                <p class="typed-card__hint">Tapping changes the typed copy and leaves the scan as written.</p>
+              </div>
+            </article>
+          </div>
+          <figcaption class="split__caption" id="split-caption">The demo recipe box: scanned card, typed copy, one fix. Sample content.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cook band--yellow" id="cook" aria-labelledby="cook-title">
+      <div class="wrap cook__grid">
+        <div class="cook__copy">
+          <p class="kicker kicker--ink">Cook mode</p>
+          <h2 id="cook-title">Big type for wet hands. One tap to cross a step off.</h2>
+          <p class="lede">Prop the phone on the counter. Cook mode sets the steps in large type and marks each one done when you tap it. No pinching with floury fingers.</p>
+          <p class="cook__progress" id="cook-progress" role="status">0 of 4 steps done</p>
+        </div>
+
+        <div class="phone" role="group" aria-label="Cook mode phone demo">
+          <div class="phone__bar">
+            <span class="phone__name">Cook mode</span>
+            <span class="phone__count">Sunday Sauce</span>
+          </div>
+          <div class="phone__screen">
+            <p class="phone__title">Sunday Sauce</p>
+            <p class="phone__sub">Serves 6 · 4 steps</p>
+            <div class="phone__bar-track" aria-hidden="true"><span class="phone__bar-fill" id="cook-bar"></span></div>
+            <div class="cook-steps" id="cook-steps">
+              <button class="cook-step" type="button" aria-pressed="false">
+                <span class="cook-step__num" aria-hidden="true">1</span>
+                <span class="cook-step__text">Warm the olive oil in a heavy pot.</span>
+                <span class="cook-step__mark" aria-hidden="true">Done</span>
+              </button>
+              <button class="cook-step" type="button" aria-pressed="false">
+                <span class="cook-step__num" aria-hidden="true">2</span>
+                <span class="cook-step__text">Add onion and garlic. Cook until soft.</span>
+                <span class="cook-step__mark" aria-hidden="true">Done</span>
+              </button>
+              <button class="cook-step" type="button" aria-pressed="false">
+                <span class="cook-step__num" aria-hidden="true">3</span>
+                <span class="cook-step__text">Add tomatoes and a pinch of sugar. Simmer low for 3 hours.</span>
+                <span class="cook-step__mark" aria-hidden="true">Done</span>
+              </button>
+              <button class="cook-step" type="button" aria-pressed="false">
+                <span class="cook-step__num" aria-hidden="true">4</span>
+                <span class="cook-step__text">Taste, add salt, and stir in the basil.</span>
+                <span class="cook-step__mark" aria-hidden="true">Done</span>
+              </button>
+            </div>
+            <p class="phone__hint">Tap a step when it is done.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="box-section" id="box" aria-labelledby="box-title">
+      <div class="wrap box-section__grid">
+        <div class="box-section__intro">
+          <p class="kicker kicker--ink">The box</p>
+          <h2 id="box-title">Every card goes in the same drawer.</h2>
+          <p class="lede">Add a recipe link or a dish name. It lands as an index card you can fix, cook from, and hand to the family.</p>
+          <figure class="illustration">
+            <svg class="illustration__art" viewBox="0 0 360 240" role="img" aria-labelledby="ill-title ill-desc" data-illustration>
+              <title id="ill-title">An open recipe box packed with index cards and a wooden spoon</title>
+              <desc id="ill-desc">Flat drawing of a yellow recipe box holding three white index cards with red top rules; a yellow spoon leans against it.</desc>
+              <ellipse class="ill-shadow" cx="180" cy="220" rx="140" ry="12"/>
+              <g class="ill-card" transform="rotate(-10 140 96)">
+                <rect class="ill-paper" x="92" y="34" width="88" height="112" rx="6"/>
+                <rect class="ill-red" x="104" y="50" width="64" height="6"/>
+                <rect class="ill-rule" x="104" y="68" width="52" height="4"/>
+                <rect class="ill-rule" x="104" y="82" width="60" height="4"/>
+                <rect class="ill-rule" x="104" y="96" width="44" height="4"/>
+                <rect class="ill-rule" x="104" y="110" width="56" height="4"/>
+              </g>
+              <g class="ill-card" transform="rotate(9 220 96)">
+                <rect class="ill-paper" x="180" y="34" width="88" height="112" rx="6"/>
+                <rect class="ill-red" x="192" y="50" width="64" height="6"/>
+                <rect class="ill-rule" x="192" y="68" width="56" height="4"/>
+                <rect class="ill-rule" x="192" y="82" width="46" height="4"/>
+                <rect class="ill-rule" x="192" y="96" width="60" height="4"/>
+                <rect class="ill-rule" x="192" y="110" width="40" height="4"/>
+              </g>
+              <g class="ill-card">
+                <rect class="ill-paper" x="136" y="28" width="92" height="118" rx="6"/>
+                <rect class="ill-red" x="150" y="46" width="64" height="6"/>
+                <rect class="ill-rule" x="150" y="66" width="58" height="4"/>
+                <rect class="ill-rule" x="150" y="80" width="44" height="4"/>
+                <rect class="ill-rule" x="150" y="94" width="62" height="4"/>
+                <rect class="ill-rule" x="150" y="108" width="50" height="4"/>
+                <rect class="ill-rule" x="150" y="122" width="56" height="4"/>
+              </g>
+              <g transform="rotate(16 304 96)">
+                <rect class="ill-yellow" x="298" y="86" width="12" height="98" rx="6"/>
+                <ellipse class="ill-yellow" cx="304" cy="64" rx="16" ry="24"/>
+                <path class="ill-rule" d="M304 76 v 28" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <rect class="ill-cobalt" x="64" y="118" width="232" height="96" rx="12"/>
+              <rect class="ill-yellow" x="58" y="140" width="244" height="72" rx="12"/>
+              <rect class="ill-paper" x="118" y="160" width="124" height="32" rx="8"/>
+              <rect class="ill-red" x="132" y="170" width="52" height="5"/>
+              <rect class="ill-rule" x="132" y="181" width="76" height="4"/>
+            </svg>
+            <figcaption>Illustration: self-made SVG for this demo.</figcaption>
+          </figure>
+        </div>
+
+        <div class="try__panel">
+          <form class="recipe-form" id="recipe-form" novalidate>
+            <label class="recipe-form__label" for="recipe-link">Recipe link or dish name</label>
+            <div class="recipe-form__row">
+              <input class="recipe-form__input" id="recipe-link" name="recipe" type="text" autocomplete="off" placeholder="https://… or “Sunday sauce”" aria-describedby="recipe-error">
+              <button class="button" id="recipe-submit" type="submit">Add to the box</button>
+            </div>
+            <p class="form-message form-message--error" id="recipe-error" role="alert" hidden></p>
+          </form>
+
+          <div class="box" aria-live="polite">
+            <div class="box__empty" id="box-empty">
+              <p class="box__empty-title">The drawer is empty.</p>
+              <p class="box__empty-body">Add a link or a dish name above. Your first card starts the box.</p>
+            </div>
+            <ul class="box__list" id="box-list" hidden></ul>
+            <p class="form-message form-message--success" id="recipe-success" role="status" hidden></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="price band--ink" id="price" aria-labelledby="price-title">
+      <div class="wrap price__inner">
+        <div>
+          <p class="kicker kicker--yellow">Price</p>
+          <h2 id="price-title">Free for 25 cards. $4 a month when the whole family joins.</h2>
+          <p class="price__facts">One bill for up to 5 people · unlimited cards · printable PDF export</p>
+        </div>
+        <div class="price__action">
+          <a class="button button--big" href="#box">Start a recipe box</a>
+          <p class="price__note">No card needed for the free box. Paper Spoon is a demo product; prices are sample content.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <div>
+        <p class="wordmark wordmark--footer">Paper Spoon</p>
+        <p class="site-footer__line">Made for kitchens, not feeds.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#try">See it work</a>
+        <a href="#cook">Cook mode</a>
+        <a href="#box">Try the box</a>
+        <a href="#price">Price</a>
+      </nav>
+      <p class="site-footer__copy">© 2026 Paper Spoon. Demo product built with Design Kit. Illustration: self-made SVG.</p>
+    </div>
+  </footer>
+</body>
+</html>

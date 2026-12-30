@@ -1,0 +1,125 @@
+/* Wren — phone bird log. Tokens for designs/001-bird-log.
+   Every value used by index.html, styles.css and app.js lives here.
+   Raw hex, rgb and hsl appear only in this file (plus the URL-encoded stage pattern in styles.css). */
+
+:root {
+  /* Color — field notebook */
+  --color-stage: #D9E6E2;
+  --color-paper: #FBFDFC;
+  --color-surface: #FFFFFF;
+  --color-soft: #EFF4F2;
+  --color-ink: #14352C;
+  --color-ink-muted: #46615A;
+  --color-pine: #0E2B23;
+  --color-teal: #0B6B66;
+  --color-teal-hover: #08544F;
+  --color-teal-press: #064540;
+  --color-marigold: #F0B100;
+  --color-marigold-hover: #DDA400;
+  --color-marigold-press: #C79400;
+  --color-tag: #FFE9A8;
+  --color-line: #C9DAD4;
+  --color-line-strong: #9FBAB2;
+  --color-crimson: #A3123A;
+  --color-crimson-soft: #FBEAEF;
+  --color-focus: #0B6B66;
+  --color-on-teal: #FFFFFF;
+  --color-toast-bg: #0E2B23;
+  --color-toast-text: #FBFDFC;
+  --color-art-ink: #14352C;
+  --color-art-teal: #0B6B66;
+  --color-art-marigold: #F0B100;
+  --color-art-paper: #FBFDFC;
+  --color-art-sky: #BFE3F2;
+
+  /* Type */
+  --font-display: "Gabarito", "Trebuchet MS", sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Verdana", sans-serif;
+  --font-mono: "Spline Sans Mono", "Courier New", monospace;
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 17px;
+  --text-form-title: 18px;
+  --text-brand: 24px;
+  --text-h1: 28px;
+  --leading-none: 1;
+  --leading-tight: 1.12;
+  --leading-snug: 1.3;
+  --leading-normal: 1.5;
+  --tracking-tight: -0.01em;
+  --tracking-label: 0.08em;
+  --weight-regular: 400;
+  --weight-semi: 600;
+  --weight-bold: 700;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 40px;
+
+  /* Layout and sizes */
+  --app-width: 390px;
+  --content-pad: 16px;
+  --stage-pad-y: 40px;
+  --stage-pad-x: 24px;
+  --pattern-size: 240px;
+  --tap-min: 44px;
+  --control-h: 48px;
+  --btn-primary-h: 52px;
+  --tab-h: 64px;
+  --rule-w: 4px;
+  --icon-sm: 18px;
+  --icon-md: 22px;
+  --icon-mark: 36px;
+  --stamp-size: 36px;
+  --memo-art-w: 104px;
+  --memo-art-h: 76px;
+  --empty-art-w: 150px;
+  --skeleton-line-h: 12px;
+  --skeleton-title-w: 60%;
+  --skeleton-meta-w: 82%;
+  --skeleton-tag-w: 36px;
+  --skeleton-tag-h: 22px;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-button: 10px;
+  --radius-card: 14px;
+  --radius-app: 28px;
+  --radius-round: 50%;
+
+  /* Borders, focus, shadows */
+  --border-hair: 1px;
+  --border-2: 2px;
+  --border-focus: 3px;
+  --focus-offset: 2px;
+  --focus-offset-inset: -3px;
+  --shadow-app: 0 28px 60px rgba(14, 43, 35, 0.22), 0 4px 12px rgba(14, 43, 35, 0.1);
+  --shadow-card: 0 1px 0 rgba(14, 43, 35, 0.05);
+  --shadow-button: 0 2px 0 #14352C;
+  --shadow-toast: 0 8px 20px rgba(14, 43, 35, 0.28);
+
+  /* Motion */
+  --duration-fast: 140ms;
+  --duration-pop: 220ms;
+  --duration-view: 200ms;
+  --duration-shimmer: 1100ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-linear: linear;
+  --rise-distance: 8px;
+  --press-shift: 2px;
+  --pop-scale: 1.1;
+
+  /* Layers */
+  --z-header: 10;
+  --z-tabbar: 20;
+  --z-skip: 40;
+}
