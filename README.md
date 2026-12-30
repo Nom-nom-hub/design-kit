@@ -166,7 +166,7 @@ Four examples under [`examples/`](examples). Each one is a full run of the flow 
 
 | App type | Example | Page path to host | Named idea |
 | --- | --- | --- | --- |
-| Website / landing page | Paper Spoon (round 2) | `examples/potluck/after/index.html` | The page that puts the stained handwritten card next to the typewritten recipe and lets you tap the word the scan got wrong before you start cooking. |
+| Website / landing page | Paper Spoon (round 2; v0.3.0 B-004 pass in round 4) | `examples/potluck/after/index.html` | The page that puts the stained handwritten card next to the typewritten recipe and lets you tap the word the scan got wrong before you start cooking. |
 | Web app screen | [Settle](examples/settle/README.md) | `examples/settle/index.html` | The app that turns a studio's invoice inbox into one ledger line per bill, with a single Approve click that stamps it and moves the running total. |
 | Desktop app window | [Updraft](examples/updraft/README.md) | `examples/updraft/index.html` | The desktop app that puts the gliding club's launch queue on colour-coded paper flight strips and moves each strip across four bays with one click. |
 | Mobile app screen | [Wren](examples/wren/README.md) | `examples/wren/index.html` | The phone bird log that turns a sighting into three taps and stamps each species onto a hand-drawn life list. |
@@ -254,7 +254,7 @@ Review: **PASS**, 0 critical / high / medium / low. Full flow docs in [`examples
 
 ### Website / landing page: Paper Spoon, before and after
 
-[`examples/potluck`](examples/potluck/README.md) is the round 2 website example: one static landing page (no build step) for **Paper Spoon**, a fictional family recipe box. The "before" page is a deliberately sloppy AI-style landing page. The "after" page is the same product built through the whole flow, in its round 2 form: the **index-card workbench**.
+[`examples/potluck`](examples/potluck/README.md) is the website example: one static landing page (no build step) for **Paper Spoon**, a fictional family recipe box. The "before" page is a deliberately sloppy AI-style landing page. The "after" page is the same product built through the whole flow, in its round 2 form: the **index-card workbench**. The page is unchanged since round 2; round 4 re-ran the review under v0.3.0 and Paper Spoon passes.
 
 | Before (sloppy) | After (Design Kit flow, round 2) |
 | --- | --- |
@@ -262,7 +262,7 @@ Review: **PASS**, 0 critical / high / medium / low. Full flow docs in [`examples
 
 360px screenshots: [before](examples/potluck/before/screenshots/before-360.png), [after](examples/potluck/designs/001-potluck-landing/review-360.png).
 
-The after build is a full run of the flow: [design.md](examples/potluck/designs/001-potluck-landing/design.md) -> [direction.md](examples/potluck/designs/001-potluck-landing/direction.md) + [tokens.css](examples/potluck/designs/001-potluck-landing/tokens.css) -> [tasks.md](examples/potluck/designs/001-potluck-landing/tasks.md) -> [checklist.md](examples/potluck/designs/001-potluck-landing/checklist.md) -> implement -> [review.md](examples/potluck/designs/001-potluck-landing/review.md), plus the [analyze report](examples/potluck/designs/001-potluck-landing/analyze-report.md) and the demo [constitution](examples/potluck/.designkit/memory/constitution.md) (v2.0.0).
+The after build is a full run of the flow: [design.md](examples/potluck/designs/001-potluck-landing/design.md) -> [direction.md](examples/potluck/designs/001-potluck-landing/direction.md) + [tokens.css](examples/potluck/designs/001-potluck-landing/tokens.css) -> [tasks.md](examples/potluck/designs/001-potluck-landing/tasks.md) -> [checklist.md](examples/potluck/designs/001-potluck-landing/checklist.md) -> implement -> [review.md](examples/potluck/designs/001-potluck-landing/review.md), plus the [analyze report](examples/potluck/designs/001-potluck-landing/analyze-report.md) and the demo [constitution](examples/potluck/.designkit/memory/constitution.md) (v3.0.0).
 
 **The one named idea (`B-001`):** *the page that puts the stained handwritten card next to the typewritten recipe and lets you tap the word the scan got wrong before you start cooking.*
 
@@ -281,13 +281,15 @@ Measured in real Chromium 161.0.8219.4 (`examples/potluck/after/measurements.jso
 | 200% zoom at 1440px | 7 text elements off-screen (fail) | pass, 0 clipped, 0 off-screen |
 | Console errors | 2 | 0 |
 | Fonts | Inter only | Anton, Space Grotesk, Caveat, IBM Plex Mono |
-| Slop rules | S-01 to S-12: 12 of 12 fail | S-01 to S-18: 0 findings |
+| Slop rules | S-01 to S-12: 12 of 12 fail | S-01 to S-24: 0 findings (`S-19` to `S-24` n/a: landing page) |
 | Bar `B-001` to `B-003` | no named idea, no product shown (fail) | answered with selectors and measured states (pass) |
+| `B-004` named references | n/a in v0.2 | pass: Papier, Teenage Engineering, King Arthur Baking, each with borrowed trait, fit reason and where it shows |
+| `B-005` copy pass | n/a in v0.2 | pass: 0 filler, 0 lorem, 0 placeholder names, 0 vague labels; sample content marked |
 | Working product UI | none | fix chip (`1 tbs` to `1 tbsp`), 4 cook steps (2 taps to 50%), box form |
 
 - Before review: **FAIL** (19 critical, 3 high), every finding citing a rule in [before/review.md](examples/potluck/before/review.md).
-- After review: **PASS** (0 critical, 0 high, 0 medium, 0 low, 0 slop findings under `S-01` to `S-18`, both bar questions answered) in [review.md](examples/potluck/designs/001-potluck-landing/review.md).
-- **Under v0.3.0:** Paper Spoon stays unchanged as the website example. Re-graded with the new rules it **fails `B-004`** (its references have no fit-reason sentence and no borrowed-trait / where-it-shows columns) and passes the copy pass `B-005` and everything else; `S-19` to `S-24` are n/a for a landing page. The regrade table is in the [changelog](CHANGELOG.md#round-2-output-under-the-new-direction-and-copy-rules) and in the [potluck README](examples/potluck/README.md#round-3-regrade-design-kit-v030).
+- After review: **PASS** (round 4 review under v0.3.0: 0 critical, 0 high, 0 medium, 0 low, 0 slop findings, `B-001` to `B-005` pass, `S-19` to `S-24` n/a: landing page) in [review.md](examples/potluck/designs/001-potluck-landing/review.md). The round 2 review under v2.0.0 is in git history at `b23dae6`.
+- **Round 4 (v0.3.0 B-004 pass):** Paper Spoon passes `B-004` with no page change. `design.md` section 4 and `direction.md` section 5 name Papier (https://www.papier.com; paper-card edges, ink outline, printed rules), Teenage Engineering (https://teenage.engineering; product shown large on a flat colour field with small technical labels) and King Arthur Baking (https://www.kingarthurbaking.com; recipe order and red as a marks-only accent), each with a fit reason and selectors. The constitution moved to v3.0.0 with `S-19` to `S-24` (n/a: landing page), `B-004` and `B-005`. The round 3 regrade that recorded the `B-004` failure is in the [changelog](CHANGELOG.md#round-2-output-under-the-new-direction-and-copy-rules), the round 4 record in [CHANGELOG.md](CHANGELOG.md#round-4-paper-spoon-passes-b-004) and the [potluck README](examples/potluck/README.md#round-4-regrade-design-kit-v030).
 - The v0.1 after page (cream `#F6F0E2` + rust `#B0331A`, Fraunces hero, all text, 1-2-3 steps, two price cards) passed the old gate and now fails `S-13` to `S-18` and `B-001` to `B-003`. Its regrade table is in the [changelog](CHANGELOG.md#v01-output-now-fails-under-the-expanded-slop-list), and the page itself stays in git history at `131c2e7`.
 
 ## Status

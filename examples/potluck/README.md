@@ -10,21 +10,21 @@ A real before/after run of Design Kit on one small static landing page, with no 
 |------|------------|
 | `before/` | The sloppy "before" page: generic AI landing page (gradient hero, icon cards, fake stats, emoji headings, Inter only, glass badge, stock rocket art). |
 | `after/` | The "after" page, built through the Design Kit flow from the tokens: the index-card workbench. |
-| `.designkit/memory/constitution.md` | The ratified Paper Spoon constitution (v2.0.0) with slop families `S-01` to `S-18`, the bar `B-001` to `B-003` and the accessibility floors. |
+| `.designkit/memory/constitution.md` | The ratified Paper Spoon constitution (v3.0.0) with slop families `S-01` to `S-24` (`S-19` to `S-24` n/a: landing page), the bar `B-001` to `B-005` and the accessibility floors. |
 | `designs/001-potluck-landing/` | The flow files and screenshots for the after build. |
 | `verify.mjs` | Headless Chromium measurement script (Playwright 1.66.1). |
 | `before/measurements.json`, `after/measurements.json` | Raw measurements written by `verify.mjs`. |
 | `FONTS.md` | Font sources and license. |
 
-### Flow files (after build, round 2)
+### Flow files (after build, round 2; references, gate and review updated in round 4)
 
-1. `designs/001-potluck-landing/design.md` — brief, named idea (`B-001`), references, copy, sections, 9 states, 11 interactions, 40 requirements, measurable checks, clarifications log.
-2. `designs/001-potluck-landing/direction.md` — the named idea sentence, palette with measured ratios, four type roles, layout and motion, token map and the 33-rule gate table (`S-01` to `S-18`, `B-001` to `B-003`).
+1. `designs/001-potluck-landing/design.md` — brief, named idea (`B-001`), references (`B-004`, with borrowed trait and fit reason), copy, sections, 9 states, 11 interactions, 40 requirements, measurable checks, clarifications log.
+2. `designs/001-potluck-landing/direction.md` — the named idea sentence, palette with measured ratios, four type roles, layout and motion, B-004 reference table with the where-it-shows column, token map and the 41-rule gate table (`S-01` to `S-24`, `B-001` to `B-005`; `S-19` to `S-24` n/a: landing page).
 3. `designs/001-potluck-landing/tokens.css` — the 75 tokens the after page imports (all used, 0 raw hex or px font sizes in `after/styles.css`).
-4. `designs/001-potluck-landing/tasks.md` — 18 tasks in three phases, all ticked, with a coverage table for all 40 requirement IDs.
-5. `designs/001-potluck-landing/checklist.md` — 24 owner questions, answered by the owner, cleared for implementation.
-6. `designs/001-potluck-landing/analyze-report.md` — read-only cross-check report saved by the owner, with the measured numbers and 0 slop findings.
-7. `designs/001-potluck-landing/review.md` — final review: **PASS**, 0 critical, 0 high, 0 medium, 0 low, 0 slop findings, both bar questions answered with selectors and measured values.
+4. `designs/001-potluck-landing/tasks.md` — round 2 tasks: 18 tasks in three phases, all ticked, with a coverage table for all 40 requirement IDs.
+5. `designs/001-potluck-landing/checklist.md` — round 2 checklist: 24 owner questions, answered by the owner, cleared for implementation.
+6. `designs/001-potluck-landing/analyze-report.md` — round 2 read-only cross-check report saved by the owner, with the measured numbers and 0 slop findings under `S-01` to `S-18`.
+7. `designs/001-potluck-landing/review.md` — round 4 review under constitution v3.0.0: **PASS**, 0 critical, 0 high, 0 medium, 0 low, 0 slop findings; B-004 reference table (Papier, Teenage Engineering, King Arthur Baking), B-005 copy pass, both bar questions answered with selectors and measured values, `S-19` to `S-24` n/a: landing page.
 8. `before/review.md` — review of the before page against the same constitution: **FAIL**, 19 critical, 3 high.
 
 ### The after page
@@ -88,22 +88,30 @@ The workflow `.github/workflows/demo-verify.yml` runs the same two commands in G
 
 Open `before/index.html` or `after/index.html` directly in a browser; both are static and need no server. The after page imports `designs/001-potluck-landing/tokens.css` and its five font files from `after/fonts/`.
 
-## Round 3 regrade (Design Kit v0.3.0)
+## Round 4 regrade (Design Kit v0.3.0)
 
-The Paper Spoon after page stays unchanged as the round 3 **website / landing page** example. Re-graded against the v0.3.0 rules (`S-19` to `S-24`, `B-004`, `B-005`), it fails one new rule and passes the rest:
+The Paper Spoon after page stays unchanged as the **website / landing page** example. The round 3 regrade failed `B-004` because `design.md` and `direction.md` gave no borrowed-trait label, no fit reason and no "where it shows" column. Round 4 does a real B-004 pass on the page as built, in the v0.3.0 table format:
+
+| # | Reference | Borrowed trait | Where it shows |
+|---|-----------|----------------|----------------|
+| 1 | Papier (https://www.papier.com) | Layout: stationery cards shown as physical paper objects — rounded card edges, ink outline and printed rules. | `.scan-card`, `.typed-card`, `.scan-card__top`, `.scan-card::after` |
+| 2 | Teenage Engineering (https://teenage.engineering) | Layout and type: the product shown large and up front on a flat full-bleed colour field, with small technical labels that name its parts. | `.band--cobalt` / `.band--yellow` / `.band--ink`, `.split__stage`, `.phone`, `.kicker`, `.scan-card__label`, `.typed-card__label`, `.phone__bar`, `.cook-step__num` |
+| 3 | King Arthur Baking (https://www.kingarthurbaking.com) | Layout and color: recipe page order (title, ingredient list, then notes), with red as a separate accent for labels and rules only. | `.scan-card__title`, `.typed-card__list`, `.scan-card__note`, `.scan-card__word`, `.typed-amount`, `--color-red` marks |
+
+All three traits were already on the page; none is claimed without a selector or token. No page file, token or style changed. The B-004 gap was documentation only, so the fix is in `design.md` section 4, `direction.md` section 5 and the gate table, the constitution (v2.0.0 to v3.0.0, adding `S-19` to `S-24`, `B-004` and `B-005`), and a fresh review under v0.3.0:
 
 | Rule | Result | Evidence |
 |------|--------|----------|
-| `B-004` named real references | **FAIL** | `design.md` section 4 lists three real sites with Take / Do not take, but no "Why it fits this product" sentence. `direction.md` section 5 gives "what was taken" with no borrowed-trait label (layout / type / color / motion), no fit reason and no "where it shows" column. Under v0.3.0 the review sends this back to `design` and `direction`. |
-| `B-005` copy pass | Pass | Running page at 360 and 1440, new verifier `copySignals`: lorem 0, placeholder names 0, filler 0, vague control labels 0. Labels match actions: "Start a box" / "Start a recipe box" jump to the box form, "Add to the box" adds a card, the fix chip names its change, cook steps toggle. Headlines name concrete things, and the price note says prices are sample content. |
+| `B-004` named real references | **Pass** | `design.md` section 4 and `direction.md` section 5 give three named real sites with URL, borrowed trait, fit reason and where it shows; `review.md` checks each trait on the running page. |
+| `B-005` copy pass | Pass | v0.3.0 verifier `copySignals` at 360 and 1440: lorem 0, placeholder names 0, vague labels 0, filler 0. Labels match actions: "Start a box" / "Start a recipe box" jump to the box form, "Add to the box" adds a card, the fix chip names its change, cook steps toggle. Headlines name concrete things, and the price note says prices are sample content. |
 | `S-19` to `S-24` | n/a: landing page | No app screen in this example. |
-| `S-01` to `S-18`, `B-001` to `B-003`, measurable checks | Pass | Re-run with the v0.3.0 verifier: overflow none at 360 and 1440, lowest contrast 5.71:1 (0 of 73 fail), taps 0 of 19 (smallest 57x44), 200% zoom pass, console 0, reduced motion 0 elements with motion, `S-01` to `S-18` zero findings. |
+| `S-01` to `S-18`, `B-001` to `B-003`, measurable checks | Pass | Re-run with the v0.3.0 verifier in Chromium 161.0.8219.4: overflow none at 360 and 1440, lowest contrast 5.71:1 (0 of 73 fail, +1 placeholder passes), taps 0 of 19 (smallest 57x44), 200% zoom pass (layout 720, 0 clipped, 0 off-screen), console 0, reduced motion 0 elements with motion, fix chip `1 tbs` to `1 tbsp`, cook 2 taps to 50%, all box states reached, 0 slop findings. |
 
-The round 2 review in `designs/001-potluck-landing/review.md` stays as the historical record. The v0.3.0 regrade is recorded in the root [CHANGELOG.md](../../CHANGELOG.md#round-2-output-under-the-new-direction-and-copy-rules).
+The round 4 review is in `designs/001-potluck-landing/review.md`; the round 2 review it replaces is in git history at `b23dae6`. The round 3 regrade and the round 4 change are recorded in the root [CHANGELOG.md](../../CHANGELOG.md#round-4-paper-spoon-passes-b-004).
 
 ## Honest notes
 
 - Paper Spoon is fictional and the box demo stores nothing: cards live in memory and reset on reload. Loading is n/a (no network), and the success line says so when the 3-card limit is reached.
 - The before page fails the v0.2 gate hard (19 critical, 3 high). The v0.1 after page passed the old gate (S-01 to S-12 only) and now fails `S-13` to `S-18` and `B-001` to `B-003`; the regrade table is in the root [CHANGELOG.md](../../CHANGELOG.md#v01-output-now-fails-under-the-expanded-slop-list). The v0.1 page stays in git history at `131c2e7`.
-- `designs/001-potluck-landing/review.md` is the after build's review. `before/review.md` is the before page's review graded against the same constitution, so the fail and the pass can be compared rule by rule.
+- `designs/001-potluck-landing/review.md` is the after build's round 4 review under constitution v3.0.0 (the round 2 review is in git history at `b23dae6`). `before/review.md` is the before page's review graded against the same constitution, so the fail and the pass can be compared rule by rule.
 - The constitution and design files are the ones produced for this demo; the clarify questions and checklist answers were completed by the owner (Teck) as part of the walkthrough.
