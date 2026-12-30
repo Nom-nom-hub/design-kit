@@ -7,9 +7,14 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional
 
-ASSETS = Path(__file__).resolve().parent / "assets"
+from .integrations import (
+    AGENTS,
+    BY_KEY,
+    render_command,
+    render_commands_index,
+)
 
-AGENTS = ("claude", "codex", "cursor")
+ASSETS = Path(__file__).resolve().parent / "assets"
 
 COMMANDS = (
     "constitution",
@@ -46,12 +51,6 @@ TEMPLATE_FILES = (
     "tokens.css",
 )
 
-AGENT_LOCATIONS = {
-    "claude": ".claude/commands",
-    "codex": ".agents/skills",
-    "cursor": ".cursor/commands",
-}
-
 
 class ProjectError(Exception):
     """A user-facing problem that stops scaffolding."""
@@ -73,35 +72,24 @@ def read_asset(*parts: str) -> str:
     return ASSETS.joinpath(*parts).read_text(encoding="utf-8")
 
 
-def _claude_file(body: str, description: str) -> str:
-    return f"---\ndescription: {description}\n---\n\n{body}"
-
-
-def _codex_file(body: str, name: str, description: str) -> str:
-    return (
-        "---\n"
-        f"name: designkit-{name}\n"
-        f"description: {description}\n"
-        "---\n\n"
-        f"{body}"
-    )
-
-
 def command_files(agent: str) -> List[tuple]:
     """Return (relative path, content, executable) for one agent's command files."""
+    integration = BY_KEY.get(agent)
+    if integration is None:  # pragma: no cover - guarded by argparse and init_project
+        raise ProjectError(f"Unknown agent: {agent}")
+    if integration.fmt == "one-file":
+        bodies = {name: read_asset("commands", f"{name}.md") for name in COMMANDS}
+        rel, content = render_commands_index(
+            integration, COMMANDS, bodies, COMMAND_DESCRIPTIONS
+        )
+        return [(rel, content, False)]
     files = []
     for name in COMMANDS:
         body = read_asset("commands", f"{name}.md")
-        description = COMMAND_DESCRIPTIONS[name]
-        if agent == "claude":
-            files.append((f".claude/commands/designkit.{name}.md", _claude_file(body, description), False))
-        elif agent == "cursor":
-            files.append((f".cursor/commands/designkit.{name}.md", body, False))
-        elif agent == "codex":
-            rel = f".agents/skills/designkit-{name}/SKILL.md"
-            files.append((rel, _codex_file(body, name, description), False))
-        else:  # pragma: no cover - guarded by argparse and init_project
-            raise ProjectError(f"Unknown agent: {agent}")
+        rel, content = render_command(
+            integration, name, body, COMMAND_DESCRIPTIONS[name]
+        )
+        files.append((rel, content, False))
     return files
 
 
@@ -114,8 +102,16 @@ def planned_files(agent: str) -> List[tuple]:
         files.append((f".designkit/templates/{name}", read_asset("templates", name), False))
     files.append((".designkit/scripts/new_design.py", read_asset("scripts", "new_design.py"), True))
     agents = list(AGENTS) if agent == "all" else [agent]
+    seen = set()
     for one in agents:
-        files.extend(command_files(one))
+        for rel, content, executable in command_files(one):
+            # Some agents read the same folder (for example .agents/skills for
+            # Codex, Zed, Docker Agent, Muse Code and Antigravity). The content
+            # is identical, so write the shared files once.
+            if rel in seen:
+                continue
+            seen.add(rel)
+            files.append((rel, content, executable))
     return files
 
 
@@ -129,7 +125,7 @@ def init_project(
     here: bool = False,
     agent: str = "claude",
 ) -> InitResult:
-    if agent not in (*AGENTS, "all"):
+    if agent != "all" and agent not in BY_KEY:
         raise ProjectError(f"Unknown agent '{agent}'. Pick one of: {', '.join(AGENTS)}, all.")
     if project and here:
         raise ProjectError("Use either a project name or --here, not both.")
