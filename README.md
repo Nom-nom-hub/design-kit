@@ -4,7 +4,7 @@
 
 Design Kit copies the machine of [GitHub Spec Kit](https://github.com/github/spec-kit) and swaps the software spec for a design spec. One small CLI drops templates, a folder helper and nine agent commands into your repo. The commands walk one page or app screen at a time from a written brief to exact tokens to code, and end with a review that fails on **three families of concrete slop rules** (`S-01` to `S-24`) and a positive bar to clear: one named idea, the product shown doing its job, two named real references, and a real copy pass.
 
-Python standard library only. No runtime dependencies. MIT license. Works with Claude Code, Cursor and Codex.
+Python standard library only. No runtime dependencies. MIT license. One data-driven table covers 40 coding agents plus a generic one-file mode, and Claude Code is the default.
 
 ## The flow
 
@@ -16,36 +16,43 @@ Implementation never starts without `direction.md` and `tokens.css`. If the revi
 
 ## Install
 
-v0.3.0 is not on PyPI yet. Install from the repo:
+GitHub is the install path. No account is needed. Install straight from the repository:
 
 ```sh
-git clone https://github.com/Nom-nom-hub/design-kit.git
-cd design-kit
-pipx install .        # or: pip install -e .
-designkit --version
+uv tool install git+https://github.com/Nom-nom-hub/design-kit
+designkit --version               # designkit 0.4.0
 ```
+
+The same install with pipx:
+
+```sh
+pipx install git+https://github.com/Nom-nom-hub/design-kit
+```
+
+Or download the wheel from the release page, [v0.4.0](https://github.com/Nom-nom-hub/design-kit/releases/tag/v0.4.0), save it in a folder, and install that file:
+
+```sh
+pip install designkit_cli-0.4.0-py3-none-any.whl     # or: uv tool install designkit_cli-0.4.0-py3-none-any.whl
+```
+
+To install the tagged release from the repository, add the tag to the URL: `uv tool install "git+https://github.com/Nom-nom-hub/design-kit@v0.4.0"`.
 
 ## Quick start
 
 ```sh
 designkit init my-app                 # new folder, Claude Code commands (default)
 designkit init --here --agent cursor  # add to an existing repo
-designkit init my-app --agent all     # Claude Code + Cursor + Codex
+designkit init my-app --agent all     # every supported agent and generic
+designkit agents                      # list keys, folders and invocations
 ```
 
 `designkit init` creates:
 
-- `.designkit/memory/constitution.md` (a v0.3.0 draft to fill in) and `.designkit/templates/` (constitution, design, direction, tasks, checklist, review, starter `tokens.css`).
+- `.designkit/memory/constitution.md` (a draft to fill in) and `.designkit/templates/` (constitution, design, direction, tasks, checklist, review, starter `tokens.css`).
 - `.designkit/scripts/new_design.py`, which makes the next `designs/NNN-slug/` folder with `design.md` from the template and prints its path.
-- The nine command files for the chosen agent:
+- The nine command files for the chosen agent. The full table is under [Supported agents](#supported-agents); `designkit agents` prints the same table.
 
-| Agent | `--agent` | Command files |
-| --- | --- | --- |
-| Claude Code | `claude` (default) | `.claude/commands/designkit.<name>.md` |
-| Cursor | `cursor` | `.cursor/commands/designkit.<name>.md` |
-| Codex | `codex` | `.agents/skills/designkit-<name>/SKILL.md` |
-
-`--all` writes all three. Existing files are never overwritten: `init` skips them and prints `skip ... (already exists, not changed)`.
+`--agent all` writes every supported agent and generic (334 files); `--agent generic` writes only `.designkit/COMMANDS.md`. Existing files are never overwritten: `init` skips them and prints `skip ... (already exists, not changed)`.
 
 Codex note: current Codex loads custom commands as skills from `.agents/skills/`, not from `.codex/prompts/` (checked with `@openai/codex` 0.180.0).
 
@@ -55,7 +62,67 @@ Then start a design and run the commands in your agent:
 python3 .designkit/scripts/new_design.py "Pricing page"   # prints designs/001-pricing-page
 ```
 
-`/designkit.constitution` -> `/designkit.design` -> `/designkit.clarify` -> `/designkit.direction` -> `/designkit.tasks` -> `/designkit.analyze` -> `/designkit.checklist` -> `/designkit.implement` -> `/designkit.review`. Cursor uses the same `/designkit.<name>` names; Codex picks up the skills by their descriptions.
+`/designkit.constitution` -> `/designkit.design` -> `/designkit.clarify` -> `/designkit.direction` -> `/designkit.tasks` -> `/designkit.analyze` -> `/designkit.checklist` -> `/designkit.implement` -> `/designkit.review`. Cursor uses the same `/designkit.<name>` names. Codex skills are invoked as `$designkit-<name>`; the Invocation column below gives each agent's form.
+
+## Supported agents
+
+`designkit agents` prints this table, one line per key: the key, the folder and file the agent reads, and the invocation syntax. Replace `<name>` with a command name, for example `design` or `review`.
+
+| Key | Agent | Folder and file | Invocation |
+| --- | --- | --- | --- |
+| `claude` | Claude Code | `.claude/commands/designkit.<name>.md` | `/designkit.<name>` |
+| `codex` | Codex CLI | `.agents/skills/designkit-<name>/SKILL.md` | `$designkit-<name>` |
+| `cursor` | Cursor | `.cursor/commands/designkit.<name>.md` | `/designkit.<name>` |
+| `amp` | Amp | `.agents/commands/designkit.<name>.md` | `/designkit.<name>` |
+| `antigravity` | Antigravity | `.agents/skills/designkit-<name>/SKILL.md` | `/designkit-<name>` |
+| `alquimia` | Alquimia AI | `.alquimia/skills/designkit-<name>/SKILL.md` | `/designkit-<name>` |
+| `auggie` | Auggie CLI | `.augment/commands/designkit.<name>.md` | `/designkit.<name>` |
+| `bob` | IBM Bob | `.bob/skills/designkit-<name>/SKILL.md` | `/designkit-<name>` |
+| `cline` | Cline | `.clinerules/workflows/designkit-<name>.md` | `/designkit-<name>` |
+| `codebuddy` | CodeBuddy | `.codebuddy/commands/designkit.<name>.md` | `/designkit.<name>` |
+| `command-code` | Command Code | `.commandcode/skills/designkit-<name>/SKILL.md` | `$designkit-<name>` |
+| `copilot` | GitHub Copilot | `.github/prompts/designkit.<name>.prompt.md` | `/designkit.<name>` |
+| `devin` | Devin for Terminal | `.devin/skills/designkit-<name>/SKILL.md` | `/designkit-<name>` |
+| `docker-agent` | Docker Agent | `.agents/skills/designkit-<name>/SKILL.md` | `/designkit-<name>` |
+| `droid` | Factory Droid | `.factory/skills/designkit-<name>/SKILL.md` | `/designkit-<name>` |
+| `dsh` | DeepSeek Harness | `.dsh/skills/designkit-<name>/SKILL.md` | `/designkit-<name>` |
+| `firebender` | Firebender | `.firebender/commands/designkit.<name>.mdc` | `/designkit.<name>` |
+| `forge` | Forge | `.forge/commands/designkit.<name>.md` | `/designkit-<name>` |
+| `gemini` | Gemini CLI | `.gemini/commands/designkit.<name>.toml` | `/designkit.<name>` |
+| `goose` | Goose | `.goose/recipes/designkit.<name>.yaml` | `goose run --recipe .goose/recipes/designkit.<name>.yaml` |
+| `grok` | Grok Build | `.grok/skills/designkit-<name>/SKILL.md` | `/designkit-<name>` |
+| `junie` | Junie | `.junie/commands/designkit-<name>.md` | `/designkit-<name>` |
+| `kilocode` | Kilo Code | `.kilo/commands/designkit.<name>.md` | `/designkit.<name>` |
+| `kimi` | Kimi Code | `.kimi-code/skills/designkit-<name>/SKILL.md` | `/skill:designkit-<name>` |
+| `kiro` | Kiro CLI | `.kiro/prompts/designkit.<name>.md` | `/designkit.<name>` |
+| `lingma` | Lingma | `.lingma/skills/designkit-<name>/SKILL.md` | `/designkit-<name>` |
+| `mcode` | MiniMax Code | `.minimax/skills/designkit-<name>/SKILL.md` | `/designkit-<name>` |
+| `muse` | Muse Code | `.agents/skills/designkit-<name>/SKILL.md` | `/designkit-<name>` |
+| `omp` | Oh My Pi | `.omp/commands/designkit.<name>.md` | `/designkit.<name>` |
+| `opencode` | opencode | `.opencode/commands/designkit.<name>.md` | `/designkit.<name>` |
+| `pi` | Pi Coding Agent | `.pi/prompts/designkit.<name>.md` | `/designkit.<name>` |
+| `qodercli` | Qoder CLI | `.qoder/skills/designkit-<name>/SKILL.md` | `/designkit-<name>` |
+| `qwen` | Qwen Code | `.qwen/commands/designkit.<name>.md` | `/designkit.<name>` |
+| `rovodev` | RovoDev ACLI | `.rovodev/skills/designkit-<name>/SKILL.md` | `/designkit-<name>` |
+| `shai` | SHAI | `.shai/commands/designkit.<name>.md` | `/designkit.<name>` |
+| `tabnine` | Tabnine CLI | `.tabnine/agent/commands/designkit.<name>.toml` | `/designkit.<name>` |
+| `trae` | Trae | `.trae/skills/designkit-<name>/SKILL.md` | `/designkit-<name>` |
+| `vibe` | Mistral Vibe | `.vibe/skills/designkit-<name>/SKILL.md` | `/designkit-<name>` |
+| `zcode` | ZCode | `.zcode/skills/designkit-<name>/SKILL.md` | `$designkit-<name>` |
+| `zed` | Zed | `.agents/skills/designkit-<name>/SKILL.md` | `/designkit-<name>` |
+| `generic` | Any other agent | `.designkit/COMMANDS.md` | `ask your agent to run <name> from .designkit/COMMANDS.md` |
+
+`--agent all` writes all 40 agents and generic: 334 files (9 shared files, 325 command files), with shared folders such as `.agents/skills/` written once.
+
+### How this table was checked
+
+- Folders, file names and invocation prefixes were checked against Spec Kit's integration source (`github/spec-kit`, commit `571736d35db0f0611f2faf90bc0703f2eb632670`, 2026-12-22) on **2026-12-30**. Design Kit uses the same shapes with its own text and nine `designkit.*` command names; no Spec Kit code, wording or command names were copied.
+- Formats: 12 agents write Markdown with description frontmatter (`claude`, `amp`, `auggie`, `codebuddy`, `firebender`, `kilocode`, `kiro`, `omp`, `opencode`, `pi`, `qwen`, `shai`); `cursor` plain Markdown; `cline`, `forge`, `junie` Markdown with name and description frontmatter; `copilot` `.github/prompts/designkit.<name>.prompt.md` prompt files; `codex` and 19 more agents `SKILL.md` with name and description frontmatter; `gemini` and `tabnine` TOML with description and prompt; `goose` a Goose YAML recipe; `generic` one plain `COMMANDS.md`.
+- Keys follow Spec Kit's keys except `antigravity` (Spec Kit `agy`), `cursor` (`cursor-agent`) and `kiro` (`kiro-cli`). The source key for every row is in `designkit/integrations.py`.
+- `claude`, `cursor` and `codex` keep the folders earlier rounds shipped, so current projects and tests do not change. Spec Kit's current source writes Claude Code and Cursor skills under `.claude/skills/` and `.cursor/skills/`; Design Kit keeps its tested command folders instead of moving files.
+- Not in the table: `hermes` (Spec Kit writes to `~/.hermes/skills` in the user's home folder, outside the project), `none` (no command files) and `windsurf` (Spec Kit at the checked commit ships no Windsurf integration, so Design Kit does not invent one).
+- **Tested by unit test:** for each of the 41 keys, `designkit init --agent <key>` accepts the key, writes only the listed files, each with the right extension and frontmatter shape (`SKILL.md` name + description, Markdown description, Copilot `.prompt.md`, Gemini and Tabnine TOML that parses, Goose YAML recipe, plain `COMMANDS.md`). Also: `--agent all` writes all 334 files, `--agent generic` writes only `.designkit/COMMANDS.md`, existing files are skipped and kept, and `designkit agents` lists every key with its folder and invocation.
+- **Not run in the real tool:** no agent was run end to end in this round. Only Claude Code, Cursor and Codex were part of earlier rounds, and Codex's `.agents/skills/` folder was checked against `@openai/codex` 0.180.0. The other 37 agents were checked by unit test only.
 
 ## The nine commands
 
@@ -90,7 +157,9 @@ my-app/
 │       └── tokens.css
 ├── .claude/commands/designkit.<name>.md        # --agent claude (default)
 ├── .cursor/commands/designkit.<name>.md        # --agent cursor
-├── .agents/skills/designkit-<name>/SKILL.md    # --agent codex
+├── .agents/skills/designkit-<name>/SKILL.md    # --agent codex (shared with antigravity, docker-agent, muse, zed)
+├── .designkit/COMMANDS.md                      # --agent generic (one file for all nine commands)
+├── <other agent folder>/...                    # --agent <key>; see Supported agents
 └── designs/
     └── 001-pricing-page/
         ├── design.md
@@ -321,12 +390,13 @@ Measured in real Chromium 161.0.8219.4 (`examples/potluck/after/measurements.jso
 
 ## Status
 
-v0.3.0. Honest notes:
+v0.4.0. Honest notes:
 
-- What is tested: the CLI and installed files (32 unit tests, `python3 -m unittest discover -s tests` from a clone: clean-folder init, every `--agent` value, `--all`, overwrite refusal, helper numbering, all three slop families `S-01` to `S-24`, the bar `B-001` to `B-005`, the `B-004` reference gate and the `B-005` copy pass in the templates and commands), and the five examples: Paper Spoon, Settle, Updraft, Wren and the gallery page (measured in real Chromium by `verify.mjs` / `examples/verify-app.mjs` and the gallery's `interactions.mjs`, locally and in GitHub Actions).
-- What is not tested: the nine commands have been run on the Paper Spoon demo, the three round 3 examples and the gallery page only. They are untested in real third-party projects, and the example flow files, checklist answers and reviews were written in a walkthrough by the owner, not by an independent user. The four demo products are fictional: their sample data lives in memory, and the loading waits are local simulations (no network calls). The gallery page has no product data; it prints previews and measured results from the other examples. Click-through of its hosted-only links (`../potluck/` and so on, `../../before/`) is checked on the owner's host; locally their hrefs are audited exactly.
+- What is tested: the CLI and installed files (38 unit tests, `python3 -m unittest discover -s tests` from a clone: clean-folder init, every agent key with its files and format shape, `generic`, `all`, `designkit agents`, overwrite refusal, helper numbering, slop `S-01` to `S-24`, bar `B-001` to `B-005`, `B-004` and `B-005` in templates and commands), and the five examples (Paper Spoon, Settle, Updraft, Wren, gallery) measured in real Chromium by `verify.mjs` / `examples/verify-app.mjs` and the gallery's `interactions.mjs`, locally and in GitHub Actions.
+- What is not tested: the agent integrations. Only Claude Code, Cursor and Codex were part of earlier rounds (Codex's skill folder was checked against `@openai/codex` 0.180.0). The other 37 agents and every new format added in v0.4.0 (Copilot prompts, Gemini and Tabnine TOML, Goose YAML recipes, Forge/Junie/Cline hyphenated commands, all skill folders) are checked by unit test only and were not run in the real tool. The nine commands were run on the Paper Spoon demo, the three round 3 examples and the gallery page only; they are untested in real third-party projects, and the example flow files, checklist answers and reviews were written in a walkthrough by the owner, not by an independent user. The demo products are fictional: sample data lives in memory and loading waits are local simulations (no network calls). The gallery has no product data; click-through of its hosted-only links (`../potluck/` and so on, `../../before/`) is checked on the owner's host; locally their hrefs are audited.
+- Release: v0.4.0 is tagged in git and published on the [GitHub release page](https://github.com/Nom-nom-hub/design-kit/releases/tag/v0.4.0) with the wheel and sdist attached. `.github/workflows/release.yml` builds both files on a `v*.*.*` tag, reads the notes from `CHANGELOG.md` and creates the GitHub release. GitHub is the only install path: the git repository or the wheel on the release page.
 - `gh-pages` was not touched in any round. Hosted copies are updated by the owner.
-- Not in v0.3: a Design Kit website, editor extensions, a hook system, a web UI, and a PyPI release.
+- Not in v0.4: a Design Kit website, editor extensions, a hook system, and a web UI.
 
 ## License
 

@@ -1,6 +1,37 @@
 # Changelog
 
-All notable changes to Design Kit. Dates are 2026-12-29 unless noted.
+All notable changes to Design Kit. Dates are 2026-12-29 unless noted; v0.4.0 is 2026-12-30.
+
+## v0.4.0 - Round 6: 40 coding agents from one table, and the first tagged release
+
+### Why
+
+The kit shipped command files for three agents only (Claude Code, Cursor and Codex). Users of other coding agents were left out, and nothing was released: no tag, no GitHub release. Round 6 replaces the hard-coded three-agent map with a data-driven table and adds a real release pipeline that ships from GitHub.
+
+### Many agents, data driven
+
+- New `designkit/integrations.py`: one table of 41 integrations. Each row has a key, display name, folder, file pattern, format and invocation syntax. `designkit init` reads the table.
+- 40 agents plus `generic`: `claude`, `codex`, `cursor`, `amp`, `antigravity`, `alquimia`, `auggie`, `bob`, `cline`, `codebuddy`, `command-code`, `copilot`, `devin`, `docker-agent`, `droid`, `dsh`, `firebender`, `forge`, `gemini`, `goose`, `grok`, `junie`, `kilocode`, `kimi`, `kiro`, `lingma`, `mcode`, `muse`, `omp`, `opencode`, `pi`, `qodercli`, `qwen`, `rovodev`, `shai`, `tabnine`, `trae`, `vibe`, `zcode`, `zed`.
+- Formats: Markdown with description frontmatter (`amp`, `auggie`, `codebuddy`, `kilocode`, `kiro`, `omp`, `opencode`, `pi`, `qwen`, `shai`, `firebender`), plain Markdown with no frontmatter (`cursor`), Markdown with name and description frontmatter (`cline`, `forge`, `junie`), `SKILL.md` skills with name and description frontmatter (`codex` and 19 more agents), Copilot prompt files at `.github/prompts/designkit.<name>.prompt.md`, TOML commands (`gemini`, `tabnine`), Goose YAML recipes (`goose`), and one plain `COMMANDS.md` for `generic`.
+- Folders, file names and invocation prefixes were checked against Spec Kit's integration source (`github/spec-kit`, commit `571736d35db0f0611f2faf90bc0703f2eb632670`, 2026-12-22) on 2026-12-30. Design Kit writes its own text and keeps its own nine `designkit.*` command names.
+- The three original agents keep their exact output: `.claude/commands/designkit.<name>.md` (description frontmatter), `.cursor/commands/designkit.<name>.md` (no frontmatter), `.agents/skills/designkit-<name>/SKILL.md` (name and description frontmatter).
+- `--agent all` writes every integration: 334 files (9 shared files and 325 command files; folders used by more than one agent, such as `.agents/skills/`, are written once). `--agent generic` writes one file, `.designkit/COMMANDS.md`, that lists the nine commands and how any agent should run them. The default stays `claude`.
+- New `designkit agents` command: prints each key with its folder and file and its invocation syntax, one line each. The same table is in the README under "Supported agents".
+- Not in the table: `hermes` (Spec Kit writes to `~/.hermes/skills` in the user's home folder), `none` (no command files), and `windsurf` (Spec Kit at the checked commit ships no Windsurf integration).
+- 6 new unit tests cover: every key accepted by `init` with files in the right place and the right format shape, `all` writes all 334 files, `generic` writes one file and no agent folders, existing files skipped and edits kept, `agents` lists every key, and the table is complete. 38 tests total.
+
+### Release
+
+- Version 0.4.0 in `pyproject.toml` and `designkit/__init__.py`; the CLI prints `designkit 0.4.0`.
+- New `.github/workflows/release.yml`: runs on `v*.*.*` tags, checks the tag matches `pyproject.toml`, runs the tests, builds the sdist and wheel, takes the release notes from the matching `CHANGELOG.md` section and creates the GitHub release with both files attached. GitHub is the only install path: the git repository and the wheel on the release page.
+- README Install section: GitHub only, no account needed: `uv tool install git+https://github.com/Nom-nom-hub/design-kit`, the pipx form of the same install, or the wheel from the release page with `pip install` or `uv tool install`, and `designkit --version` showing 0.4.0.
+- Tag `v0.4.0` created on the round 6 branch commit (the PR is open, not merged; the tag becomes reachable from `main` when the PR is merged).
+- `gh-pages` was not touched.
+
+### Docs
+
+- README: Supported agents table (41 rows), how the table was checked, which agents were only unit-tested, updated Install, Quick start, repo tree and Status.
+- This changelog. Kit rules, templates and the nine commands are unchanged; the five examples are unchanged.
 
 ## v0.3.0 - Round 3: app-screen rules, named references, copy pass, and three new examples
 
