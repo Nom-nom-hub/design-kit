@@ -6,7 +6,7 @@ All notable changes to Design Kit. Dates are 2026-12-29 unless noted; v0.4.0 is 
 
 ### Why
 
-The kit shipped command files for three agents only (Claude Code, Cursor and Codex). Users of other coding agents were left out, and nothing was released: no PyPI package, no tag, no GitHub release. Round 6 replaces the hard-coded three-agent map with a data-driven table and adds a real release pipeline.
+The kit shipped command files for three agents only (Claude Code, Cursor and Codex). Users of other coding agents were left out, and nothing was released: no tag, no GitHub release. Round 6 replaces the hard-coded three-agent map with a data-driven table and adds a real release pipeline that ships from GitHub.
 
 ### Many agents, data driven
 
@@ -23,9 +23,8 @@ The kit shipped command files for three agents only (Claude Code, Cursor and Cod
 ### Release
 
 - Version 0.4.0 in `pyproject.toml` and `designkit/__init__.py`; the CLI prints `designkit 0.4.0`.
-- New `.github/workflows/publish-pypi.yml`: runs on `v*.*.*` tags, checks the tag matches `pyproject.toml`, runs the tests, builds the sdist and wheel, and publishes `designkit-cli` to PyPI with Trusted Publishing (`pypa/gh-action-pypi-publish`, `id-token: write`, environment `pypi`).
-- New `.github/workflows/release.yml`: runs on `v*.*.*` tags, checks the tag matches `pyproject.toml`, runs the tests, builds the sdist and wheel, takes the release notes from the matching `CHANGELOG.md` section and creates the GitHub release with both files attached.
-- README Install section: `uv tool install designkit-cli` or `pipx install designkit-cli` once it is on PyPI, plus the pipx-from-repo path that works today, and `designkit --version` showing 0.4.0.
+- New `.github/workflows/release.yml`: runs on `v*.*.*` tags, checks the tag matches `pyproject.toml`, runs the tests, builds the sdist and wheel, takes the release notes from the matching `CHANGELOG.md` section and creates the GitHub release with both files attached. GitHub is the only install path: the git repository and the wheel on the release page.
+- README Install section: GitHub only, no account needed: `uv tool install git+https://github.com/Nom-nom-hub/design-kit`, the pipx form of the same install, or the wheel from the release page with `pip install` or `uv tool install`, and `designkit --version` showing 0.4.0.
 - Tag `v0.4.0` created on the round 6 branch commit (the PR is open, not merged; the tag becomes reachable from `main` when the PR is merged).
 - `gh-pages` was not touched.
 
@@ -272,7 +271,7 @@ The v0.1 after page (last seen on `main` at commit `131c2e7`, replaced in PR #5)
 | `S-13` | Page `#F6F0E2` / surface `#FFFCF4` / `#EBE0C8` with rust accent `#B0331A` | **FAIL**: warm pair detected (cream surface + rust accent) |
 | `S-14` | Fraunces 700 h1 at 76px at 1440, 0 images, 0 illustrations and 0 UI controls in the first 800px | **FAIL** at 1440 (hit); the h1 was 44px at 360, so it slipped by on phone width only |
 | `S-15` | No product UI anywhere: the recipe box was described in copy only | **FAIL**: no selector where the product does its job |
-| `S-16` | 0 images, 0 illustrations, 0 textures, 0 animated elements, 0 rendered product UI | **FAIL**: words and rules only |
+| `S-16` | 0 images, 0 illustrations, 0 textures, 0 animated elements, 1 rendered product UI | **FAIL**: words and rules only |
 | `S-17` | `section#how.how`: "Three steps, no recipe-box guilt." | **FAIL**: numbered 3-step list as the main proof |
 | `S-18` | `div.plans`: two price cards, "The Box $0" and "Family Table $4/month" | **FAIL**: two plan cards side by side |
 | `B-001` to `B-003` | No named idea sentence; nothing memorable beyond the cream-and-serif mood; no product on screen | **FAIL** |
