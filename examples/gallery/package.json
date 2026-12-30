@@ -1,0 +1,16 @@
+{
+  "name": "designkit-gallery-example",
+  "private": true,
+  "type": "module",
+  "description": "Design Kit example: the examples gallery proof sheet, measured in real Chromium.",
+  "scripts": {
+    "previews": "node previews.mjs",
+    "verify": "node verify.mjs --page index.html --interactions interactions.mjs --out designs/001-examples-gallery/measurements.json --shot-360 designs/001-examples-gallery/review-360.png --shot-1440 designs/001-examples-gallery/review-1440.png --label gallery"
+  },
+  "devDependencies": {
+    "@fontsource/instrument-sans": "6.0.0",
+    "@fontsource/space-mono": "6.0.1",
+    "@fontsource/syne": "6.0.0",
+    "playwright": "1.66.1"
+  }
+}

@@ -162,16 +162,43 @@ The constitution also sets accessibility floors (`A-001` to `A-008`): 4.5:1 body
 
 ## Examples: one for each app type
 
-Four examples under [`examples/`](examples). Each one is a full run of the flow with its own folder: `design.md`, `direction.md` (with named references), `tokens.css`, `tasks.md`, `checklist.md`, `analyze-report.md`, `review.md`, a ratified constitution, and real Chromium measurements and screenshots at 360 and 1440. All four are fictional demo products; sample data lives in memory and resets on reload.
+Five examples under [`examples/`](examples): one for each app type, plus the gallery page that introduces them. Each one is a full run of the flow with its own folder: `design.md`, `direction.md` (with named references), `tokens.css`, `tasks.md`, `checklist.md`, `analyze-report.md`, `review.md`, a ratified constitution, and real Chromium measurements and screenshots at 360 and 1440. The four demo products are fictional; sample data lives in memory and resets on reload. The gallery page has no product data: it prints fresh Chromium previews and measured results from the four examples.
 
 | App type | Example | Page path to host | Named idea |
 | --- | --- | --- | --- |
+| Website / examples gallery | [Examples Gallery](examples/gallery/README.md) | `examples/gallery/index.html` | The gallery that prints the four working examples as numbered proof plates, each opening its live demo in one click. |
 | Website / landing page | Paper Spoon (round 2; v0.3.0 B-004 pass in round 4) | `examples/potluck/after/index.html` | The page that puts the stained handwritten card next to the typewritten recipe and lets you tap the word the scan got wrong before you start cooking. |
 | Web app screen | [Settle](examples/settle/README.md) | `examples/settle/index.html` | The app that turns a studio's invoice inbox into one ledger line per bill, with a single Approve click that stamps it and moves the running total. |
 | Desktop app window | [Updraft](examples/updraft/README.md) | `examples/updraft/index.html` | The desktop app that puts the gliding club's launch queue on colour-coded paper flight strips and moves each strip across four bays with one click. |
 | Mobile app screen | [Wren](examples/wren/README.md) | `examples/wren/index.html` | The phone bird log that turns a sighting into three taps and stamps each species onto a hand-drawn life list. |
 
-To host one, copy its folder (the page needs `styles.css`, `app.js`, `fonts/` and `designs/001-.../tokens.css` beside it). Nothing loads from the network.
+To host one, copy its folder (the page needs `styles.css`, `app.js`, `fonts/` and `designs/001-.../tokens.css` beside it). Nothing loads from the network. The gallery links to its neighbours with plain relative paths (`../potluck/`, `../settle/`, `../updraft/`, `../wren/` and `../../before/`), so on the owner's host it sits one level higher, beside those folders and under the site root's `before/` page.
+
+### Website / examples gallery: Examples Gallery (proof sheet)
+
+The entry page for the four demos, built as the fifth example through the same flow. It replaces the hand-written list with a printer's proof sheet: cool paper, ink rules, corner crop marks, a cyan-magenta-yellow registration mark and process-magenta plate numbers. Four plates print fresh Chromium previews in white mats with the name, type, one plain line, a five-swatch color bar from each example's tokens and three measured check rows; a working filter bar shows all four or one app type. An ink band links the unchecked before page. Syne + Instrument Sans + Space Mono, 96 tokens all used, 0 raw colors outside `tokens.css`, 36 requirement IDs, 0 slop findings.
+
+![Examples Gallery proof sheet at 1440px](examples/gallery/designs/001-examples-gallery/review-1440.png)
+
+- **Plates:** Paper Spoon (`previews/paper-spoon-1440.png`, link `../potluck/`), Settle (`previews/settle-1440.png`, link `../settle/`), Updraft (`previews/updraft-1440.png`, link `../updraft/`), Wren (`previews/wren-390.png` at native 390×844 in a 414px portrait plate, link `../wren/`). Previews are captured by `previews.mjs` in Chromium at a settled viewport (1440×900, Wren 390×844) and ship in `examples/gallery/previews/`.
+- **Filters:** five buttons "Show all (4)", "Show website (1)", "Show web app (1)", "Show desktop app (1)", "Show mobile app (1)" set `aria-pressed`, hide non-matching plates and update a polite status line; keyboard Enter works; under reduced motion a click runs 0 animations.
+- **Links:** plain relative demo links, three `../../before/` links (header, before band button, footer) and two repo links; `interactions.mjs` rejects leading slashes, `github.io` URLs, `#`, empty hrefs and missing anchors. The before band prints the before review's real figures: FAIL, 19 critical · 3 high findings, 12 of 12 S-01–S-12 rules hit, contrast 1:1 with 27 of 63 failing.
+- **Working controls:** 18 of 18 live (5 filters, 13 links); 13 links audited; 0 dead.
+- **References (`B-004`):** Typewolf (white-mat preview plates with a compact caption under the picture), Fonts In Use (work-first catalogue with ruled header, typed counts and small metadata rows) and Godly (one row of type filters with the pressed filter solid black). The rounded pill shape was dropped to keep rectangular tickets and avoid `S-12`.
+
+Measured in real Chromium 161.0.8219.4 (`examples/gallery/designs/001-examples-gallery/measurements.json`):
+
+| Check | 360px | 1440px |
+| --- | --- | --- |
+| Horizontal overflow | none (360 vs 360) | none (1440 vs 1440) |
+| Text contrast, lowest | 5.33:1, 0 of 92 fail | 5.33:1, 0 of 101 fail |
+| Tap targets under 44x44 | 0 of 18, smallest 82x44 | 0 of 18, smallest 82x44 |
+| 200% zoom at 1440 | n/a | pass (layout 720, 0 clipped, 0 off-screen) |
+| Console errors / reduced motion | 0 / pass (0 moving) | 0 / pass (0 moving) |
+| Links / resources | 13 links audited, 0 dead / 7 local refs, 0 external | same |
+| Screenshots | 360x5886 | 1440x5952 |
+
+Review: **PASS**, 0 critical / high / medium / low; `B-001` to `B-005` pass; `S-19` to `S-24` n/a: landing page; 25 of 25 checklist answers Yes; analyze report 0 findings. Full flow docs in [`examples/gallery/designs/001-examples-gallery/`](examples/gallery/designs/001-examples-gallery/).
 
 ### Web app screen: Settle (invoice approval desk)
 
@@ -296,8 +323,8 @@ Measured in real Chromium 161.0.8219.4 (`examples/potluck/after/measurements.jso
 
 v0.3.0. Honest notes:
 
-- What is tested: the CLI and installed files (32 unit tests, `python3 -m unittest discover -s tests` from a clone: clean-folder init, every `--agent` value, `--all`, overwrite refusal, helper numbering, all three slop families `S-01` to `S-24`, the bar `B-001` to `B-005`, the `B-004` reference gate and the `B-005` copy pass in the templates and commands), and the four examples (measured in real Chromium by `verify.mjs` / `examples/verify-app.mjs`, locally and in GitHub Actions).
-- What is not tested: the nine commands have been run on the Paper Spoon demo and the three round 3 examples only. They are untested in real third-party projects, and the example flow files, checklist answers and reviews were written in a walkthrough by the owner, not by an independent user. The examples are fictional products: their sample data lives in memory, and the loading waits are local simulations (no network calls).
+- What is tested: the CLI and installed files (32 unit tests, `python3 -m unittest discover -s tests` from a clone: clean-folder init, every `--agent` value, `--all`, overwrite refusal, helper numbering, all three slop families `S-01` to `S-24`, the bar `B-001` to `B-005`, the `B-004` reference gate and the `B-005` copy pass in the templates and commands), and the five examples: Paper Spoon, Settle, Updraft, Wren and the gallery page (measured in real Chromium by `verify.mjs` / `examples/verify-app.mjs` and the gallery's `interactions.mjs`, locally and in GitHub Actions).
+- What is not tested: the nine commands have been run on the Paper Spoon demo, the three round 3 examples and the gallery page only. They are untested in real third-party projects, and the example flow files, checklist answers and reviews were written in a walkthrough by the owner, not by an independent user. The four demo products are fictional: their sample data lives in memory, and the loading waits are local simulations (no network calls). The gallery page has no product data; it prints previews and measured results from the other examples. Click-through of its hosted-only links (`../potluck/` and so on, `../../before/`) is checked on the owner's host; locally their hrefs are audited exactly.
 - `gh-pages` was not touched in any round. Hosted copies are updated by the owner.
 - Not in v0.3: a Design Kit website, editor extensions, a hook system, a web UI, and a PyPI release.
 

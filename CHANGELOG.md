@@ -146,6 +146,40 @@ Round 4 closes the one gap left by the round 3 regrade: Paper Spoon is the kit's
 - Docs: `examples/potluck/README.md` (round 4 regrade), root `README.md` (example table and Paper Spoon section), this changelog. Kit version stays 0.3.0; no kit rule, template or command changed.
 - `gh-pages` was not touched.
 
+### Round 5: Examples gallery as the fifth example
+
+- `examples/gallery/`: the examples gallery rebuilt through the full Design Kit flow, replacing the hand-written list that sat outside the kit. Printer's proof sheet: cool paper `#EEF1ED`, ink rules, corner crop marks, cyan-magenta-yellow registration mark, process magenta `#C2005F`; Syne + Instrument Sans + Space Mono, 96 tokens all used, 0 raw colors outside `tokens.css`, 36 requirement IDs, 20 tasks, 25 of 25 checklist answers Yes, analyze report 0 findings.
+- Named idea: *the gallery that prints the four working examples as numbered proof plates, each opening its live demo in one click.*
+- References (`B-004`): Typewolf (white-mat preview plates with a compact caption under the picture), Fonts In Use (work-first catalogue with ruled header, typed counts and small metadata rows) and Godly (one row of type filters with the pressed filter solid black). The rounded pill shape was dropped to keep rectangular tickets and avoid `S-12`.
+- Plates: Paper Spoon, Settle and Updraft print fresh Chromium previews at 1440×900 full width in white mats; Wren prints its 390×844 phone preview at native size in a 414px portrait plate. Each plate carries name, type, one plain line, a five-swatch color bar from that example's `tokens.css`, three measured check rows (real values, re-confirmed by re-running the four examples' verifier into temporary outputs in Chromium 161.0.8219.4) and one CTA.
+- Previews: `examples/gallery/previews.mjs` captures `previews/paper-spoon-1440.png`, `previews/settle-1440.png`, `previews/updraft-1440.png` and `previews/wren-390.png` from `../potluck/after/index.html`, `../settle/index.html`, `../updraft/index.html` and `../wren/index.html` (fonts ready, reduced motion on, settled viewport, viewport-only). No runtime network requests.
+- Links: plain relative demo links `../potluck/`, `../settle/`, `../updraft/`, `../wren/`, three `../../before/` links, two repo links to `https://github.com/Nom-nom-hub/design-kit`, plus `#examples`, `#main`, `#top`; no leading slash and no `github.io` URL. `interactions.mjs` audits every href, rejects placeholders and missing anchors, checks four images at natural size, audits local resources, checks copy strings, five filter states plus reset, keyboard Enter and reduced motion.
+- Filters: five buttons ("Show all (4)", "Show website (1)", "Show web app (1)", "Show desktop app (1)", "Show mobile app (1)") set `aria-pressed`, toggle `hidden` plates and update a polite status line; 18 of 18 controls live; 0 dead.
+- Before band and footer: ink band linking the unchecked before page with its real FAIL numbers (19 critical, 3 high, 12 of 12 S-01–S-12 rules hit, contrast 1:1 with 27 of 63 failing); footer with version line and self-contained note.
+- Review: PASS, 0 critical / high / medium / low, 0 slop findings, `B-001` to `B-005` pass, `S-19` to `S-24` n/a: landing page, 25 of 25 checklist answers Yes.
+
+Measured in real Chromium 161.0.8219.4 (`examples/gallery/designs/001-examples-gallery/measurements.json`):
+
+| Check | Result |
+|-------|--------|
+| Horizontal overflow at 360 / 1440 | none (360 vs 360, 1440 vs 1440) |
+| Text contrast | lowest 5.33:1 (`p.kicker`, `#C2005F` on `#EEF1ED`); 0 failures of 92 (360) and 101 (1440) |
+| Tap targets at 360 | 0 of 18 fail; smallest 82x44 |
+| 200% zoom at 1440 | pass: layout 720, scrollWidth 1440, 0 clipped, 0 off-screen |
+| Console errors | 0 at both widths |
+| App signals | `landing`, `fakeChrome` 0, `statCardRows` 0, placeholder links 0, missing anchors 0, 18 controls |
+| Links / resources | 13 links audited (4 demo exact, 3 before, 2 repo, 4 in-page), 0 dead; 7 local refs, 0 external |
+| Filters | 5 of 5 cases + keyboard Enter + reduced-motion click pass; 0 animations under reduce |
+| Copy signals | lorem 0, placeholder names 0, vague labels 0, filler 0 |
+| Slop findings, S-01 to S-24 | 0 (`S-19` to `S-24` n/a: landing page) |
+| Visual mix | 4 preview images, 4 color bars, 1 registration SVG (84x84), 0 keyframes, 0 animated elements |
+| Reduced motion | pass (0 elements with motion) |
+| Tokens | 96 defined, 96 used, 0 raw hex/rgb/hsl outside `tokens.css` |
+| Screenshots | review-360.png 360x5886, review-1440.png 1440x5952 |
+
+- Docs: `examples/gallery/README.md`, root `README.md` (examples table, gallery section, counts to five, status), this changelog; `.github/workflows/demo-verify.yml` now installs gallery dependencies, copies gallery fonts, captures gallery previews and runs the gallery verify, and skips `examples/gallery/package-lock.json`. Kit version stays 0.3.0; no kit rule, template or command changed; the four examples' designs were not changed.
+- `gh-pages` was not touched.
+
 ## v0.2.0 - Round 2: the "tasteful" slop family, the bar to clear, and a rebuilt demo
 
 ### Why

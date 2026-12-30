@@ -43,9 +43,9 @@ jobs:
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
 
-      - name: Install round 3 example dependencies
+      - name: Install example dependencies
         run: |
-          for dir in settle updraft wren; do
+          for dir in settle updraft wren gallery; do
             if [ -f "examples/$dir/package.json" ]; then
               (cd "examples/$dir" && npm install --no-audit --no-fund)
             fi
@@ -96,6 +96,18 @@ jobs:
             cp examples/wren/node_modules/@fontsource/spline-sans-mono/files/spline-sans-mono-latin-500-normal.woff2 examples/wren/fonts/spline-mono-500.woff2
           fi
 
+          # Examples gallery (proof sheet index)
+          if [ -f examples/gallery/package.json ]; then
+            mkdir -p examples/gallery/fonts
+            cp examples/gallery/node_modules/@fontsource/syne/files/syne-latin-700-normal.woff2 examples/gallery/fonts/syne-700.woff2
+            cp examples/gallery/node_modules/@fontsource/syne/files/syne-latin-800-normal.woff2 examples/gallery/fonts/syne-800.woff2
+            cp examples/gallery/node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-400-normal.woff2 examples/gallery/fonts/instrument-sans-400.woff2
+            cp examples/gallery/node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-500-normal.woff2 examples/gallery/fonts/instrument-sans-500.woff2
+            cp examples/gallery/node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-600-normal.woff2 examples/gallery/fonts/instrument-sans-600.woff2
+            cp examples/gallery/node_modules/@fontsource/space-mono/files/space-mono-latin-400-normal.woff2 examples/gallery/fonts/space-mono-400.woff2
+            cp examples/gallery/node_modules/@fontsource/space-mono/files/space-mono-latin-700-normal.woff2 examples/gallery/fonts/space-mono-700.woff2
+          fi
+
       - name: Measure Paper Spoon before and after
         if: steps.changed.outputs.potluck == 'true'
         working-directory: examples/potluck
@@ -113,12 +125,23 @@ jobs:
             fi
           done
 
+      - name: Capture gallery previews and measure the gallery
+        run: |
+          if [ -f examples/gallery/package.json ]; then
+            echo "::group::gallery previews"
+            (cd examples/gallery && node previews.mjs)
+            echo "::endgroup::"
+            echo "::group::gallery verify"
+            (cd examples/gallery && npm run verify)
+            echo "::endgroup::"
+          fi
+
       - name: Commit fonts, screenshots and measurements
         run: |
           git config user.name "Teck"
           git config user.email "ftwenty903@gmail.com"
           git add -A examples
-          git reset -q -- examples/potluck/package-lock.json examples/settle/package-lock.json examples/updraft/package-lock.json examples/wren/package-lock.json 2>/dev/null || true
+          git reset -q -- examples/potluck/package-lock.json examples/settle/package-lock.json examples/updraft/package-lock.json examples/wren/package-lock.json examples/gallery/package-lock.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else

@@ -1,7 +1,7 @@
 {
   "label": "settle",
   "page": "index.html",
-  "measuredAt": "2026-12-30T02:06:54.105Z",
+  "measuredAt": "2026-12-30T02:39:23.694Z",
   "chromium": "161.0.8219.4",
   "url": "file:///home/runner/work/design-kit/design-kit/examples/settle/index.html",
   "viewports": {
@@ -969,7 +969,7 @@
         "searchDisabled": false,
         "foot": "Showing 5 of 5 invoices",
         "rows": 5,
-        "statusLine": "Inbox checked at 02:06 — no new invoices. 5 in the desk.",
+        "statusLine": "Inbox checked at 02:39 — no new invoices. 5 in the desk.",
         "statusFocused": true
       }
     },
@@ -1251,7 +1251,7 @@
           "searchDisabled": true,
           "foot": "Checking the inbox…"
         },
-        "afterSync": "Inbox checked at 02:06 — no new invoices. 5 in the desk."
+        "afterSync": "Inbox checked at 02:39 — no new invoices. 5 in the desk."
       },
       "error": {
         "form": "Fix 4 fields before adding this invoice: supplier, invoice number, amount, due date.",
