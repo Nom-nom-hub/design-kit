@@ -212,7 +212,7 @@ The slop rules live in the constitution template as `S-01` to `S-24`: concrete M
 
 ## The bar to clear
 
-The slop list says what a page must not look like. The constitution also carries a positive gate, `B-001` to `B-005`:
+The slop list says what a screen must not look like. The constitution also carries a positive gate, `B-001` to `B-005`:
 
 - `B-001`: every screen has ONE named idea, written in `direction.md` section 1 as one sentence a stranger could repeat: "The page that ..." for a landing page, or "The app that ..." / "The screen that ..." for an app screen.
 - `B-002`: the screen shows the product doing its job, with a rendered UI, product output or live demo in the first viewport (or right after the copy on phone). On an app screen, the working app itself is the product; a picture of it is not.
@@ -360,7 +360,7 @@ The after build is a full run of the flow: [design.md](examples/potluck/designs/
 - Hero (cobalt band): the scanned "Sunday Sauce" card from Grandma Rose sits beside the typed copy; the yellow fix chip reads "Tap to fix “1 tbs” → “1 tbsp”" and tapping it changes the typed word, the status and the chip while the scan stays as written.
 - Cook mode (butter yellow band): a phone mock with four tappable steps, live progress text and a progress bar.
 - The box (paper band): a self-made recipe-box SVG illustration with credit, and a working form with empty, error, success and disabled states.
-- Price (ink band): one price sentence and one button. No plan cards and no 1-2-3 list.
+- Price (ink band): one price sentence and one button. No plan cards, no 1-2-3 list.
 
 Measured in real Chromium 161.0.8219.4 (`examples/potluck/after/measurements.json`):
 
